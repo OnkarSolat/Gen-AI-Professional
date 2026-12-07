@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 18 · Cost Optimization &amp; Resource Efficiency · Visual Study Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">📦 Chapter 18<small>Cost Optimization &amp; Resource Efficiency</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Implementing Cost Optimization and Resource Efficiency Strategies</h1>
+    <div class="v">Cheaper GenAI = fewer tokens → right-sized model → batched, right-sized capacity → cache what repeats.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'l1',g:'Token Efficiency',t:'Token Estimation and Tracking',v:'Tokens are the bill: estimate before the call, track during it, analyze after.',e:'A taxi ride: guess the fare before you get in, watch the meter during the ride, and read your receipts at the end of the month.',b:[
+ {t:'tiles',h:'Module map: 4 areas of cost optimization',i:[['🪙','Token efficiency systems','Estimate, track, compress, limit'],['🧭','Cost-effective model selection','Cost-capability tradeoffs + tiered routing'],['🚀','Throughput + performance','Batching, capacity planning, auto-scaling, provisioned throughput'],['🗄️','Intelligent caching','Semantic caching, fingerprinting, edge caching']]},
+ {t:'tiles',h:'Token consumption patterns',i:[['📥','Input tokens','Prompts + context'],['📤','Output tokens','Generated responses'],['💬','Context tokens','Conversation history'],['🔤','Tokenization differs','One word = 1 token in one model, several in another']]},
+ {t:'viz',h:'When do you know the cost? 3 estimation strategies',id:'when'},
+ {t:'cols',h:'Estimation strategies (3 tabs)',i:[['🔮 Pre-processing estimation','BEFORE the call','Model-specific tokenizers','Input prompt + expected response length','Set request-level cost limits','Warn users about high-cost operations','Optimize prompts before invocation','Dynamic pricing for end users'],['⏱️ Real-time calculation','DURING the call: exact numbers','Bedrock returns input, output, total tokens','Known only AFTER cost is incurred','Accurate billing + cost allocation','Performance monitoring + alerting','Usage pattern analysis','Retrospective optimization'],['📊 Batch analysis','ACROSS many requests / time periods','CloudWatch metrics, app logs, DB records','Cost forecasting + budgeting','User behavior analysis','Model performance comparison','Resource planning decisions']]},
+ {t:'flow',h:'Implementation with Amazon Bedrock',n:1,i:[['🧾','API response tracking','Token usage in headers or response body'],['📈','CloudWatch monitoring','Dashboards · alarms · automated responses to thresholds'],['🛑','Cost controls','Per-request limits · user quotas · approval workflows'],['📊','Usage analytics','By user, feature, model, time · store in DynamoDB or RDS']]},
+ {t:'code',h:'Where the token counts live',x:`resp = bedrock_runtime.invoke_model(body=body, modelId=model_id, ...)
+h = resp["ResponseMetadata"]["HTTPHeaders"]
+input_tokens  = h.get("x-amzn-bedrock-input-token-count")
+output_tokens = h.get("x-amzn-bedrock-output-token-count")
+# fallback: response_body["usage"]["input_tokens" / "output_tokens"]
+total_tokens = input_tokens + output_tokens
+
+def controlled_invoke(prompt, model_id, max_cost_cents=100):
+    est = calculate_cost(estimate_token_count(prompt), model_id)
+    if est > max_cost_cents: raise ValueError("exceeds limit")
+    return invoke_with_tracking(prompt, model_id)`},
+ {t:'viz',h:'Cost controls: request gate + multi-level alerts',id:'gate'},
+ {t:'table',h:'Nova family and token efficiency (nearly 100 serverless FMs in Bedrock)',hd:['Model','Token efficiency from','Best for','max_tokens'],r:[['Nova 2 Sonic','Ultra-low latency, pre-optimized processing','Customer-facing chatbots, live agent assistance (< 200 ms)','256–512 (conservative)'],['Nova 2 Lite','Lowest cost per token, throughput-optimized','Batch processing, content categorization, simple classification','128–256'],['Nova 2 Pro','Long contexts + outputs without degradation','Technical docs, detailed analysis, sophisticated reasoning','1024–2048']]},
+ {t:'flow',h:'select_model_for_token_efficiency()',i:[['⚡','latency_critical + < 200 ms','amazon.nova-sonic-v2:0'],['💰','> 1,000,000 requests/month + cost_priority high','amazon.nova-lite-v2:0'],['🧠','complexity high or > 1000 output tokens','amazon.nova-pro-v2:0']]},
+ {t:'cols',h:'Monitoring and alerting (3 categories)',i:[['📈 CloudWatch metrics','InputTokenCount · OutputTokenCount · InvocationCount','Dimensions: model ID, user ID','Custom + composite metrics (cost per user, tokens per feature)','Metric filters on CloudWatch Logs for extra context'],['🚨 Alert thresholds','Absolute: total monthly tokens','Relative: % increase over baseline','Warning: approaching budget limits','Important: exceeding cost thresholds','Emergency: circuit breakers / service limits','Auto responses: lower temperature, smaller model, limit user access'],['🖥️ Dashboard design','Real-time consumption rates','Cost projections','Usage by application component','Actionable metrics over comprehensive visuals']]},
+ {t:'tiles',h:'Cost optimization techniques',i:[['✂️','Prompt optimization','Drop unneeded context · concise language · templates · shorter can be better'],['📏','Response management','max_tokens + structured outputs · validate responses (regeneration doubles tokens)'],['🧠','Context optimization','Pruning · summarization · context caching for repeated info']]},
+ {t:'pin',x:'Stop costly calls BEFORE they reach the model → pre-processing estimation. Exact numbers for billing → real-time usage from the Bedrock response (cost already incurred).'}]},
+{id:'l2',g:'Token Efficiency',t:'Advanced Techniques for Token Efficiency',v:'Right-size the context window, compress the prompt, prune the history, limit the answer.',e:'Packing for a trip: pick the right-size bag, fold clothes tightly, leave old stuff at home, and only bring back the souvenirs you need.',b:[
+ {t:'tiles',h:'The 5 techniques',i:[['🪟','Context window optimization','Pick a model sized to real needs'],['📏','Response size controls','Limit output length'],['🗜️','Prompt compression','Smaller input, same meaning'],['✂️','Context pruning','Remove irrelevant info'],['🎯','Response limiting','Only the necessary info']]},
+ {t:'vs',h:'Context window optimization',a:['🪟 Smaller-context model','A few thousand tokens','Lower per-token cost','Enough for most real requests'],b:['🏟️ Large-context model','Hundreds of thousands of tokens','Higher per-token cost','Only when you truly need it']},
+ {t:'pin',x:'You cannot adjust the context window of a pre-trained model, so the optimization IS model selection. Match actual needs, not maximum capacity.'},
+ {t:'table',h:'Model selection decision tree: 4 factors',hd:['Factor','Levels'],r:[['Complexity of use case','Simple: standard Q&A, basic workflows · Moderate: multi-step, basic integrations · Complex: advanced workflow, multiple integrations · Enterprise: custom solutions, complex integrations'],['Length of document','Long-form analysis needs larger context · Short: 200 pages, distributed processing'],['Depth of conversation','Basic: single-turn · Intermediate: multi-turn, context awareness · Advanced: extended context, personalization · Expert: complex reasoning, specialized knowledge'],['Cost sensitivity','Low: premium features, max performance · Medium: balanced · High: cost-effective, essential features · Critical: minimum viable, budget constrained']]},
+ {t:'tiles',h:'Response size controls',i:[['🎚️','Parameter-based limiting','max_tokens · start conservative, adjust · predictable cost, no runaway outputs'],['✂️','Content-aware truncation','Keep essential info, drop supplementary details'],['📦','Progressive response delivery','Smaller chunks in sequence · more only if the user asks']]},
+ {t:'viz',h:'Prompt compression: before vs after (exact course examples)',id:'compress'},
+ {t:'bigs',h:'Compression results',i:[['75%','','87 → 22 tokens · remove redundant info'],['49%','','45 → 23 tokens · structured format'],['49%','','35 → 18 tokens · abbreviations (API, SDK, UI)'],['40–75%','','typical reduction · test for equivalent results']]},
+ {t:'viz',h:'Size-based pruning: sliding window (max_context_tokens = 3000)',id:'prune'},
+ {t:'cols',h:'Context pruning methods (3 categories)',i:[['🎯 Relevance-based','Drop content that does not help the current query','Score: semantic similarity, recency, task alignment','Semantic similarity analysis','Topic modeling','Named entity recognition','Keyword extraction'],['🕰️ Time-based','Older info decays in relevance','Retention policies by age threshold','Real-time apps: shorter windows than analytical','Factors: decay rates, session duration, task timeframes, storage + processing cost'],['📏 Size-based','Stay within a token limit','Sliding window, priority-based removal','FIFO for conversations','Importance-weighted for documents','Hybrid criteria · dynamic thresholds']]},
+ {t:'cols',h:'Response-limiting approaches',i:[['🗣️ Instruction-based','"Brief summary in 2-3 sentences"','"Top 3 recommendations with brief explanations"','"Yes/no and one supporting reason"','"Bullet points only"'],['🧱 Format constraints','JSON objects with specified fields','Tables with defined columns + row limits','Lists with maximum item counts','Templates with fixed sections'],['🧹 Content filtering','Post-processing of full response','Remove repetitive statements','Eliminate low-confidence info','Focus on topics · prioritize actionable recommendations']]},
+ {t:'flow',h:'Practical implementations',n:1,i:[['🎧','Customer support','Relevance prune → time prune (24 h) → limit 2,000 tokens · "2-3 sentences", max_tokens 150, temperature 0.3'],['📄','Document analysis','< 4,000 → claude-instant-v1 · < 20,000 → claude-v2 · else claude-v2-100k · JSON, max 200 words per field'],['💬','Conversational AI','Progressive delivery · keep newest messages within 3,000 tokens']]},
+ {t:'pin',x:'Big context window but requests are small → pick a model whose window matches. Long histories + boilerplate → prompt compression + context pruning.'}]},
+{id:'l3',g:'Model Selection',t:'Cost-Capability Tradeoff Evaluation',v:'Score capability AND total cost together, then pick the best value, not the biggest model.',e:'Buying a car: a race car is fastest, but for school runs a family car is better value. Score each car on what you need, then compare price.',b:[
+ {t:'tiles',h:'Key capability dimensions',i:[['🧠','Reasoning + analysis','Problem-solving, logical inference'],['📚','Context comprehension','Long conversations'],['🏥','Domain expertise','Technical, scientific, professional'],['🎨','Creative generation','Original content'],['🌐','Multilingual support','Languages + cultures']]},
+ {t:'tiles',h:'Cost factors (total cost of ownership)',i:[['🪙','Per-token pricing','Input + output tokens'],['🏗️','Model size overhead','Infra for larger models'],['⏱️','Processing latency','Time cost + UX'],['🚧','Throughput limitations','Capacity limits → scaling cost'],['🌍','Regional availability','Geographic pricing + data transfer']]},
+ {t:'vs',h:'Capability assessment framework (2 tabs)',a:['📏 Benchmarking + quality evaluation','Use-case benchmark suites + expert/user reviews','Task accuracy + quality','Response time + throughput','Context handling + memory','Relevance + appropriateness','User satisfaction + engagement','Edge cases + unusual inputs'],b:['🗺️ Capability mapping','Capability matrices, consistent scoring','Weight by importance','Technical accuracy + precision','Creative + generative','Language + communication','Domain knowledge depth','Integration + deployment']},
+ {t:'flow',h:'Cost analysis: 4 steps',n:1,i:[['💵','Direct model costs','Tokens, API calls, infrastructure'],['🛠️','Operational costs','Dev, ops, compliance hours'],['📈','Scaling costs','Volume discounts, capacity limits'],['🧾','Total cost of ownership','Combine all of the above']]},
+ {t:'table',h:'Operational cost examples',hd:['Area','Item','Effort'],r:[['Development + integration','Initial integration','40–120 developer hours'],['','Custom prompt engineering','20–60 hours'],['','Testing + validation','30–80 hours'],['Ongoing operations','Monitoring + maintenance','10–20 hours / month'],['','Model updates + retraining','5–15 hours / quarter'],['','Support + troubleshooting','5–25 hours / month'],['Compliance + security','Security assessment + implementation','20–40 hours'],['','Compliance documentation + auditing','15–30 hours'],['','Data governance + privacy controls','10–25 hours']]},
+ {t:'viz',h:'project_scaling_costs(): volume discount tiers',id:'discount'},
+ {t:'tiles',h:'Integrated tradeoff evaluation',i:[['⚖️','Multi-criteria decision analysis','Criteria + importance weights · score each model'],['💲','Cost-effectiveness ratios','Value comparison · outcome metrics (satisfaction, completion, quality)'],['🧪','Sensitivity analysis','Validate the decision'],['🎭','Scenario-based validation','Normal, peak load, cost-sensitive · realistic + documented']]},
+ {t:'cols',h:'Price-to-performance optimization (3 tabs)',i:[['📐 Performance normalization','Comparable measures across models','Standardized, weighted scoring','Quantitative + qualitative'],['💲 Cost efficiency metrics','Performance score per dollar','Quality improvement per cost increase','Throughput per infrastructure investment','User satisfaction per operational expense','Feature capability per TCO'],['🛠️ Optimization strategies','Dynamic model selection by query complexity','Hybrid multi-model architectures','Caching + preprocessing to cut calls','Batch processing','Regional deployment optimization']]},
+ {t:'table',h:'Evaluation criteria (weights + typical ranges)',hd:['Criterion','Weight','Typical range'],r:[['🧠 reasoning_accuracy','0.25','60–95'],['✍️ response_quality','0.20','70–90'],['📚 context_handling','0.15','50–85'],['🏥 domain_expertise','0.15','40–80'],['⚡ processing_speed','0.10','60–95'],['🛡️ reliability','0.15','85–99'],['🪙 token_cost (inverse)','0.40','$0.0001–0.01 per token'],['🏗️ infrastructure_cost (inverse)','0.25','$100–5000 monthly'],['🛠️ operational_overhead (inverse)','0.20','$1000–8000 monthly'],['📈 scaling_cost (inverse)','0.15','10–50% increase per 10x scale']]},
+ {t:'code',h:'evaluate_model() scoring',x:`capability_score = sum(raw_score * weight)                      # 0-100 scales
+normalized_cost  = max(0, 100 - raw_cost / baseline * 100)       # lower cost = higher score
+cost_score       = sum(normalized_cost * weight)
+overall_score    = (capability_score + cost_score) / 2
+cost_per_capability_point = monthly_cost / capability_score`},
+ {t:'viz',h:'Performance baselines: reasoning vs cost per 1K tokens (click a dot)',id:'scatter'},
+ {t:'table',h:'Nova selection examples',hd:['Scenario','Requirement','Pick','Why'],r:[['Customer support chatbot','< 200 ms, 1M requests / month','Nova 2 Sonic','Latency justifies premium over Lite · better value than Pro'],['Content categorization','50M requests / month, simple classification','Nova 2 Lite','60% cost reduction vs Pro, quality is sufficient'],['Technical documentation analysis','Complex reasoning, outputs ~1500 tokens','Nova 2 Pro','Quality Lite cannot match · better value than premium models']]},
+ {t:'flow',h:'Implementation framework',n:1,i:[['📋','Define criteria','Weights + typical ranges'],['🧮','Scoring methodology','Real-world baselines'],['🔬','Comparative analysis','Document results'],['🔁','Validate + iterate','Pilots + real-world testing']]},
+ {t:'pin',x:'Model choice = weighted capability vs TCO (tokens + infra + ops + scaling), validated by scenarios and pilots. Not "always the biggest model".'}]},
+{id:'l4',g:'Model Selection',t:'Tiered Model Usage for Query Complexity',v:'Score every query, then send easy ones to cheap models and hard ones to strong models.',e:'A hospital triage desk: a scraped knee sees the nurse, a broken leg sees the surgeon. Nobody pays a surgeon to hand out plasters.',b:[
+ {t:'tiles',h:'Complexity classification dimensions',i:[['🧠','Reasoning depth','Inference, multi-step analysis'],['📚','Context scope','Background info needed'],['🏥','Domain specificity','Specialized knowledge'],['🧾','Output sophistication','Format, structure, detail'],['⏱️','Temporal considerations','Real-time + latency needs']]},
+ {t:'vs',h:'Impact on model selection (not always linear)',a:['💸 Over-provisioning','Big model on an easy query','Unnecessary cost'],b:['📉 Under-provisioning','Small model on a hard query','Poor quality + user experience']},
+ {t:'tiles',h:'Model tier classification',i:[['🟢','Basic','Cost-optimized · straightforward, high-volume'],['🔵','Standard','Balanced · general-purpose, moderate'],['🟣','Advanced','High-capability · complex reasoning, specialized'],['⭐','Premium','State-of-the-art · most demanding']]},
+ {t:'cols',h:'Routing + fallback',i:[['🧭 Routing criteria framework','Multi-dimensional, weighted scoring','Query type + category','Required quality + accuracy','Latency limits','Cost budgets + targets','User tier + SLAs'],['🪜 Fallback + escalation','Quality threshold monitoring','Automatic escalation triggers','Manual override for special cases','Cost impact + budget tracking','Performance analytics feedback']]},
+ {t:'table',h:'Nova tier mapping',hd:['Tier','Model','Query characteristics','Latency target','Cost profile'],r:[['Ultra-Fast','Nova 2 Sonic','Simple, conversational, real-time','< 200 ms','Premium per token'],['Economy','Nova 2 Lite','High-volume, straightforward','< 1000 ms','Lowest cost'],['Advanced','Nova 2 Pro','Complex reasoning, detailed outputs','< 2000 ms','Moderate cost']]},
+ {t:'viz',h:'Router playground: classify + route',id:'router'},
+ {t:'code',h:'NovaQueryRouter.route_to_nova_tier()',x:`# tiers: sonic (200 ms, complexity_max 0.4, $0.00008/1K in)
+#        lite  (1000 ms, complexity_max 0.5, $0.00006/1K in)
+#        pro   (2000 ms, complexity_max 1.0, $0.00008/1K in)
+if latency_requirement_ms < 200:
+    return sonic if complexity_score <= 0.4 else pro   # escalate to Pro
+if cost_priority == "high" and complexity_score < 0.5:
+    return lite
+return pro                                              # default`},
+ {t:'pin',x:'Tiered routing saves money on mixed workloads, but overusing Sonic (premium per token) raises cost. Accurate classification is essential.'},
+ {t:'flow',h:'Query analysis + classification: 4 steps',n:1,i:[['🔍','Preprocessing','Extract complexity indicators'],['🏷️','Classification rules','Score → tier'],['🧭','Routing logic','Apply cost budget + quality threshold'],['📊','Monitor + optimize','Routing decisions, cost, quality']]},
+ {t:'table',h:'analyze_query_complexity() score',hd:['Indicator','Normalized by (capped at 1.0)','Weight'],r:[['length (words)','÷ 50','0.20'],['question_words','÷ 3','0.15'],['technical_terms','÷ 10','0.25'],['reasoning_keywords','÷ 5','0.30'],['context_references','÷ 5','0.10']]},
+ {t:'cols',h:'Cost-quality balance (3 categories)',i:[['🎯 Quality threshold mgmt','Minimum quality per query type + user segment','Objective metrics + subjective feedback','Dynamic threshold adjustment','Cost impact per quality level','Alerts on quality degradation'],['💰 Cost budget allocation','Spread budget across tiers + query types','Volume patterns + seasonality','Tier cost ratios','Business value + priority · SLAs','Growth projections + capacity planning'],['🔄 Dynamic optimization','Real-time monitoring + adjustment','Adaptive routing from history','Load balancing across tiers at peak','Predictive scaling','ML-based continuous learning']]},
+ {t:'tiles',h:'Track these metrics',i:[['🎯','Routing accuracy','Classification effectiveness'],['💰','Cost savings','Budget utilization per tier'],['😊','Quality','Metrics + satisfaction'],['🟢','Model health','Performance + availability'],['📈','Usage','Patterns + trends']]},
+ {t:'flow',h:'Multi-model router implementation',n:1,i:[['🧭','Routing infrastructure','Analyze → rules → available model → log · premium user: at least standard · budget hit: at most standard'],['⚖️','Load balancing','score = load ÷ capacity + cost_factor × 0.1 · lowest wins'],['🚨','Monitoring + alerting','Routing, cost, quality per tier'],['🔁','Feedback loops','Improve routing over time']]},
+ {t:'pin',x:'Mix of simple FAQs and hard analytical questions → tiered model strategy: classify complexity, small models for simple, capable models for complex.'}]},
+{id:'l5',g:'Throughput',t:'Batching Strategies for Enhanced Throughput',v:'Batching trades per-request latency for higher throughput and lower cost per request.',e:'A school bus versus a taxi for every child: the bus waits a little to fill up, but each seat costs far less.',b:[
+ {t:'tiles',h:'Key batching concepts',i:[['📦','Batch size','Requests per inference operation'],['🚀','Throughput','Requests per unit of time'],['⏱️','Latency','Submission → response'],['🔋','Resource utilization','% of compute actively used'],['🧠','Memory efficiency','How well memory is used']]},
+ {t:'viz',h:'One-by-one vs batched on the same GPU',id:'batch'},
+ {t:'vs',h:'Batching vs real-time inference',a:['📦 Batching','Optimizes throughput + cost','Tolerates higher latency','More requests per dollar','Large offline jobs'],b:['⚡ Real-time inference','Low latency per request','Each request processed on arrival','Interactive apps, immediate answers']},
+ {t:'cols',h:'Benefits and trade-offs (3 categories)',i:[['🔋 Resource utilization','Higher GPU memory use (parallel tensors)','Better compute unit occupancy','Less idle time between inferences','Amortize model loading + init','Better memory bandwidth + cache use'],['💰 Cost advantages','Lower per-request inference cost','Less infrastructure for same volume','Fits AWS pricing models','Less request-handling overhead','More predictable costs · volume pricing + reserved capacity'],['⚠️ Trade-offs','Higher latency (batch formation wait)','Memory scales with batch size + model','Variable-length inputs/outputs','Head-of-line blocking with mixed workloads','Needs scheduling + queue management']]},
+ {t:'flow',h:'Amazon Bedrock batch inference: 4 steps',n:1,i:[['🗂️','Prepare input','JSONL in S3 · id + input + parameters per request'],['⚙️','Configure job','create-batch-inference-job · model, S3 in/out, IAM role'],['📡','Monitor progress','CloudWatch alarms: completion + errors'],['📥','Process results','Handle failed requests · feed downstream']]},
+ {t:'code',h:'create-batch-inference-job (condensed)',x:`aws bedrock create-batch-inference-job \\
+  --job-name "customer-feedback-analysis-batch" \\
+  --model-id "anthropic.claude-3-sonnet-20240229-v1:0" \\
+  --input-data-config  '{"s3InputDataConfig":  {"s3Uri": "s3://amzn-s3-demo-bucket/batch-input/requests.jsonl"}}' \\
+  --output-data-config '{"s3OutputDataConfig": {"s3Uri": "s3://amzn-s3-demo-bucket/batch-output/"}}' \\
+  --role-arn "arn:aws:iam::111122223333:role/BedrockBatchInferenceRole"
+# each request: {"id": "request-001", "input": {...}, "parameters": {"maxTokens": 200, "temperature": 0.3}}`},
+ {t:'vs',h:'Batch size optimization (2 tabs)',a:['🔄 Adaptive batch sizing','Watch memory → avoid out-of-memory','Latency over threshold → smaller batches','Queue depth → batch timing','Input length distribution','Model-specific memory + compute','Quality vs latency bounds','Gradual adjustments · min + max limits'],b:['🖥️ Hardware-aware sizing','GPU memory capacity + bandwidth','Number of compute units','Cache hierarchy + access patterns','Interconnect bandwidth','Instance-specific characteristics']},
+ {t:'tiles',h:'Implementation patterns',i:[['📬','Queue-based (most common)','Amazon SQS queue · AWS Lambda forms batches · Amazon ECS or AWS Batch processes'],['🌊','Stream processing','Continuous batches, lower latency · less common'],['🔀','Hybrid processing','High priority bypasses batching · low priority batched']]},
+ {t:'flow',h:'Hybrid architecture routing',i:[['📨','Request','Classify: priority, latency, characteristics'],['⚡','High priority','Real-time path, immediate'],['📦','Lower priority','Batch path, cost-efficient']]},
+ {t:'flow',h:'Performance monitoring: 4 steps',n:1,i:[['📈','Monitor KPIs','put_metric_data · BatchInference/Performance: BatchSize (Count), ProcessingTime (Seconds), MemoryUtilization (Percent)'],['🖥️','Dashboards','Throughput, utilization, errors'],['🚨','Alarms','Degradation, constraints · SLA-based thresholds'],['🔁','Feedback loops','Auto-tune batch size, schedules, resources']]},
+ {t:'pin',x:'Millions of offline items, results by morning, cost is the main concern → Bedrock batch inference, not real-time on-demand calls.'}]},
+{id:'l6',g:'Throughput',t:'Capacity Planning and Auto-Scaling',v:'Bedrock serverless needs no capacity plan. Self-hosted models need baseline + headroom + smart scaling.',e:'Planning a party: chairs for the guests you expect (baseline), spare folding chairs for surprises (headroom), and a friend who can bring more quickly (scaling velocity).',b:[
+ {t:'tiles',h:'Key capacity planning concepts',i:[['🧱','Baseline capacity','Minimum for expected normal load'],['🏔️','Peak capacity','Max for spikes, no degradation'],['🛟','Scaling headroom','Extra reserved for unexpected demand or failures'],['🎯','Utilization targets','Balance performance vs cost'],['🏎️','Scaling velocity','How fast you add or remove resources']]},
+ {t:'tiles',h:'Why GenAI capacity is different',i:[['🧠','High memory','Large models'],['🎮','GPU dependencies','Specialized hardware'],['⏳','Variable processing times','Input complexity varies'],['📅','Analyze history','Trends, seasonal patterns, growth, business cycles, spikes']]},
+ {t:'table',h:'Infrastructure options',hd:['Infrastructure','Capacity planning','Scaling speed','Cost model','Best for'],r:[['Bedrock Serverless','None (automatic)','Immediate','Pay-per-token, no infra overhead','Most workloads, variable demand (default choice)'],['EC2 Trn3 + AWS Trainium 4','Baseline + elastic','Fast (minutes)','Instance hours, best token economics','High volume (> 10B tokens/month), cost-sensitive · agentic AI, reasoning, video'],['EC2 P6e + NVIDIA GB300 NVL72','Persistent instances','Slow (5-10 min init)','Premium instance hours · reserved / savings plans','Max performance, custom training, compute-heavy inference']]},
+ {t:'viz',h:'select_infrastructure() playground',id:'infra'},
+ {t:'viz',h:'Reactive vs predictive vs hybrid scaling',id:'scaling',hh:300},
+ {t:'cols',h:'Auto-scaling strategies (for provisioned, non-serverless LLMs)',i:[['⚡ Reactive','Responds to current metrics','CPU, memory, queue depth, latency','Thresholds + cooldowns (no oscillation)','Cost-efficient · brief impact during scale events'],['🔮 Predictive','History + ML forecasts','AWS Auto Scaling predictive scaling','Business hours + seasonal patterns','Needs accurate forecasting'],['🔀 Hybrid','Predictive for baseline','Reactive for unexpected spikes','Multi-tier scaling per component','Cost-aware allocation + tuning']]},
+ {t:'tiles',h:'AWS Auto Scaling components (EC2, ECS, EKS, more)',i:[['🎯','Target tracking','Maintain a metric: CPU, request count per target, network, custom'],['🪜','Step scaling','Threshold breaches · multiple steps · CloudWatch alarms trigger'],['🔮','Predictive scaling','Historical patterns · forecast · schedule ahead'],['🧩','Custom metrics','Application, business, external data']]},
+ {t:'code',h:'Policy shapes from the course',x:`# 1 Target tracking
+{"TargetValue": 70.0, "PredefinedMetricSpecification": {"PredefinedMetricType": "ASGAverageCPUUtilization"},
+ "ScaleOutCooldown": 300, "ScaleInCooldown": 300}
+# 2 Step scaling: breach 0-50 → +1, 50+ → +2
+{"AdjustmentType": "ChangeInCapacity", "StepAdjustments": [
+   {"MetricIntervalLowerBound": 0, "MetricIntervalUpperBound": 50, "ScalingAdjustment": 1},
+   {"MetricIntervalLowerBound": 50, "ScalingAdjustment": 2}], "Cooldown": 300}
+# 3 Predictive
+aws autoscaling put-scaling-policy --policy-type "PredictiveScaling" --auto-scaling-group-name "generative-ai-asg" \\
+  --predictive-scaling-configuration '{"MetricSpecifications": [{"TargetValue": 70.0,
+     "PredefinedMetricPairSpecification": {"PredefinedMetricType": "ASGCPUUtilization"}}],
+     "Mode": "ForecastAndScale", "SchedulingBufferTime": 300}'
+# 4 Custom metrics: queue depth, inference latency, model indicators`},
+ {t:'cols',h:'Metrics for scaling decisions (3 tabs)',i:[['🖥️ Infrastructure','CPU utilization','Memory usage','GPU utilization + memory','Network bandwidth + latency','Storage I/O'],['🤖 Application-specific','Inference latency distributions','Throughput: requests or tokens per second','Queue depth + backlog','Error + failed inference rates','Model quality indicators'],['💼 Business + cost','Cost per inference + per session','Utilization efficiency + waste','Revenue impact','SLA compliance + satisfaction','ROI of scaling initiatives']]},
+ {t:'tiles',h:'Effective scaling policies',i:[['🪜','Tiered thresholds','Gentle for minor, aggressive for big spikes · multiple metrics'],['⏳','Cooldown periods','Cover model loading + warm-up time'],['🧮','Multi-dimensional criteria','Infra + app metrics, weighted scoring']]},
+ {t:'flow',h:'Cost optimization through intelligent scaling',n:1,i:[['🔎','Analyze cost patterns','Cost Explorer + Trusted Advisor · get_cost_and_usage DAILY, BlendedCost, UsageQuantity by SERVICE + INSTANCE_TYPE'],['📉','Flag under-use','< 70% utilization → downsize · savings = cost × (0.7 − utilization)'],['🏷️','Cost-aware policies','Spot, reserved capacity, scheduled scaling'],['🚨','Budget alerts + controls','No surprise spend during scaling'],['🔁','Monitor + optimize','Adjust policies on outcomes']]},
+ {t:'table',h:'Common scaling challenges',hd:['Challenge','Solution'],r:[['🥶 Cold start delays','Model pre-warming + keep-alive'],['🤼 Resource contention','Resource isolation + priority-based scheduling'],['🎢 Scaling oscillations','Cooldown periods + hysteresis'],['💸 Cost overruns','Budget controls + cost-aware scaling'],['🐢 Performance degradation','Monitor end-to-end latency + UX metrics']]},
+ {t:'cols',h:'Best practices',i:[['🧩 Policy design','Gradual scaling increments','Multiple metrics, ignore temporary anomalies','Separate scale-out and scale-in policies','Cooldowns sized to init time','Load-test before production','Policies for normal, peak, emergency'],['📡 Monitoring + alerting','Dashboards for all scaling metrics','Proactive alerts: scaling events, perf, cost anomalies','Automated remediation','End-to-end UX + business metrics','Review thresholds as the system evolves']]},
+ {t:'pin',x:'Extra capacity for surprises or failures = scaling headroom (baseline = normal minimum, velocity = speed). Variable or < 10B tokens/month → Bedrock serverless.'}]},
+{id:'l7',g:'Throughput',t:'Throughput Optimization and Utilization Monitoring',v:'Provisioned throughput buys steady, predictable capacity. Keep it busy and right-size it.',e:'Renting a whole bakery oven versus buying loaves one by one: renting only pays off if you keep the oven busy.',b:[
+ {t:'tiles',h:'Key provisioned throughput concepts',i:[['🧱','Model units','Capacity measure for provisioned throughput'],['🎯','Throughput targets','Requests or tokens per second'],['🔋','Utilization efficiency','% of provisioned capacity used'],['💰','Cost optimization','Capacity vs usage, minimize waste'],['📏','Performance consistency','Stable response times']]},
+ {t:'vs',h:'Bedrock provisioned throughput vs on-demand',a:['🧱 Provisioned throughput','Dedicated capacity, model units','Predictable cost','Consistent low latency','Steady, predictable production traffic'],b:['☁️ On-demand inference','Pay as you go','Flexible for variable workloads','Latency can vary at peak','No commitment']},
+ {t:'viz',h:'Right-size provisioned capacity (drag utilization)',id:'pt'},
+ {t:'flow',h:'Bedrock provisioned throughput optimization: 4 steps',n:1,i:[['🔍','Analyze usage','CloudWatch AWS/Bedrock Invocations · 30 days · Period 3600 · Sum / Average / Maximum'],['⚙️','Configure capacity','Model units for peak, no over-provisioning'],['📡','Monitor utilization','Find waste + bottlenecks'],['📐','Optimize allocation','Right-size to actual usage']]},
+ {t:'code',h:'Sizing + creating provisioned throughput',x:`recommended_throughput = peak_usage * 1.2      # 20% headroom
+utilization_target     = 0.8                    # target 80% utilization
+
+bedrock_client.create_provisioned_model_throughput(
+    modelId="anthropic.claude-3-sonnet-20240229-v1:0",
+    provisionedModelName="production-claude-throughput",
+    modelUnits=100,                  # based on analysis
+    commitmentDuration="OneMonth",
+    tags=[{"key": "Environment", "value": "Production"}])`},
+ {t:'viz',h:'SageMaker HyperPod training throughput',id:'hyperpod'},
+ {t:'cols',h:'Advanced training optimization (custom models + fine-tuning)',i:[['🔗 Checkpointless training','Checkpoints cost 5-15% of training time','Peer-to-peer state recovery','Recovery in seconds, not minutes','Use: runs > 24 h, checkpoint I/O bottleneck, 9-13% time reduction matters'],['🪗 Elastic training','Min + max resources, scales with cluster availability','Utilization 60-70% → 85-95%','Training time −10-15%','Cost −10-15%','Use: flexible deadlines, shared clusters'],['➕ Combined','9-13% time reduction','10-15% cost reduction','20-25% total efficiency gain','NOT for Bedrock inference (Bedrock optimizes infra automatically)']]},
+ {t:'cols',h:'Token processing optimization (3 categories)',i:[['🚧 Bottleneck indicators','Tokens/second drops at peak','High memory, low compute utilization','Higher latency for similar inputs','Uneven use across processing units','Queue buildup in normal conditions'],['🛠️ Techniques','Dynamic batch sizing by input length','Memory-efficient attention for long sequences','Optimized tokenization','Parallel multi-token generation','Cache frequently used parameters'],['📈 Monitor','Tokens per second','Latency by input length category','Memory during token processing','Compute efficiency','Queue depth + backlog']]},
+ {t:'cols',h:'Utilization monitoring strategies (3 tabs)',i:[['🖥️ Infrastructure','Amazon CloudWatch + AWS X-Ray','CPU by workload type','Memory allocation','GPU utilization + memory','Network + storage I/O'],['🤖 Model performance','Latency distributions','Requests or tokens per second','Token generation rates','Accuracy by input type','Error rates'],['💼 Business impact','User satisfaction','App performance + availability','Cost per inference','Revenue impact','SLA compliance']]},
+ {t:'tiles',h:'Auto-scaling for GenAI traffic patterns',i:[['💥','Traffic characteristics','Bursts during generation · variable consumption · per-model patterns'],['🧮','Optimized policies','Account for init time + memory · multi-metric composite health'],['🔮','Pattern prediction','Historical data + ML · seasonal trends → predictive scaling']]},
+ {t:'flow',h:'Continuous improvement: 4 steps',n:1,i:[['📏','Baselines','30 days · Average, Maximum, Minimum · improvement % = (current − baseline) ÷ baseline × 100'],['🅰️','A/B tests','Validate before full rollout'],['📊','Monitor results','Measure each initiative'],['🔁','Iterate + refine','Feedback loops auto-adjust config']]},
+ {t:'table',h:'Monitoring challenges → solutions',hd:['Challenge','Solution'],r:[['⏳ Variable processing times','Percentile-based metrics + distribution analysis'],['🕸️ Complex dependencies','Distributed tracing + correlation analysis'],['🤖 AI-specific metrics','Custom metrics for tokens + model performance'],['🔔 Alert fatigue','Intelligent, context-aware thresholds'],['🔍 Performance attribution','Detailed logging + profiling']]},
+ {t:'tiles',h:'Best practices + troubleshooting',i:[['🎯','Biggest bottleneck first','Then incremental changes, measure each'],['🧭','Multi-dimensional monitoring','Balance throughput vs cost'],['🩺','Systematic troubleshooting','Prioritize by severity + likelihood'],['📚','Document + automate','Known fixes + automated remediation']]},
+ {t:'pin',x:'Steady traffic + consistent low latency + predictable cost → provisioned throughput (model units). Only 35% used → right-size it, never add units.'}]},
+{id:'l8',g:'Caching',t:'Caching Strategies',v:'Do not pay the model twice: cache by meaning, fingerprint results, hash requests, serve from the edge.',e:'A teacher keeps a notebook of answered questions. When someone asks the same thing in different words, the teacher reads from the notebook instead of working it out again.',b:[
+ {t:'vs',h:'Why GenAI caching is different',a:['🌐 Traditional web caching','Exact matches only','Deterministic content','Same URL = same answer'],b:['🧠 Intelligent GenAI caching','Probabilistic model outputs','Semantically similar requests','Balance hit rate vs response quality','Needs invalidation strategy']},
+ {t:'tiles',h:'Core caching principles',i:[['🧭','Semantic similarity','Same concept, different text'],['🟰','Response equivalence','When a cached answer is good enough'],['🧷','Context preservation','Context for accurate matches'],['🎚️','Quality thresholds','Acceptable similarity for a hit'],['♻️','Invalidation strategies','Freshness over time']]},
+ {t:'tiles',h:'Benefits',i:[['💰','Cost reduction','Skip repeat invocations'],['⚡','Improved latency','Cached is faster'],['📈','Scalability','More volume, not more cost'],['😊','User experience','Consistent, fast answers'],['🔋','Resource optimization','Less load on FMs']]},
+ {t:'viz',h:'Semantic cache: drag the similarity threshold',id:'semcache'},
+ {t:'cols',h:'Semantic caching (3 categories)',i:[['🧠 Understanding similarity','Vector embeddings of meaning','Similarity thresholds = hit criteria','Context awareness (history)','Intent recognition','Domain-specific similarity models'],['🛠️ Implementing','Embedding model by domain + accuracy','Vector database for similarity search','Threshold configuration + tuning','Fast cache storage','Low-latency lookups + monitoring'],['🚀 Optimizing','Vector indexing','Cache warming with common queries','Usage-based eviction','Hierarchical multi-level similarity','Auto threshold adjustment']]},
+ {t:'flow',h:'Result fingerprinting: 4 steps',n:1,i:[['🧬','Generate fingerprints','content_hash = sha256(strip + lower) · embedding_hash = md5 · length, word_count, response_type'],['⚖️','Compare','Same hash → 1.0 · different type → 0.0 · else length × 0.3 + words × 0.7'],['🗄️','Optimize storage','Specialized DB or indexes'],['📊','Monitor effectiveness','Tune thresholds (similarity_threshold 0.85)']]},
+ {t:'viz',h:'Deterministic request hashing: 2 messy requests, 1 key',id:'hash'},
+ {t:'cols',h:'Deterministic request hashing (3 tabs)',i:[['#️⃣ Hash generation','Prompt normalization (whitespace, formatting)','Parameter standardization','Context inclusion for conversation-aware caching','Salt management: security + cache isolation','Collision handling'],['🧹 Request normalization','Remove irrelevant formatting + whitespace','Sort + standardize parameters','Trim context to relevant history','Language standardization','Preserve intent'],['🔑 Cache key optimization','Hierarchical keys (multi-level)','Compression','Indexing for fast lookup','Partitioning for distributed caches','Expiration policies']]},
+ {t:'viz',h:'Edge caching: 3 tiers',id:'edge'},
+ {t:'cols',h:'Cache consistency models',i:[['🌊 Eventually consistent','OK when slight update delays are fine','Async replication + conflict resolution','High availability + partition tolerance'],['🔒 Strong consistency','Immediate consistency required','Consensus: Raft, PBFT','Higher latency, guaranteed consistency'],['🔀 Hybrid','By content criticality','Time-sensitive → strong','General AI content → eventual']]},
+ {t:'tiles',h:'Edge implementation + performance',i:[['🌍','Geographic distribution','Based on user locations'],['🔄','Sync + content distribution','Consistency + efficient population'],['⚖️','Compliance','Regional regulations + data sovereignty'],['🔌','Network optimization','Node connectivity'],['🔥','Performance','Predictive warming · dynamic distribution · intelligent routing']]},
+ {t:'flow',h:'Prompt caching: 4 steps',n:1,i:[['🔍','Identify patterns','Numbers → {NUMBER} · proper nouns → {PROPER_NOUN} · emails → {EMAIL} · sort by frequency'],['🧩','Template caching','md5(template) key · reuse processing + substitute variables'],['🎯','Optimize matching','Exact + similarity-based'],['📊','Monitor','Hit rates, template usage, gains']]},
+ {t:'table',h:'Model-specific caching (Nova)',hd:['Model','Target hit rate','Strategy'],r:[['Nova 2 Sonic','70%+','Aggressive · lookup < 20 ms to keep < 200 ms · cache if < 200 ms, < 512 output tokens, conversational'],['Nova 2 Lite','80%+','Aggressive semantic matching · amplifies already-low cost'],['Nova 2 Pro','50%','Careful reuse · detailed outputs vary · shorter TTL (24 hours)']]},
+ {t:'viz',h:'calculate_lite_cache_roi() calculator',id:'roi'},
+ {t:'cols',h:'Monitoring and maintenance (3 categories)',i:[['📊 Cache metrics','Hit rate per strategy','Response time improvement','Cost saved (avoided invocations)','Storage utilization + growth','Invalidation frequency'],['🧽 Maintenance','Automated expiration + cleanup','Review thresholds regularly','Storage optimization + compression','Cache warming for new content','Health monitoring + alerts'],['🩺 Troubleshooting','Low hit rate → thresholds + normalization','Storage growth → eviction + compression','Slow → indexing + lookup algorithms','Inconsistency → sync + invalidation','Quality issues → thresholds + validation']]},
+ {t:'bigs',h:'Case studies',i:[['60%','','cache hit rate · e-commerce semantic caching of recommendations'],['−45%','','recommendation generation cost'],['−35%','','content generation cost · result fingerprinting'],['70%','','faster support responses · prompt caching'],['−50%','','support model invocation cost']]},
+ {t:'cols',h:'Case study details',i:[['🛒 E-commerce recommendations','Product embeddings + user preference vectors','Cache recommendation LOGIC, not product lists','Preference clustering for segmentation','Dynamic inventory integration','A/B tests for thresholds · real-time monitoring'],['✍️ Content generation','Articles + social posts','Quality scoring for cache eligibility','Multi-level similarity per content type','Editorial workflow validation','Auto refresh for trending topics'],['🎧 Customer support','Intent classification → cache keys','Templates with variable substitution','Escalation for misses + complex cases','Satisfaction tracking','Learning from interactions']]},
+ {t:'tiles',h:'Best practices',i:[['📐','Design principles','Hit rate vs quality · complexity has overhead'],['🚀','Performance optimization','Regular analysis · auto-tune parameters'],['✅','Quality assurance','Validation, scoring, feedback · A/B test thresholds']]},
+ {t:'pin',x:'Same question, different words → semantic caching above a similarity threshold. Exact-match or raw-prompt hashing only hits identical text.'}]},
+{id:'gx1',g:'➕ Beyond the course · extra sources',t:'Exam gap-fillers: tiers, prompt caching, cost tracking',v:'Pick the cheapest tier the user can tolerate, cache the static prefix inside Bedrock, and tag every workload so the bill shows who spent it.',e:'A family phone plan: night-time data is cheaper if you can wait (Batch, Flex), a downloaded playlist does not use data twice (prompt cache), and each kid gets their own SIM so you know who used what (tagged inference profiles).',b:[
+ {t:'viz',h:'Bedrock inference tiers: pick a scenario',id:'gxtier'},
+ {t:'cols',h:'Tier rules the exam uses',i:[['📦 Batch inference','JSONL in S3 → results in S3','Asynchronous · about 50% cheaper on supported models','Never right when a user waits on a screen'],['🐢 Flex','About 50% cheaper than Standard (sources)','Still synchronous, may be slower','Evaluations, summarization backlogs'],['🚀 Priority','Premium price (sources cite +75% per token)','Preferential processing · AWS cites up to ~25% better output tokens/s','Latency-critical, customer-facing'],['🏗️ Provisioned Throughput','Model units, billed per hour','Pays off only at steady, high volume','Does NOT fix occasional throttling']]},
+ {t:'viz',h:'Bedrock prompt caching: watch the 5-minute TTL',id:'gxcache'},
+ {t:'code',h:'Converse API: one cachePoint after the static prefix',x:`response = bedrock_runtime.converse(
+    modelId=MODEL_ID,                          # model or inference profile
+    system=[
+        {"text": LONG_POLICY_DOCUMENT},        # static, same on every call
+        {"cachePoint": {"type": "default"}}    # cache everything above this
+    ],
+    messages=[{"role": "user",
+               "content": [{"text": user_question}]}],   # variable, last
+    inferenceConfig={"maxTokens": 300}
+)
+u = response["usage"]
+print(u.get("cacheWriteInputTokens"), u.get("cacheReadInputTokens"))
+# 1st call: cache write · later calls inside the TTL: cache read (discounted)`},
+ {t:'tiles',h:'Prompt caching facts',i:[['📍','cachePoint','Marks the end of a reusable prefix: system prompt, tool definitions, long documents'],['🔢','Minimum tokens','Per checkpoint, model-specific (sources: 512 to 4,096)'],['⏳','TTL','Default 5 min, reset on every hit · 1 hour on some Anthropic models'],['💸','Price','Reads discounted · writes may cost a little more · AWS: up to 90% lower cost, up to 85% lower latency'],['🧱','Order matters','Static first, variable last, or the prefix never matches'],['📈','Watch it','Cache read / write token counts in the response usage and CloudWatch']]},
+ {t:'fork',h:'Prompt cache or semantic cache?',q:'What exactly repeats?',l:['📜 The same long prefix','Bedrock prompt caching (built in)','Model still runs · prefix not reprocessed','Every user still gets a fresh answer'],r:['💬 Similar questions from many users','Semantic cache in front of the model','Amazon ElastiCache for Valkey vector search (MemoryDB if it must be durable)','Hit = no model call at all']},
+ {t:'flow',h:'Bedrock cost per team: 5 steps',n:1,i:[['🏷️','Application inference profile','One per team or app, tagged (CostCenter, App)'],['📞','Call it by ARN','modelId = profile ARN · CloudWatch metrics per profile'],['✅','Activate cost allocation tags','In Billing · tags are NOT retroactive'],['📊','Cost Explorer','Group and filter by tag · trends + forecast'],['🚨','Budgets + Cost Anomaly Detection','Budgets = your thresholds · Anomaly Detection = ML, no thresholds, SNS alerts']]},
+ {t:'code',h:'Create a tagged application inference profile (boto3)',x:`bedrock = boto3.client("bedrock")
+p = bedrock.create_inference_profile(
+    inferenceProfileName="claims-team-assistant",
+    modelSource={"copyFrom": FOUNDATION_MODEL_OR_SYSTEM_PROFILE_ARN},
+    tags=[{"key": "CostCenter", "value": "claims"}]
+)
+runtime.converse(modelId=p["inferenceProfileArn"], messages=msgs)
+# Activate "CostCenter" as a cost allocation tag in Billing,
+# then group by it in Cost Explorer (counts from activation onward)`},
+ {t:'tiles',h:'More cost levers missing from the course',i:[['🧮','CountTokens API','Free · returns the token count without running inference · window-fit and cost pre-check'],['🎓','Model distillation','Teacher model answers → smaller student fine-tuned on them · near-teacher quality on one task, lower cost + latency'],['🔀','Intelligent Prompt Routing','Bedrock routes each prompt between models of one family by predicted quality vs cost'],['🌍','Cross-Region inference','No extra routing charge · priced at the source Region'],['✂️','Token controls','maxTokens · fewer chunks · summarized history · "answer in 50 words or less"']]},
+ {t:'table',h:'Exam phrasing → lever',hd:['If the question says…','Pick'],r:[['Same long system prompt or document on every call','Prompt caching'],['Many near-identical questions','Semantic cache (ElastiCache for Valkey)'],['Nightly bulk job, cheapest','Batch inference'],['Not urgent, but still synchronous','Flex tier'],['Latency-critical at peak','Priority tier or Provisioned Throughput'],['Teacher-level quality, smaller and cheaper','Model distillation'],['Charge back GenAI cost per team','Application inference profiles + cost allocation tags'],['Sudden spend spike (runaway agent loop)','Cost Anomaly Detection + Budgets'],['Occasional ThrottlingException','Backoff with jitter, cross-Region inference, quota increase (not PT)']]},
+ {t:'pin',x:'Same prefix → prompt caching (model still runs). Similar questions → semantic cache (model skipped). Can wait → Batch (async) or Flex (sync). Per-team cost → tagged application inference profiles. Spike with no threshold set → Cost Anomaly Detection.'}]},
+{id:'ep1',g:'📘 Exam Prep Plan · Task 4.1',t:'Exam prep: cost optimization and resource efficiency',v:'Measure quality per dollar, route each query to the cheapest model that passes, run what can wait in batch, and stop at the first cache layer that can answer.',e:'Buying school supplies: a pencil does most homework, a calculator only for maths, you buy the bulk pack once a term, and you check your drawer before going to the shop.',b:[
+ {t:'table',h:'Task 4.1 checklist (✓ = already on this page)',hd:['Task 4.1 skill','Knowledge items','Where on this page'],r:[['💬 Token efficiency','✓ token estimation and tracking · ✓ context window optimization · ✓ response size controls · ✓ prompt compression · ✓ context pruning · ✓ response limiting','✓ Token Estimation and Tracking · ✓ Advanced Techniques for Token Efficiency'],['🧮 Cost-effective model selection','✓ cost-capability tradeoff · ✓ tiered usage by query complexity · ✓ inference cost vs response quality · ✓ price-to-performance ratio · ➕ efficient inference patterns','✓ Cost-Capability Tradeoff Evaluation · ✓ Tiered Model Usage for Query Complexity · ➕ decision matrix + patterns below'],['🚀 High-performance FM systems','✓ batching · ✓ capacity planning · ✓ utilization monitoring · ✓ auto-scaling · ✓ provisioned throughput optimization','✓ Batching Strategies for Enhanced Throughput · ✓ Capacity Planning and Auto-Scaling · ✓ Throughput Optimization and Utilization Monitoring'],['🗄️ Intelligent caching','✓ semantic caching · ✓ result fingerprinting · ✓ edge caching · ✓ deterministic request hashing · ✓ prompt caching','✓ Caching Strategies · ✓ Exam gap-fillers: tiers, prompt caching, cost tracking · ➕ tiered cache path below']]},
+ {t:'flow',h:'Course video: a cost-effective model selection loop',n:1,i:[['📏','Define quality metrics','What counts as acceptable per use case'],['🧪','Comparative testing','Bedrock Model Evaluation: several models, quality + cost'],['🔀','Intelligent routing','Cheapest model that meets the threshold (Intelligent Prompt Routing)'],['🏷️','Cost monitoring','Inference-level cost allocation tags + Cost Explorer'],['🔁','Adjust','New data, new models, new prices → refine the rules']]},
+ {t:'viz',h:'Price-to-performance decision matrix: pick the query type and the quality bar',id:'epmatrix'},
+ {t:'cols',h:'Efficient inference patterns (course video)',i:[['📦 Batch what can wait','Non-real-time work → batch processing','Example: product descriptions pre-generated in a nightly batch job, not on every page view','Same quality, much lower cost'],['🗄️ Cache what repeats','Response caching for common queries','Prompt caching for repeated prompt parts','Fewer inference calls'],['🛑 Limits and exit conditions','Stopping conditions on GenAI workflows','Monitor execution patterns','Prevents runaway resource use'],['↘️ Graceful fallback','Degrade to a cheaper model when appropriate','Match model capability to the task','Never the big model by default']]},
+ {t:'viz',h:'Tiered caching: which layer answers this request?',id:'eptier'},
+ {t:'tiles',h:'Services the Exam Prep Plan skill lists add',i:[['🧪','Bedrock Model Evaluation','Compare model quality across dimensions against cost'],['🪜','AWS Step Functions','Automated workflows that test prompt structures for token efficiency'],['📚','Lambda recursive summarization','Compress long documents, keep key facts, fit the context window'],['🧱','AWS CloudFormation','Capacity planning templates that right-size GenAI infrastructure'],['🔨','Lambda load testing','Find the best configuration for each workload pattern'],['📬','Amazon SQS','Queue high-volume requests, smooth demand spikes'],['🧭','OpenSearch Service','Vector store behind a semantic cache'],['⚡','ElastiCache or DynamoDB','Store reusable prompt components and cached results'],['📊','CloudWatch cache analytics','Hit rate dashboards, tune TTL and invalidation']]},
+ {t:'fork',h:'Decision rule: SageMaker LLM endpoint is under-utilised',q:'GPUs half idle, costs high',l:['✅ Fill each instance first','Right-size the max sequence length','Raise the rolling batch size','Tensor parallel degree + multiple replicas','Inference components to pack models'],r:['✗ Trap: scale out','More instances = more idle GPUs','Fixes nothing if each GPU is under-used','Scale out only after utilization per instance is high']},
+ {t:'cols',h:'Traps from the Exam Prep Plan and Concise notes',i:[['✗ Largest model by default','"Most cost-effective" = smallest model that meets quality'],['✗ Provisioned Throughput for low or unpredictable traffic','Pays for idle capacity · use on-demand or batch'],['✗ Temperature to shorten answers','Length is max_tokens · temperature = randomness'],['✗ Characters ÷ 4 or words × 1.5','Use the model-specific tokenizer'],['✗ Exact-match hashing only','Misses paraphrases · add a semantic cache'],['✗ Caching personalised or time-sensitive answers','Stale or leaked answers · bypass the response cache'],['✗ Always the smallest response size','Can break effectiveness · size by query complexity']]},
+ {t:'flow',h:'🛠️ Hands-on (bonus 4.1): cost-optimized support assistant',n:1,i:[['🚪','API Gateway → Lambda router','Entry point for every query'],['🔢','Token optimizer','estimate_tokens · prune_context (keep last 2 turns) · compress_prompt (target 30%) · max_tokens by complexity + user tier'],['🗄️','Semantic cache','DynamoDB lookup before any model call'],['🧮','Model selector','Small / medium / large model by complexity, cost per 1K tokens'],['📈','CloudWatch + tradeoff analysis','Cost and quality per model from query history → recommendations']]},
+ {t:'tiles',h:'Source notes for the hands-on',i:[['⚠️','Token estimate','The bonus code uses ~4 characters per token as a rough guess and itself says to use model-specific tokenizers in production (Q4.2 agrees)'],['🕰️','Model names','The bonus uses older Claude Instant / Claude 2 / Claude 3 IDs and prices · check current Bedrock model IDs and pricing'],['💸','Cost','The bonus can create AWS charges: billing alerts on, clean up after']]},
+ {t:'pin',x:'Cheapest model that passes the quality bar, measured as cost per quality point. Batch what can wait, cache what repeats (edge → memory → hash → semantic → prompt cache), cap max_tokens, set exit conditions. Fill GPUs before adding instances.'}]}
+];
+
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+VIZ.when=el=>{el.innerHTML=`<svg viewBox="0 0 900 240" style="width:100%"><g font-weight="800" font-size="13" text-anchor="middle">
+<rect x="40" y="16" width="260" height="34" rx="8" fill="#eef2ff" stroke="${C.a}"/><text x="170" y="38">✍️ build prompt</text>
+<rect x="330" y="16" width="190" height="34" rx="8" fill="${C.k}"/><text x="425" y="38" fill="#fff">🤖 invoke_model</text>
+<rect x="550" y="16" width="310" height="34" rx="8" fill="#ecfeff" stroke="${C.c}"/><text x="705" y="38">📬 response, then days of logs</text></g>
+<g font-size="12.5" font-weight="700">
+<text x="40" y="84" fill="${C.a}">🔮 PRE-PROCESSING ESTIMATION</text><rect class="wb" data-x="40" x="40" y="92" width="260" height="16" rx="8" fill="${C.a}"/><text x="312" y="105" fill="${C.m}">tokenizer guess → can still block, warn, shrink</text>
+<text x="520" y="144" fill="${C.c}">⏱️ REAL-TIME CALCULATION</text><rect class="wb" data-x="520" x="520" y="152" width="120" height="16" rx="8" fill="${C.c}"/><text x="510" y="165" text-anchor="end" fill="${C.m}">exact usage in response · cost already paid</text>
+<text x="650" y="204" fill="${C.p}">📊 BATCH ANALYSIS</text><rect class="wb" data-x="650" x="650" y="212" width="210" height="16" rx="8" fill="${C.p}"/><text x="640" y="225" text-anchor="end" fill="${C.m}">trends, forecasts, budgets across many calls</text></g>
+<text id="wm" x="425" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="${C.r}" opacity="0">💸 cost incurred</text>
+<line id="wc" x1="40" y1="56" x2="40" y2="234" stroke="${C.y}" stroke-width="3"/></svg>`;
+ const cur=$('#wc',el),bs=[...el.querySelectorAll('.wb')],wm=$('#wm',el),t0=performance.now();
+ (function lp(t){const x=40+(Math.max(0,t-t0)/1000*110)%840;cur.setAttribute('x1',x);cur.setAttribute('x2',x);bs.forEach(b=>b.setAttribute('opacity',x>=+b.dataset.x?1:.18));wm.setAttribute('opacity',x>=425?1:0);requestAnimationFrame(lp)})(t0)};
+
+VIZ.gate=el=>{const Z=[['✅ OK','within budget',C.g,'#ecfdf5'],['⚠️ Warning','approaching budget limits',C.y,'#fffbeb'],['🔶 Important','exceeding cost thresholds',C.p,'#fdf2f8'],['🚨 Emergency','circuit breakers / service limits',C.r,'#fef2f2']];
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px"><div><div class="rowlab">1 · controlled_invoke(max_cost_cents=100)</div>
+<svg viewBox="0 0 400 110" style="width:100%"><rect x="10" y="46" width="380" height="16" rx="8" fill="${C.l}"/><rect id="gb" x="10" y="46" width="0" height="16" rx="8" fill="${C.a}"/><line x1="200" y1="32" x2="200" y2="76" stroke="${C.r}" stroke-width="3"/><text x="200" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="${C.r}">limit 100¢</text><text x="10" y="94" font-size="12" fill="${C.m}">0¢</text><text x="390" y="94" text-anchor="end" font-size="12" fill="${C.m}">200¢</text></svg>
+<label style="font-size:13px;font-weight:700">estimated cost <input id="gi" type="range" min="0" max="200" value="60" style="width:100%;accent-color:${C.a}"></label><div class="sgt" id="gt" style="font-size:22px"></div></div>
+<div><div class="rowlab">2 · Multi-level alerting on budget used</div><div class="lad" id="gl">${Z.map(z=>`<div>${z[0]}<em>${z[1]}</em></div>`).join('')}</div>
+<label style="font-size:13px;font-weight:700">budget used <b id="gp"></b><input id="gu" type="range" min="0" max="150" value="90" style="width:100%;accent-color:${C.a}"></label><div class="cap">zone boundaries are illustrative · auto-responses: lower temperature, smaller model, limit access</div></div></div>`;
+ const gi=$('#gi',el),gu=$('#gu',el),rows=[...el.querySelectorAll('#gl div')];
+ const u=()=>{const v=+gi.value;$('#gb',el).setAttribute('width',v/200*380);$('#gb',el).setAttribute('fill',v>100?C.r:C.a);$('#gt',el).innerHTML=v>100?`<span style="color:${C.r}">⛔ ValueError: ${v}¢ exceeds limit</span>`:`<span style="color:${C.g}">✅ invoke_with_tracking()</span>`;
+  const p=+gu.value,k=p<80?0:p<100?1:p<120?2:3;$('#gp',el).textContent=p+'%';rows.forEach((r,i)=>{const on=i===k;r.style.borderColor=on?Z[i][2]:'';r.style.background=on?Z[i][3]:'';r.style.opacity=on?1:.45})};
+ gi.oninput=gu.oninput=u;u()};
+
+VIZ.compress=el=>{const E=[['🧹 Remove redundancy','Please analyze the following customer feedback and provide a detailed summary of the main themes, issues, and recommendations. The customer feedback is from our e-commerce platform and includes reviews, ratings, and comments from users who have purchased products from our online store.',87,'Analyze this e-commerce customer feedback. Summarize main themes, issues, and recommendations.',22,'75%'],['🧱 Structured format','I need you to perform sentiment analysis on the customer review text that I will provide. Please tell me if the sentiment is positive, negative, or neutral, and also provide a confidence score between 0 and 1, and list the key themes you identify.',45,'Task: Sentiment analysis\nInput: [customer review text]\nOutput format:\n- Sentiment: [positive/negative/neutral]\n- Confidence: [0-1]\n- Key themes: [list]',23,'49%'],['🔤 Abbreviation template','Analyze this software documentation and identify any application programming interface endpoints, software development kit references, and user interface components.',35,'Analyze this software documentation. Identify API endpoints, SDK references, and UI components.',18,'49%']];
+ const bs=H('div','btns'),box=H('div','');el.append(bs,box);
+ const show=k=>{[...bs.children].forEach((b,i)=>b.classList.toggle('on',i===k));const [_,a,at,b,bt,s]=E[k];
+  box.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:13px;color:${C.m}"><div class="rowlab">Before · ${at} tokens</div>${a}</div><div style="border:2px solid ${C.a};border-radius:12px;padding:12px;font-size:13px;white-space:pre-wrap;font-weight:600"><div class="rowlab" style="white-space:normal">After · ${bt} tokens</div>${b}</div></div>
+<div class="mbar" style="margin-top:14px"><div style="font-weight:700">Before</div><div class="t" data-w="${at/87*100}" style="background:#9ca3af">${at} tokens</div><div style="font-weight:700">After</div><div class="t" data-w="${bt/87*100}" style="background:${C.a}">${bt} tokens</div></div><div class="sgt">saved ${at-bt} tokens · <span style="color:${C.g}">${s} reduction</span></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('.t').forEach(t=>t.style.width=Math.max(14,t.dataset.w)+'%')))};
+ E.forEach((e,i)=>{const b=H('button','',e[0]);b.onclick=()=>show(i);bs.appendChild(b)});show(0)};
+
+VIZ.prune=el=>{const S=[400,650,300,800,500,700,350,600,450,900,300,550],MAX=3000,cl=[C.a,C.c,C.p,C.y,C.g,'#6366f1'];
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:${C.m};margin-bottom:4px"><span>CONTEXT BUDGET = 3,000 TOKENS · newest on the right</span><span id="pu"></span></div><div id="pw" style="display:flex;justify-content:flex-end;height:50px;border:2px solid ${C.k};border-radius:10px;overflow:hidden;background:#fff"></div><div class="rowlab" style="margin-top:12px">🗑 Dropped first-in-first-out</div><div class="tray" id="pt"></div><div class="cap">Walk back from the newest message, keep while it still fits, stop at the first one that does not.</div>`;
+ const pw=$('#pw',el),pt=$('#pt',el),pu=$('#pu',el);let n=0;
+ const step=()=>{n=n%S.length+1;if(n===1)pt.innerHTML='';let rem=MAX,keep=[];for(let i=n-1;i>=0;i--){if(rem>=S[i]){keep.unshift(i);rem-=S[i]}else break}
+  pw.innerHTML=keep.map(i=>`<div style="width:${S[i]/MAX*100}%;background:${cl[i%6]};color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;border-left:2px solid #fff;white-space:nowrap;overflow:hidden">m${i+1} · ${S[i]}</div>`).join('');
+  pt.innerHTML='';for(let i=0;i<(keep[0]||0);i++)pt.appendChild(H('span','chip',`m${i+1}`));pu.textContent=`used ${(MAX-rem).toLocaleString()} / 3,000`};
+ step();setInterval(step,1500)};
+
+VIZ.discount=el=>{const X=r=>40+(Math.log10(r)-4)/3*820,Y=d=>150-d*600;
+ el.innerHTML=`<svg viewBox="0 0 900 200" style="width:100%"><g font-size="12" font-weight="700" fill="${C.m}">
+<line x1="40" y1="150" x2="860" y2="150" stroke="${C.l}" stroke-width="2"/>
+${[[1e4,'10K'],[1e5,'100K'],[1e6,'1M'],[1e7,'10M']].map(([r,l])=>`<line x1="${X(r)}" y1="146" x2="${X(r)}" y2="156" stroke="${C.m}"/><text x="${X(r)}" y="172" text-anchor="middle">${l}</text>`).join('')}
+<text x="450" y="194" text-anchor="middle">scaled monthly requests (log scale)</text></g>
+<path d="M40 ${Y(0)} H${X(1e5)} V${Y(.1)} H${X(1e6)} V${Y(.15)} H860" fill="none" stroke="${C.a}" stroke-width="4"/>
+<g font-size="13" font-weight="800"><text x="${(40+X(1e5))/2}" y="${Y(0)-10}" text-anchor="middle">0%</text><text x="${(X(1e5)+X(1e6))/2}" y="${Y(.1)-10}" text-anchor="middle" fill="${C.a}">10% off</text><text x="${(X(1e6)+860)/2}" y="${Y(.15)-10}" text-anchor="middle" fill="${C.g}">15% off</text></g>
+<circle id="dd" r="9" fill="${C.y}" stroke="#fff" stroke-width="3"/></svg>
+<div class="sl"><label>usage <input type="range" min="0" max="300" value="150"></label></div><div class="sgt" id="dt" style="font-size:22px"></div>`;
+ const r=el.querySelector('input'),d=$('#dd',el),t=$('#dt',el);const u=()=>{const q=Math.round(10**(4+r.value/100)),dc=q>1e6?.15:q>1e5?.1:0;d.setAttribute('cx',X(q));d.setAttribute('cy',Y(dc));t.innerHTML=`${q.toLocaleString()} requests → discount_rate <span style="color:${C.a}">${dc}</span> → cost × ${(1-dc).toFixed(2)}`};r.oninput=u;u()};
+
+VIZ.scatter=el=>{const M=[['claude-3-opus',90,85,.015],['gpt-4-turbo',88,82,.01],['claude-3-sonnet',80,80,.003],['gpt-3.5-turbo',75,78,.0015],['claude-3-haiku',70,75,.00025],['amazon.nova-pro-v2:0',82,81,.00008,1200,'Complex reasoning with detailed outputs'],['amazon.nova-sonic-v2:0',72,76,.00008,150,'Real-time conversational AI requiring <200ms response'],['amazon.nova-lite-v2:0',68,72,.00006,800,'High-volume, cost-sensitive workloads']];
+ const X=c=>60+(Math.log10(c)+4.4)/2.7*780,Y=r=>260-(r-64)/30*230;
+ el.innerHTML=`<div style="display:grid;grid-template-columns:1fr;gap:12px"><svg viewBox="0 0 900 300" style="width:100%"><g font-size="12" font-weight="700" fill="${C.m}">
+<line x1="60" y1="260" x2="860" y2="260" stroke="${C.l}" stroke-width="2"/><line x1="60" y1="20" x2="60" y2="260" stroke="${C.l}" stroke-width="2"/>
+${[.0001,.001,.01].map(c=>`<text x="${X(c)}" y="280" text-anchor="middle">$${c}</text><line x1="${X(c)}" y1="20" x2="${X(c)}" y2="260" stroke="${C.l}" stroke-dasharray="4 4"/>`).join('')}
+${[70,80,90].map(r=>`<text x="50" y="${Y(r)+4}" text-anchor="end">${r}</text>`).join('')}
+<text x="460" y="298" text-anchor="middle">cost per 1K tokens (log scale) →</text><text x="74" y="30">↑ reasoning</text></g>
+${M.map((m,i)=>{const nv=m[0].startsWith('amazon');const left=i===7||i===4||i===0;return`<g class="sd" data-i="${i}" style="cursor:pointer"><circle cx="${X(m[3])}" cy="${Y(m[1])}" r="9" fill="${nv?C.y:C.a}" stroke="#fff" stroke-width="2"/><text x="${X(m[3])+(left?-14:14)}" y="${Y(m[1])+4}" text-anchor="${left?'end':'start'}" font-size="12.5" font-weight="700">${m[0].replace('amazon.','').replace('-v2:0','')}</text></g>`}).join('')}</svg>
+<div id="si" style="border:2px solid ${C.a};border-radius:12px;padding:12px 14px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"></div></div><div class="cap"><b style="color:${C.y}">Yellow</b> = Amazon Nova baselines · bottom-left = cheap, top-right = strong but costly · Nova Pro: reasoning 82 at $0.00008</div>`;
+ const si=$('#si',el),gs=[...el.querySelectorAll('.sd')];let cur=5,auto=true;
+ const show=i=>{cur=i;gs.forEach((g,k)=>g.style.opacity=k===i?1:.45);const m=M[i];si.innerHTML=`<b style="font-size:15px">${m[0]}</b><div>🧠 reasoning <b>${m[1]}</b></div><div>✍️ quality <b>${m[2]}</b></div><div>🪙 $<b>${m[3]}</b> per 1K tokens</div>${m[4]?`<div>⏱️ latency <b>${m[4]} ms</b></div><div style="color:${C.m};margin-top:4px">${m[5]}</div>`:''}`};
+ gs.forEach(g=>g.onclick=()=>{auto=false;show(+g.dataset.i)});show(5);setInterval(()=>{if(auto)show((cur+1)%M.length)},2200)};
+
+VIZ.router=el=>{let lat=0,cost=0;el.innerHTML=`<div class="sl" style="justify-content:flex-start"><label>complexity_score <input id="rc" type="range" min="0" max="100" value="35"> <b id="rv"></b></label></div>
+<div class="rowlab">latency_requirement_ms</div><div class="btns" id="rl"><button>&lt; 200 ms</button><button>≥ 200 ms</button></div>
+<div class="rowlab">cost_priority</div><div class="btns" id="rp"><button>high</button><button>normal</button></div>
+<div class="rowlab">classify_complexity_level() → recommended tier</div><div id="rt" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
+<div class="rowlab" style="margin-top:12px">NovaQueryRouter.route_to_nova_tier() → model</div><div class="svc" id="rn"></div><div class="sgt" id="rr" style="font-size:18px"></div>`;
+ const T=[['basic','< 0.3'],['standard','< 0.6'],['advanced','< 0.8'],['premium','≥ 0.8']],N=[['sonic','⚡ Nova 2 Sonic','< 200 ms · complexity_max 0.4'],['lite','💰 Nova 2 Lite','< 1000 ms · complexity_max 0.5'],['pro','🧠 Nova 2 Pro','< 2000 ms · complexity_max 1.0']];
+ $('#rn',el).innerHTML=N.map(n=>`<div data-k="${n[0]}"><b>${n[1]}</b><small>${n[2]}</small></div>`).join('');
+ const u=()=>{const c=$('#rc',el).value/100;$('#rv',el).textContent=c.toFixed(2);[...$('#rl',el).children].forEach((b,i)=>b.classList.toggle('on',i===lat));[...$('#rp',el).children].forEach((b,i)=>b.classList.toggle('on',i===cost));
+  const k=c<.3?0:c<.6?1:c<.8?2:3;$('#rt',el).innerHTML=T.map((t,i)=>`<div style="text-align:center;border-radius:10px;padding:8px;font-weight:800;font-size:13px;border:2px solid ${i===k?C.a:C.l};background:${i===k?C.a:'#fff'};color:${i===k?'#fff':C.m}">${t[0]}<div style="font-size:11px;font-weight:600">${t[1]}</div></div>`).join('');
+  let m,why;if(lat===0){if(c<=.4){m='sonic';why='Ultra-low latency + simple → Sonic'}else{m='pro';why='Too complex for Sonic → escalate to Pro'}}else if(cost===0&&c<.5){m='lite';why='Cost-sensitive + low complexity → Lite'}else{m='pro';why='Complex reasoning / default → Pro'}
+  el.querySelectorAll('#rn div').forEach(d=>d.classList.toggle('on',d.dataset.k===m));$('#rr',el).textContent='▶ '+why};
+ [...$('#rl',el).children].forEach((b,i)=>b.onclick=()=>{lat=i;u()});[...$('#rp',el).children].forEach((b,i)=>b.onclick=()=>{cost=i;u()});$('#rc',el).oninput=u;u()};
+
+VIZ.batch=el=>cv(el,260,(x,W,Hh,t)=>{x.clearRect(0,0,W,Hh);const P=.6,gx=W*.6,gw=Math.min(170,W*.22),sl=8,lanes=[['⚡ REAL-TIME · one request at a time',0],['📦 BATCHED · wait, then fill the GPU',1]];
+ lanes.forEach(([lab,b],li)=>{const y0=li*Hh/2+24,lh=Hh/2-40,sh=lh/sl;x.fillStyle=C.m;x.font='800 12px system-ui';x.textAlign='left';x.fillText(lab,10,y0-8);
+  x.strokeStyle=C.k;x.lineWidth=2;x.strokeRect(gx,y0,gw,lh);x.fillStyle=C.k;x.textAlign='center';x.fillText('GPU',gx+gw/2,y0+lh+14);
+  let busy=0;const lit=[];
+  if(!b){const ph=t%P,k=Math.floor(t/P);if(ph<P*.45){const px=20+(gx-20)*(ph/(P*.45));x.fillStyle=C.a;x.beginPath();x.arc(px,y0+lh/2,7,0,7);x.fill()}else{lit.push(0);busy=1}}
+  else{const cyc=sl*P,c=t%cyc,q=Math.min(sl,Math.floor(c/P)+1),fire=c>cyc-P*1.4;if(!fire){for(let i=0;i<q;i++){x.fillStyle=C.c;x.beginPath();x.arc(gx-24-(i%4)*18,y0+lh/2-12+Math.floor(i/4)*24,7,0,7);x.fill()}x.fillStyle=C.m;x.font='700 11px system-ui';x.fillText(`queue ${q}/${sl}`,gx-60,y0+lh+14)}else{for(let i=0;i<sl;i++)lit.push(i);busy=sl}}
+  for(let i=0;i<sl;i++){x.fillStyle=lit.includes(i)?(b?C.c:C.a):'#f4f4fa';x.fillRect(gx+4,y0+4+i*sh,gw-8,sh-3)}
+  const bx=gx+gw+20,bw=W-bx-14;x.fillStyle=C.k;x.font='800 12px system-ui';x.textAlign='left';x.fillText(b?'8/8 slots when it runs':'1/8 slots busy',bx,y0+16);x.fillStyle=C.m;x.font='600 11.5px system-ui';
+  (b?['✔ lower cost per request','✔ higher throughput','✖ each request waits']:['✔ lowest latency','✖ idle GPU capacity','✖ higher cost per request']).forEach((s,i)=>x.fillText(s,bx,y0+38+i*17))})});
+
+VIZ.infra=el=>{let pat=1,cs=0,perf=0;el.innerHTML=`<div class="sl" style="justify-content:flex-start"><label>monthly tokens <input id="it" type="range" min="0" max="400" value="250"> <b id="iv"></b></label></div>
+<div class="rowlab">workload_pattern</div><div class="btns" id="ip"><button>variable</button><button>steady</button></div>
+<div class="rowlab">cost_sensitivity</div><div class="btns" id="ic"><button>high</button><button>normal</button></div>
+<div class="rowlab">performance_requirement / custom_training</div><div class="btns" id="ix"><button>standard</button><button>maximum or custom training</button></div>
+<div class="svc" id="io"></div><div class="sgt" id="ir" style="font-size:17px"></div>`;
+ const O=[['bed','☁️ Amazon Bedrock Serverless','Not required · automatic scaling'],['trn','🟧 EC2 Trn3 + Trainium 4','Baseline + elastic scaling'],['p6e','🟩 EC2 P6e + NVIDIA GB300','Persistent capacity']];
+ $('#io',el).innerHTML=O.map(o=>`<div data-k="${o[0]}"><b>${o[1]}</b><small>${o[2]}</small></div>`).join('');
+ const u=()=>{const tk=10**(8+$('#it',el).value/100);$('#iv',el).textContent=tk>=1e9?(tk/1e9).toFixed(1)+'B':(tk/1e6).toFixed(0)+'M';
+  [['#ip',pat],['#ic',cs],['#ix',perf]].forEach(([s,v])=>[...$(s,el).children].forEach((b,i)=>b.classList.toggle('on',i===v)));
+  let k,why;if(pat===0||tk<1e10){k='bed';why='Variable workload or under 10B tokens/month → serverless gives best value'}else if(cs===0){k='trn';why=`High volume + cost-sensitive → Trn3 · baseline ${Math.max(1,Math.floor(tk/5e9))} instances (5B tokens each/month) + elastic`}else if(perf===1){k='p6e';why='Maximum performance or custom training → P6e persistent instances'}else{k='bed';why='Default to serverless for operational simplicity'}
+  el.querySelectorAll('#io div').forEach(d=>d.classList.toggle('on',d.dataset.k===k));$('#ir',el).textContent='▶ '+why};
+ [['#ip',v=>pat=v],['#ic',v=>cs=v],['#ix',v=>perf=v]].forEach(([s,f])=>[...$(s,el).children].forEach((b,i)=>b.onclick=()=>{f(i);u()}));$('#it',el).oninput=u;u()};
+
+VIZ.scaling=el=>{const bs=H('div','btns');const md=['Reactive','Predictive','Hybrid'];let st={m:2};md.forEach((m,i)=>{const b=H('button','',m);b.onclick=()=>{st.m=i;[...bs.children].forEach((x,k)=>x.classList.toggle('on',k===i))};bs.appendChild(b)});bs.children[2].classList.add('on');el.appendChild(bs);
+ const base=u=>u<.15||u>.85?.25:.25+.35*Math.sin(Math.PI*(u-.15)/.7),spike=u=>.28*Math.exp(-(((u-.62)/.025)**2)),dem=u=>base(u)+spike(u);
+ const react=u=>Math.ceil((dem(Math.max(0,u-.05))*1.08+.04)*10)/10,pred=u=>base(Math.min(1,u+.03))*1.1+.06,cap=(m,u)=>m===0?react(u):m===1?pred(u):Math.max(pred(u),Math.min(react(u),dem(u)+.08));
+ const cap2=H('div','cap');
+ cv(el,+el.dataset.h,(x,W,Hh,t)=>{x.clearRect(0,0,W,Hh);const L0=50,R0=W-20,T0=20,B0=Hh-34,X=u=>L0+u*(R0-L0),Y=v=>B0-v*(B0-T0)/1.05,N=220,m=st.m;
+  x.fillStyle='#eef2ff';x.beginPath();x.moveTo(X(0),Y(0));for(let i=0;i<=N;i++){const u=i/N;x.lineTo(X(u),Y(dem(u)))}x.lineTo(X(1),Y(0));x.fill();
+  x.fillStyle='rgba(220,38,38,.35)';for(let i=0;i<N;i++){const u=i/N,d=dem(u),c=cap(m,u);if(d>c){x.fillRect(X(u),Y(d),(R0-L0)/N+.5,Y(c)-Y(d))}}
+  x.strokeStyle=C.a;x.lineWidth=2;x.beginPath();for(let i=0;i<=N;i++){const u=i/N;i?x.lineTo(X(u),Y(dem(u))):x.moveTo(X(u),Y(dem(u)))}x.stroke();
+  x.strokeStyle=[C.y,C.c,C.g][m];x.lineWidth=3;x.beginPath();for(let i=0;i<=N;i++){const u=i/N;i?x.lineTo(X(u),Y(cap(m,u))):x.moveTo(X(u),Y(cap(m,u)))}x.stroke();
+  const pk=dem(.62);x.setLineDash([5,4]);x.strokeStyle=C.m;x.lineWidth=1.5;[[.25,'baseline capacity'],[pk,'peak demand']].forEach(([v,l])=>{x.beginPath();x.moveTo(L0,Y(v));x.lineTo(R0,Y(v));x.stroke();x.fillStyle=C.m;x.font='700 11px system-ui';x.textAlign='left';x.fillText(l,L0+4,Y(v)-4)});x.setLineDash([]);
+  x.fillStyle='rgba(5,150,105,.12)';x.fillRect(L0,Y(pk+.1),R0-L0,Y(pk)-Y(pk+.1));x.fillStyle=C.g;x.font='800 11px system-ui';x.textAlign='right';x.fillText('scaling headroom',R0-4,Y(pk+.1)+12);
+  const u=(t*.09)%1;x.strokeStyle=C.k;x.lineWidth=1;x.beginPath();x.moveTo(X(u),T0);x.lineTo(X(u),B0);x.stroke();x.fillStyle=C.k;x.beginPath();x.arc(X(u),Y(cap(m,u)),5,0,7);x.fill();
+  x.fillStyle=C.m;x.font='700 11px system-ui';x.textAlign='center';['00:00','business hours','surprise spike','24:00'].forEach((s,i)=>x.fillText(s,X([0,.35,.62,1][i]),B0+16));
+  x.textAlign='left';x.font='800 12px system-ui';x.fillStyle=C.a;x.fillText('■ demand',L0+4,T0+4);x.fillStyle=[C.y,C.c,C.g][m];x.fillText('■ capacity ('+md[m]+')',L0+84,T0+4);x.fillStyle=C.r;x.fillText('■ shortfall',L0+250,T0+4)});
+ el.appendChild(cap2);cap2.textContent='Reactive lags every rise · Predictive follows the forecast but misses the surprise spike · Hybrid = predictive baseline + reactive spikes'};
+
+VIZ.pt=el=>{el.innerHTML=`<div style="font-size:12px;font-weight:800;color:${C.m};margin-bottom:4px">PROVISIONED CAPACITY (model units) = 100%</div>
+<div style="position:relative;height:50px;border:2px solid ${C.k};border-radius:10px;overflow:hidden;background:#fef2f2"><div id="pu" style="height:100%;background:${C.a};transition:width .3s;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:800;font-size:13px;white-space:nowrap"></div><div style="position:absolute;top:0;bottom:0;left:80%;width:3px;background:${C.g}"></div><div style="position:absolute;top:2px;left:calc(80% + 6px);font-size:11px;font-weight:800;color:${C.g}">target 0.8</div><div id="pw" style="position:absolute;right:10px;top:16px;font-size:12px;font-weight:800;color:${C.r}"></div></div>
+<input id="pi" type="range" min="5" max="100" value="35" style="width:100%;accent-color:${C.a};margin-top:10px"><div class="sgt" id="pv" style="font-size:21px"></div><div class="cap">Sizing rule from the course: recommended throughput = peak usage × 1.2 (20% headroom), target utilization 80% · zone boundaries illustrative</div>`;
+ const r=$('#pi',el);const u=()=>{const v=+r.value;$('#pu',el).style.width=v+'%';$('#pu',el).textContent=v+'% used';$('#pw',el).textContent=v<92?`${100-v}% idle (paid)`:'';const [t,c]=v<70?['💸 Over-provisioned → right-size DOWN (do not add units)',C.r]:v<=90?['✅ Near the 80% target',C.g]:['⚠️ Headroom almost gone → re-check peak × 1.2',C.y];$('#pv',el).innerHTML=`<span style="color:${c}">${t}</span>`};r.oninput=u;u()};
+
+VIZ.hyperpod=el=>{const R=[['Base training',1000,'1,000 h','#9ca3af'],['With checkpoints (+12%)',1120,'1,120 h',C.r],['Checkpointless (+2%)',1020,'1,020 h',C.g]];
+ el.innerHTML=`<div class="rowlab">Large-model training run (hours)</div><div class="mbar">${R.map(([n,v,l,c])=>`<div style="font-weight:700">${n}</div><div class="t" data-w="${v/1120*100}" style="background:${c}">${l}</div>`).join('')}</div>
+<div class="bigs" style="margin-top:14px"><div class="big"><div class="num">100 h</div><small>saved (9% improvement)</small></div><div class="big"><div class="num">$10,000</div><small>saved per run on P6e at ~$100/GPU-hour</small></div><div class="big"><div class="num">20–25%</div><small>total gain with checkpointless + elastic</small></div></div>
+<div class="rowlab" style="margin-top:14px">Cluster utilization</div><div class="mbar"><div style="font-weight:700">Fixed allocation</div><div class="t" data-w="65" style="background:#9ca3af">60–70%</div><div style="font-weight:700">Elastic training</div><div class="t" data-w="90" style="background:${C.a}">85–95%</div></div>`;
+ new IntersectionObserver(e=>{if(e[0].isIntersecting)el.querySelectorAll('.t').forEach(t=>t.style.width=t.dataset.w+'%')}).observe(el)};
+
+VIZ.semcache=el=>{const K=['How do I reset my VPN?','When are expense reports due?','Office wifi password'],Qs=[['VPN password reset steps?',[.91,.22,.35]],['How do I reset my VPN?',[1,.2,.3]],['Deadline for expense reports?',[.18,.89,.12]],['Book a meeting room for Friday',[.14,.27,.41]],['Reset VPN on my laptop',[.83,.15,.29]]];
+ el.innerHTML=`<div class="sl" style="justify-content:flex-start"><label>similarity threshold <input id="st" type="range" min="50" max="100" value="85"> <b id="sv"></b></label></div><div class="rowlab">Incoming request</div><div id="sq" class="chip" style="font-size:14px;border-color:${C.y}"></div><div class="rowlab" style="margin-top:10px">Cached entries · cosine similarity to request</div><div id="sl"></div><div class="sgt" id="sr" style="font-size:20px"></div><div class="cap">Similarity values are illustrative. Too low a threshold = wrong answers reused · too high = few hits.</div>`;
+ let i=0,h=0,mi=0;const st=$('#st',el);
+ const u=()=>{const th=st.value/100,[q,s]=Qs[i];$('#sv',el).textContent=th.toFixed(2);$('#sq',el).textContent='💬 '+q;const b=s.indexOf(Math.max(...s)),hit=s[b]>=th;
+  $('#sl',el).innerHTML=K.map((k,j)=>`<div style="display:grid;grid-template-columns:230px 1fr 48px;gap:10px;align-items:center;margin:5px 0;font-size:13px"><span style="font-weight:${j===b?800:500}">🗄️ ${k}</span><div style="background:${C.l};border-radius:6px;height:18px;position:relative"><div style="height:100%;width:${s[j]*100}%;border-radius:6px;background:${j===b&&hit?C.g:'#c7d2fe'};transition:width .5s"></div><div style="position:absolute;top:-3px;bottom:-3px;left:${th*100}%;width:3px;background:${C.r}"></div></div><b>${s[j].toFixed(2)}</b></div>`).join('');
+  $('#sr',el).innerHTML=hit?`<span style="color:${C.g}">✅ HIT → serve cached answer, no model call</span>`:`<span style="color:${C.r}">✖ MISS → invoke model, store new answer</span>`};
+ st.oninput=u;u();setInterval(()=>{i=(i+1)%Qs.length;u()},2600)};
+
+VIZ.hash=el=>{const fnv=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};const norm='summarize this ticket|max_tokens=200|temperature=0.3';const key=fnv(norm);
+ el.innerHTML=`<div class="dc">
+<div class="row on"><span class="lab">1 · Raw A</span><span class="chip" style="font-family:ui-monospace,Menlo,monospace">"  Summarize   this ticket "  {temperature: 0.3, max_tokens: 200}</span></div>
+<div class="row on"><span class="lab">1 · Raw B</span><span class="chip" style="font-family:ui-monospace,Menlo,monospace">"summarize this TICKET"  {max_tokens: 200, temperature: 0.3}</span></div>
+<div class="row"><span class="lab">2 · Normalize</span><span class="chip" style="border-color:${C.c}">trim + collapse whitespace</span><span class="chip" style="border-color:${C.c}">lowercase</span><span class="chip" style="border-color:${C.c}">strip formatting</span></div>
+<div class="row"><span class="lab">3 · Standardize</span><span class="chip" style="border-color:${C.a}">sort parameters</span><span class="chip" style="border-color:${C.a}">trim context to relevant history</span><span class="chip" style="border-color:${C.a}">add salt for isolation</span></div>
+<div class="row"><span class="lab">4 · Hash</span><span class="chip" style="font-family:ui-monospace,Menlo,monospace">${norm}</span><span class="chip" style="background:${C.k};color:#fff;border-color:${C.k}">🔑 key ${key}…</span></div>
+<div class="row"><span class="lab">5 · Result</span><span class="chip" style="background:#ecfdf5;border-color:${C.g}">✅ A and B produce the SAME key → second request is a cache hit</span></div></div><div class="cap">Deterministic = same normalized input always gives the same key, across sessions and users (demo hash shown).</div>`;
+ const rows=[...el.querySelectorAll('.row')];let k=1;setInterval(()=>{k=k>=rows.length?1:k+1;rows.forEach((r,j)=>r.classList.toggle('on',j<=k))},1200)};
+
+VIZ.edge=el=>{const ys=[60,130,200],P=(y,d)=>d===0?`M90 ${y} L300 ${y} L90 ${y}`:d===1?`M90 ${y} L300 ${y} L540 130 L300 ${y} L90 ${y}`:`M90 ${y} L300 ${y} L540 130 L790 130 L540 130 L300 ${y} L90 ${y}`;
+ const R=[[0,0,0],[1,1,1.6],[2,0,.8],[0,2,3.4],[1,0,2.4],[2,1,4.2]];
+ el.innerHTML=`<svg viewBox="0 0 900 270" style="width:100%"><g font-size="12.5" font-weight="700" text-anchor="middle">
+${ys.map(y=>`<path d="M90 ${y} L300 ${y} L540 130" fill="none" stroke="${C.l}" stroke-width="3"/>`).join('')}<path d="M540 130 L790 130" fill="none" stroke="${C.l}" stroke-width="3"/>
+${ys.map((y,i)=>`<circle cx="70" cy="${y}" r="20" fill="#fff" stroke="${C.m}" stroke-width="2"/><text x="70" y="${y+5}">👥</text><rect x="260" y="${y-20}" width="80" height="40" rx="10" fill="#ecfeff" stroke="${C.c}" stroke-width="2"/><text x="300" y="${y+5}">📍 local ${i+1}</text>`).join('')}
+<rect x="480" y="100" width="120" height="60" rx="12" fill="#eef2ff" stroke="${C.a}" stroke-width="2"/><text x="540" y="126">🏙️ regional</text><text x="540" y="144" font-size="11" fill="${C.m}">edge node</text>
+<rect x="740" y="96" width="110" height="68" rx="12" fill="${C.k}"/><text x="795" y="124" fill="#fff">🤖 origin</text><text x="795" y="142" font-size="11" fill="#cbd5e1">AI model servers</text>
+<text x="300" y="248" fill="${C.c}">Tier 3 · local edge points</text><text x="300" y="264" font-size="11" fill="${C.m}">micro-caches · SSD · ISP / CDN</text>
+<text x="540" y="248" fill="${C.a}">Tier 2 · regional edge nodes</text><text x="540" y="264" font-size="11" fill="${C.m}">high-capacity · load balancing + failover</text>
+<text x="795" y="248">Tier 1 · origin servers</text><text x="795" y="264" font-size="11" fill="${C.m}">authoritative · generates new answers</text>
+<text x="70" y="24" fill="${C.m}">users</text></g>
+${R.map(([u,d,b])=>`<circle r="7" fill="${[C.g,C.y,C.r][d]}"><animateMotion dur="${[1.6,2.6,3.6][d]}s" begin="${b}s" repeatCount="indefinite" path="${P(ys[u],d)}"/></circle>`).join('')}</svg>
+<div class="cap"><b style="color:${C.g}">●</b> local hit (fastest) · <b style="color:${C.y}">●</b> regional hit · <b style="color:${C.r}">●</b> miss → origin generates a new response</div>`};
+
+VIZ.roi=el=>{el.innerHTML=`<div class="sl"><label>monthly queries <input id="qa" type="range" min="0" max="200" value="100"> <b id="qv"></b></label><label>cache hit rate <input id="qh" type="range" min="0" max="95" value="80"> <b id="hv"></b></label></div><div class="bigs" id="qb" style="margin-top:12px"></div><div class="cap">lite_input_cost_per_1k = $0.00006 · avg_input_tokens = 100 · input cost only, as in the course code · 10M at 80% → $48/month saved</div>`;
+ const u=()=>{const q=Math.round(10**(6+$('#qa',el).value/100)),h=$('#qh',el).value/100,base=q*100/1000*.00006,cached=q*(1-h)*100/1000*.00006,s=base-cached;$('#qv',el).textContent=(q/1e6).toFixed(1)+'M';$('#hv',el).textContent=Math.round(h*100)+'%';
+  $('#qb',el).innerHTML=[['$'+base.toFixed(2),'without cache'],['$'+cached.toFixed(2),'with cache'],['$'+s.toFixed(2),'saved / month'],[(base?s/base*100:0).toFixed(0)+'%','savings_percentage']].map(([n,l],i)=>`<div class="big"><div class="num" style="font-size:34px;${i===2?'color:'+C.g:''}">${n}</div><small>${l}</small></div>`).join('')};
+ $('#qa',el).oninput=$('#qh',el).oninput=u;u()};
+VIZ.gxtier=el=>{const T=[['📦 Batch','~50% less · async',50,C.g],['🐢 Flex','~50% less · sync, may be slower',50,C.c],['🚗 Standard','baseline on-demand',100,C.a],['🚀 Priority','~+75% · fastest under load',175,C.p],['🏗️ Provisioned','model units per hour · steady volume',0,C.y]];
+ const S=[['🌙 Score 2M reviews by morning',0,'Nobody waits on a screen: submit a batch job (S3 in, S3 out).'],['🧪 Eval backlog, slower replies are fine',1,'Needs a synchronous reply, but not urgently: Flex.'],['🏢 Normal internal tool traffic',2,'Default on-demand: Standard.'],['💬 Customer chat must stay fast at peak',3,'Latency-critical and customer-facing: Priority (Provisioned if capacity must be guaranteed).'],['📈 Steady high volume all day',4,'Predictable, sustained load: Provisioned Throughput, then watch utilization.']];
+ el.innerHTML=`<div class="btns">${S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('')}</div><div class="mbar">${T.map(t=>`<div class="gxl" style="font-weight:800;transition:opacity .3s">${t[0]}</div><div><div class="t gxb" style="background:${t[3]}">${t[1]}</div></div>`).join('')}</div><div class="sgt" id="gxtc" style="font-size:17px;min-height:28px"></div><div class="cap">bar = relative price per token vs Standard, as cited by exam-prep sources · Provisioned is billed per model unit per hour, not per token · exact rates vary by model</div>`;
+ const ls=[...el.querySelectorAll('.gxl')],bs=[...el.querySelectorAll('.gxb')],bt=[...el.querySelectorAll('.btns button')];
+ setTimeout(()=>bs.forEach((b,i)=>b.style.width=(T[i][2]?T[i][2]/175*100:72)+'%'),150);
+ const pick=k=>{bt.forEach((b,i)=>b.classList.toggle('on',i===k));const j=S[k][1];ls.forEach((l,i)=>l.style.opacity=i===j?1:.35);bs.forEach((b,i)=>b.style.opacity=i===j?1:.25);$('#gxtc',el).textContent=S[k][2]};
+ bt.forEach((b,i)=>b.onclick=()=>pick(i));pick(0)};
+
+VIZ.gxcache=el=>{const CT=[0,1,2,3.5,10,10.5,11,18],X=m=>20+m/20*860;let bad=false,ev=[];const t0=performance.now();
+ el.innerHTML=`<div class="btns"><button data-b="0" class="on">✅ static prefix first, question last</button><button data-b="1">❌ timestamp + question first</button></div><div id="gxp" style="display:flex;height:42px;border:2px solid ${C.k};border-radius:10px;overflow:hidden;font-size:12px;font-weight:800;color:#fff"></div><svg viewBox="0 0 900 150" style="width:100%;margin-top:10px"><g id="gxw"></g><line x1="20" y1="100" x2="880" y2="100" stroke="${C.l}" stroke-width="3"/>${[0,5,10,15,20].map(m=>`<text x="${X(m)}" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="${C.m}">${m} min</text>`).join('')}<g id="gxc"></g><line id="gxcur" x1="20" y1="18" x2="20" y2="118" stroke="${C.y}" stroke-width="3"/></svg><div class="bigs" id="gxs"></div><div class="cap">green band = cache alive (default TTL 5 min, reset by every hit) · <b style="color:${C.y}">●</b> cache write · <b style="color:${C.g}">●</b> cache read (discounted) · call times are an example</div>`;
+ const seg=(t,f,c)=>`<div style="flex:${f};background:${c};display:flex;align-items:center;justify-content:center;border-right:2px solid #fff;white-space:nowrap;overflow:hidden">${t}</div>`;
+ const plan=()=>{ev=[];const win=[];let exp=-1;CT.forEach(t=>{const hit=!bad&&t<=exp;ev.push([t,hit]);if(hit)win[win.length-1][1]=t+5;else win.push([t,t+5]);exp=t+5});
+  $('#gxp',el).innerHTML=bad?seg('🕒 timestamp + ❓ question',2,C.c)+seg('📜 system prompt + tools + 6,000-token policy doc',6,C.a)+seg('📍 cachePoint',1,C.y):seg('📜 system prompt + tools + 6,000-token policy doc',6,C.a)+seg('📍 cachePoint',1,C.y)+seg('❓ question',2,C.c);
+  $('#gxw',el).innerHTML=bad?`<text x="450" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="${C.r}">prefix changes on every call → nothing ever matches</text>`:win.map(([a,b])=>`<rect x="${X(a)}" y="72" width="${X(Math.min(b,20))-X(a)}" height="28" rx="6" fill="#ecfdf5" stroke="${C.g}"/>`).join('');
+  $('#gxc',el).innerHTML=ev.map(([t,h],i)=>`<circle class="gxe" cx="${X(t)}" cy="100" r="9" fill="#fff" stroke="${C.m}" stroke-width="2"/><text class="gxt" x="${X(t)}" y="${i%2?40:56}" text-anchor="middle" font-size="11" font-weight="800" fill="${h?C.g:C.y}" opacity="0">${h?'read':'write'}</text>`).join('')};
+ el.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{bad=b.dataset.b==='1';el.querySelectorAll('.btns button').forEach(x=>x.classList.toggle('on',x===b));plan()});plan();
+ (function lp(t){const p=(Math.max(0,t-t0)/1000%10)/10*20,cu=$('#gxcur',el);cu.setAttribute('x1',X(p));cu.setAttribute('x2',X(p));const cs=el.querySelectorAll('.gxe'),ts=el.querySelectorAll('.gxt');let r=0,w=0;
+  ev.forEach(([e,h],i)=>{const on=e<=p;if(on){h?r++:w++}cs[i].setAttribute('fill',on?(h?C.g:C.y):'#fff');ts[i].setAttribute('opacity',on?1:0)});
+  $('#gxs',el).innerHTML=[[r,'cache reads'],[w,'cache writes'],[w+' of '+(r+w||0),'calls that reprocessed the prefix']].map(([n,l])=>`<div class="big"><div class="num" style="font-size:32px">${n}</div><small>${l}</small></div>`).join('');requestAnimationFrame(lp)})(t0)};
+VIZ.epmatrix=el=>{const M=[['🐣 Small',0.4],['🦊 Medium',1.6],['🦁 Large',6]],QT=[['💬 Simple FAQ',[88,91,93]],['🛠️ Troubleshooting',[64,84,90]],['🧠 Complex analysis',[41,69,89]]];let qi=0;
+ el.innerHTML=`<div class="btns" id="emq">${QT.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('')}</div><div class="sl" style="justify-content:flex-start"><label>quality threshold <input id="emt" type="range" min="60" max="95" value="80"> <b id="emv"></b></label></div>
+<div style="display:grid;grid-template-columns:120px 1fr 90px 110px 90px;gap:6px 10px;align-items:center;font-size:13px;margin-top:6px" id="emg"></div><div class="sgt" id="emr" style="font-size:19px"></div><div class="cap">quality = score from a Bedrock Model Evaluation job (0-100) · cost per 1K requests · all numbers illustrative · red line = your threshold</div>`;
+ const u=()=>{const th=+$('#emt',el).value,qs=QT[qi][1];$('#emv',el).textContent=th;[...$('#emq',el).children].forEach((b,i)=>b.classList.toggle('on',i===qi));
+  let pick=-1;M.forEach((m,i)=>{if(pick<0&&qs[i]>=th)pick=i});
+  $('#emg',el).innerHTML=`<b style="color:${C.m};font-size:11.5px">MODEL</b><b style="color:${C.m};font-size:11.5px">QUALITY</b><b style="color:${C.m};font-size:11.5px">$ / 1K REQ</b><b style="color:${C.m};font-size:11.5px">$ PER QUALITY PT</b><b style="color:${C.m};font-size:11.5px">PASSES?</b>`+M.map((m,i)=>{const ok=qs[i]>=th,on=i===pick;return`<b style="${on?'color:'+C.g:''}">${m[0]}</b><div style="background:${C.l};border-radius:6px;height:18px;position:relative"><div style="height:100%;width:${qs[i]}%;border-radius:6px;background:${on?C.g:ok?'#a5b4fc':'#d1d5db'};transition:width .5s"></div><div style="position:absolute;top:-3px;bottom:-3px;left:${th}%;width:3px;background:${C.r}"></div><span style="position:absolute;right:6px;top:0;font-size:11.5px;font-weight:800">${qs[i]}</span></div><span>$${m[1].toFixed(2)}</span><span>$${(m[1]/qs[i]).toFixed(3)}</span><b style="color:${ok?C.g:C.r}">${ok?'✓':'✗'}${on?' · route':''}</b>`}).join('');
+  $('#emr',el).innerHTML=pick<0?`<span style="color:${C.r}">No model passes: lower the bar, improve the prompt or add retrieval</span>`:`▶ Route <b>${QT[qi][0]}</b> to <span style="color:${C.g}">${M[pick][0]}</span>${pick<2?` · saves ${Math.round((1-M[pick][1]/M[2][1])*100)}% vs always using Large`:''}`};
+ $('#emq',el).querySelectorAll('button').forEach(b=>b.onclick=()=>{qi=+b.dataset.i;u()});$('#emt',el).oninput=u;u()};
+
+VIZ.eptier=el=>{const LY=[['🌍','Edge','CloudFront'],['⚡','In-memory','app process'],['🔑','Hash cache','ElastiCache / DynamoDB'],['🧭','Semantic cache','OpenSearch vectors'],['🤖','Foundation model','Bedrock (+ prompt caching)']],
+ S=[['📄 Same public FAQ page for everyone',0,'Identical, non-personal content: served from the CloudFront edge, nothing reaches the backend.'],['🔁 Same request, different spacing and parameter order',2,'Normalize, then deterministic request hash: the key matches across servers in the distributed cache.'],['🗣️ Paraphrased question',3,'Hash misses (different words). Embedding similarity above the threshold returns the cached answer.'],['📜 Long shared system prompt + brand-new question',4,'No response cache can answer, so the FM runs, but prompt caching reuses the expensive static prefix.'],['🏦 "What is my balance right now?"',4,'Personalised and time-sensitive: bypass the response caches on purpose (trap). Call the FM with fresh data.']];let si=0,step=0,auto=true;
+ el.innerHTML=`<div class="btns" id="etb">${S.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px" id="etl">${LY.map(l=>`<div style="border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;transition:.3s"><div style="font-size:26px">${l[0]}</div><b style="font-size:13.5px;display:block">${l[1]}</b><small style="color:${C.m};font-size:11.5px;display:block">${l[2]}</small><div class="ets" style="font-size:12px;font-weight:800;margin-top:4px;min-height:18px"></div></div>`).join('')}</div><div class="sgt" id="etr" style="font-size:16px;min-height:48px"></div><div class="cap">check the cheapest, nearest layer first · set TTL and invalidation per layer by how fresh the answer must be · track hit rate per layer in CloudWatch</div>`;
+ const bx=[...el.querySelectorAll('#etl>div')],bt=[...el.querySelectorAll('#etb button')];
+ const draw=()=>{const tgt=S[si][1],bypass=si===4;bt.forEach((b,i)=>b.classList.toggle('on',i===si));bx.forEach((b,i)=>{const s=b.querySelector('.ets');let c='',t='',bg='';if(i<step&&i<tgt){c=bypass?C.m:C.r;t=bypass?'skipped':'miss'}else if(i===tgt&&step>tgt){c=C.g;t=i===4?(si===3?'runs · prefix reused':'runs'):'HIT';bg='#ecfdf5'}
+  b.style.borderColor=c||'var(--line)';b.style.background=bg;b.style.opacity=i>tgt?.35:1;s.style.color=c;s.textContent=t});$('#etr',el).textContent=step>tgt?S[si][2]:'…'};
+ bt.forEach(b=>b.onclick=()=>{auto=false;si=+b.dataset.i;step=0;draw()});
+ setInterval(()=>{step++;if(step>S[si][1]+5){if(!auto){step=S[si][1]+1}else{si=(si+1)%S.length;step=0}}draw()},550);draw()};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[['Block an over-budget request before invoking','Pre-processing estimation + per-request cost limit'],['Exact token counts for billing','Real-time usage in the Bedrock response'],['Forecast next quarter\'s token budget','Batch analysis (CloudWatch, logs, DB records)'],['Bedrock token metrics in CloudWatch','InputTokenCount · OutputTokenCount · InvocationCount'],['Token info hidden in app logs','CloudWatch Logs metric filters'],['Emergency-level cost alert','Circuit breakers / service limitations'],['Store token usage for analysis','Amazon DynamoDB or Amazon RDS'],['Sub-200 ms live chatbot','Nova 2 Sonic (max_tokens 256–512)'],['Lowest cost per token, high volume','Nova 2 Lite (limits 128–256)'],['Complex reasoning, long outputs','Nova 2 Pro (1024–2048 tokens)'],['Huge context window, small requests','Pick a model sized to real context needs'],['Verbose boilerplate prompt','Prompt compression (40–75%)'],['Stale chat history in every prompt','Time-based + relevance-based pruning'],['Fixed token budget for chat context','Size-based sliding window (FIFO)'],['Long answer only if the user wants more','Progressive response delivery'],['Bad outputs force regeneration','Response validation (regeneration doubles tokens)'],['Compare models on value','Performance per dollar / cost-effectiveness ratio'],['Highest-weight cost criterion','token_cost (0.40)'],['Volume discount above 1M requests','15% (above 100K: 10%)'],['50M simple classifications / month','Nova 2 Lite (60% cheaper than Pro)'],['Complexity score 0.25','basic tier'],['Premium user sends a basic query','Upgraded to at least standard'],['Budget constraint active','Cap at standard tier'],['Pick a model inside a tier','Lowest load ÷ capacity + cost_factor × 0.1'],['Summarize 2M tickets overnight','Bedrock batch inference'],['Most common batching pattern','Queue-based: SQS + Lambda + ECS / AWS Batch'],['High-priority requests must skip the queue','Hybrid real-time + batch architecture'],['Out-of-memory errors when batching','Adaptive batch sizing with min/max bounds'],['Capacity for surprises or failures','Scaling headroom'],['Variable or < 10B tokens / month','Bedrock serverless (no capacity planning)'],['> 10B tokens / month, cost-sensitive','EC2 Trn3 with Trainium 4'],['Max performance or custom training','EC2 P6e (NVIDIA GB300), persistent instances'],['Predictable business-hours load','Predictive scaling (ForecastAndScale)'],['Scaling flaps up and down','Cooldown periods + hysteresis'],['Slow model cold starts','Pre-warming + keep-alive'],['Find under-used resources (< 70%)','Cost Explorer + Trusted Advisor'],['Steady traffic, consistent latency','Bedrock provisioned throughput (model units)'],['Provisioned capacity only 35% used','Right-size it down'],['Checkpoints eat 5-15% of training','HyperPod checkpointless training'],['Shared cluster, flexible deadline','HyperPod elastic training'],['Same question, different words','Semantic caching (similarity threshold)'],['Whitespace / param order breaks cache keys','Request normalization + deterministic hashing'],['Global users, high latency','Edge caching (local → regional → origin)'],['Nova 2 Pro cache settings','~50% hit rate, 24-hour TTL'],['Low cache hit rate','Review similarity thresholds + normalization'],['➕ Same long system prompt on every call','Bedrock prompt caching · cachePoint after the static prefix'],['➕ Paraphrased questions from many users','Semantic cache · ElastiCache for Valkey vector search'],['➕ Prompt cache default TTL','5 minutes, reset on every hit (1 hour on some models)'],['➕ Overnight bulk job, cheapest','Batch inference · about 50% cheaper, async via S3'],['➕ Not urgent, but still synchronous','Flex tier'],['➕ Bedrock spend per team','Application inference profiles + cost allocation tags → Cost Explorer'],['➕ Sudden token-spend spike, no threshold set','Cost Anomaly Detection (+ Budgets)'],['➕ Count prompt tokens before calling, for free','CountTokens API'],['➕ Big model accurate but too costly for one narrow task','Model distillation (teacher → student)'],['📘 Optimize token usage to cut FM cost','Reduce prompt length, control response size, optimize context windows'],['📘 Cost-optimize model selection','Start small, route by complexity, continuously evaluate'],['📘 How does batching boost throughput?','Processes multiple requests together, reducing idle resources'],['📘 Most accurate token estimate before the call','Model-specific tokenizer (not characters ÷ 4)'],['📘 Cap output cost','Set max_tokens (temperature does not control length)'],['📘 Long document overflows the context window','Efficient chunking + recursive summarization in Lambda'],['📘 Automatically test prompt structures for token efficiency','AWS Step Functions workflow'],['📘 Compare model quality against cost','Amazon Bedrock Model Evaluation + price-to-performance decision matrix'],['📘 Attribute model cost to business functions','Inference-level cost allocation tags + AWS Cost Explorer'],['📘 Product descriptions generated on every page view','Pre-generate them in a nightly batch job'],['📘 GenAI workflow keeps consuming resources','Limits + exit (stopping) conditions'],['📘 Paraphrased queries miss the exact-match cache','Semantic cache (OpenSearch Service vector similarity)'],['📘 Combine cache layers','In-memory + distributed + CloudFront edge · watch hit rates in CloudWatch'],['📘 Personalised or time-sensitive answer','Do not cache the response'],['📘 Smooth demand spikes before the FM','Amazon SQS queue-based architecture'],['📘 SageMaker LLM endpoint under-utilised','Fill each GPU first: max sequence length, rolling batch size, tensor parallel + replicas, inference components']];
+const Q=[
+['Q1','A team wants to stop expensive requests before they reach the model by warning users and enforcing per-request cost limits. Which token strategy fits?',['Increasing maxTokens on every request','Real-time calculation using the usage data in Bedrock responses','Pre-processing estimation with model-specific tokenizers before invoking the model','Monthly analysis of AWS Cost Explorer reports'],2,'Pre-processing estimation predicts token use before the call, so you can set request-level cost limits, warn users, and optimize prompts. Real-time calculation is exact, but only after the cost is incurred.'],
+['Q2','A document-QA app uses a model with a very large context window, but almost every request has under 4,000 tokens of context. Costs are high. What does the course recommend?',['Switch to batch inference for all interactive requests','Choose a model whose context window matches actual requirements, because larger context windows generally cost more per token','Always pad prompts to fill the context window','Resize the model\'s context window down to 4,000 tokens'],1,'You cannot adjust a pre-trained model\'s context window, so optimization means picking a model sized to real needs. Batch inference does not suit interactive requests.'],
+['Q3','A support assistant\'s prompts include long conversation histories and boilerplate that rarely affect answers. Which techniques reduce input tokens without losing meaning?',['Turning on model invocation logging','Switching from Converse to InvokeModel','Prompt compression and context pruning','Raising temperature and top-p'],2,'Prompt compression shrinks input while keeping meaning, and context pruning removes irrelevant info such as stale history. Sampling parameters and API choice do not change tokens sent.'],
+['Q4','An enterprise chatbot gets simple FAQ lookups and complex multi-step analytical questions. Goal: cut cost while keeping quality on hard questions.',['A tiered model strategy that classifies query complexity and routes simple queries to smaller models and complex ones to more capable models','Use provisioned throughput for the largest model only','Send every query to the most capable model','Send every query to the smallest model and retry on failure'],0,'Tiered usage matches capability to complexity: no over-provisioning on easy queries, enough capability for hard ones.'],
+['Q5','Summarize 2 million archived support tickets overnight. Results needed by morning; per-request cost is the main concern.',['Batch inference that processes requests together for higher throughput and lower per-request cost','A semantic cache in front of the model','Bidirectional streaming','Real-time on-demand invocations from a fleet of EC2 instances'],0,'Batching trades latency for throughput and cost efficiency, ideal for large offline jobs. Real-time inference prioritizes low latency, which this job does not need.'],
+['Q6','When planning capacity for a self-hosted FM, which concept is the extra capacity reserved for unexpected demand spikes or system failures?',['Baseline capacity','Scaling headroom','Scaling velocity','Resource utilization target'],1,'Scaling headroom is held back for surprises or failures. Baseline = minimum for normal load; velocity = how fast you add or remove capacity.'],
+['Q7','A production app has steady, predictable traffic to a Bedrock model and needs consistent low latency and predictable costs.',['Bedrock on-demand inference','Cross-Region inference only','Bedrock provisioned throughput, sized in model units','Bedrock batch inference'],2,'Provisioned throughput = dedicated capacity in model units, predictable cost, consistent performance. On-demand suits variable workloads but latency can vary.'],
+['Q8','A team bought Bedrock provisioned throughput but CloudWatch shows only 35% utilization most of the day. What first?',['Disable CloudWatch metrics to save cost','Add more model units to improve latency','Monitor utilization efficiency and right-size the provisioned capacity to actual usage','Switch every request to batch mode'],2,'Track utilization efficiency and balance capacity against actual use to minimize waste. More units would make the waste worse.'],
+['Q9','Users ask the same question in different words ("How do I reset my VPN?" / "VPN password reset steps?"). Which caching technique avoids repeat model calls?',['Disabling caching to keep answers fresh','Exact-match HTTP caching on the request URL','Deterministic request hashing on the raw prompt only','Semantic caching, which matches requests by meaning above a similarity threshold'],3,'Semantic caching finds conceptually similar requests even when text differs. Exact-match and raw-prompt hashing only hit identical text.'],
+['Q10','Why does caching for generative AI need different design considerations from traditional web caching?',['Bedrock already caches every response automatically, so no design is needed','Generative AI responses can never be cached','Web caches can\'t store JSON','Model outputs are probabilistic and requests can be semantically similar without matching exactly, so you must balance hit rate against response quality and manage invalidation'],3,'AI caching must handle probabilistic outputs and semantic similarity: quality thresholds, response equivalence, invalidation. "Never cacheable" contradicts the course.'],
+['B1','In invoke_with_tracking(), which response header carries the input token count?',['x-amzn-bedrock-input-token-count','x-amz-request-id','Content-Length','x-amzn-bedrock-model-id'],0,'Headers x-amzn-bedrock-input-token-count / output-token-count, with a fallback to response_body["usage"].'],
+['B2','Effective prompt compression typically reduces token consumption by about…',['5–10%','40–75%','90–99%','0%, it only improves quality'],1,'The course summary: 40–75% while keeping equivalent results (examples: 75%, 49%, 49%).'],
+['B3','classify_complexity_level() gets a score of 0.65. Recommended tier?',['basic','standard','advanced','premium'],2,'< 0.3 basic · < 0.6 standard · < 0.8 advanced · else premium.'],
+['B4','NovaQueryRouter: latency requirement 150 ms, complexity 0.6. Which model?',['Nova 2 Sonic','Nova 2 Lite','Nova 2 Pro','Request rejected'],2,'Under 200 ms routes to Sonic only if complexity ≤ 0.4; otherwise it escalates to Pro.'],
+['B5','select_infrastructure(): steady workload, 8B tokens/month, high cost sensitivity. Result?',['Amazon Bedrock Serverless','EC2 Trn3 with Trainium 4','EC2 P6e with NVIDIA GB300','SageMaker HyperPod'],0,'Under 10B tokens/month (or variable) → Bedrock serverless. Trn3 starts at ≥ 10B with high cost sensitivity.'],
+['B6','Why is EC2 P6e a poor fit for frequent scaling?',['5-10 minute initialization for large model loading','It cannot run inference','It only runs in one Region','It has no GPUs'],0,'Plan persistent instances and use reserved capacity or savings plans.'],
+['B7','calculate_optimal_throughput() recommends provisioned throughput of…',['average usage × 1.0','peak usage × 1.2 with an 80% utilization target','peak usage × 2','minimum usage × 1.5'],1,'20% headroom over peak, target 80% utilization.'],
+['B8','Combining HyperPod checkpointless + elastic training gives a total efficiency improvement of…',['2–5%','20–25%','50–60%','100%'],1,'9-13% time reduction + 10-15% cost reduction = 20-25% total.'],
+['B9','Step scaling policy from the course: metric breach is 60 above the alarm threshold. Adjustment?',['+0','+1','+2','−1'],2,'0-50 → +1; 50 and above → +2, with a 300 s cooldown.'],
+['B10','Edge caches that need guaranteed consistency across all nodes use…',['Eventual consistency with async replication','Consensus algorithms such as Raft or PBFT','TTL only','gzip compression'],1,'Strong consistency uses Raft / PBFT, with higher latency. General AI content can use eventual consistency.'],
+['G1','A chatbot sends the same 6,000-token policy document as context on every request. Cost and time-to-first-token are too high. What is the least-effort fix?',['Bedrock prompt caching with a cache checkpoint after the document','A semantic cache in ElastiCache for Valkey','Provisioned Throughput for the model','Bedrock batch inference'],0,'The prefix is identical on every call, so prompt caching stops Bedrock reprocessing it (AWS: up to 90% lower cost, up to 85% lower latency). A semantic cache helps when different users ask similar questions, not when a prefix repeats.'],
+['G2','A team enabled prompt caching but sees almost no cache reads. Their template starts with the current timestamp and the user question, followed by the long system instructions and a cachePoint. Why?',['The TTL is too long','The variable content comes before the static content, so the cached prefix never matches','Prompt caching only works with InvokeModel','Cache reads are not reported anywhere'],1,'Caching matches a prefix. Put static content first and variable content last, otherwise each call starts with different tokens and writes a new cache entry.'],
+['G3','Finance wants Bedrock spend split across three product teams that share one account. What should the developer set up?',['A Guardrail per team that enforces a token budget','One tagged application inference profile per team, called by its ARN, with the tags activated as cost allocation tags and grouped in Cost Explorer','CloudTrail Insights on InvokeModel','A separate Region per team'],1,'Application inference profiles carry tags and per-profile metrics. Guardrails filter content and cannot enforce budgets. Cost allocation tags are not retroactive, so activate them early.'],
+['G4','A nightly job must score 2 million reviews with a foundation model, and results are needed by morning. Which option is cheapest?',['Priority tier','Provisioned Throughput','Bedrock batch inference','Standard on-demand with more concurrent Lambda functions'],2,'Batch inference is asynchronous through S3 and about 50% cheaper on supported models. Priority costs more, and Provisioned Throughput only pays off for steady volume.'],
+['G5','An agent bug starts a loop that multiplies token spend overnight. The team wants an alert for unusual spend without picking a fixed threshold. What fits?',['AWS Budgets with a fixed monthly amount','AWS Cost Anomaly Detection with an SNS subscription','Bedrock model invocation logging','A CloudWatch metric filter on application logs'],1,'Cost Anomaly Detection learns the normal spend pattern with ML, needs no threshold, and alerts through SNS. Budgets need a threshold you choose.'],
+['G6','Which statement about prompt caching and semantic caching is true?',['Both skip the model call on a hit','Prompt caching still invokes the model but skips reprocessing the cached prefix; a semantic cache hit returns a stored answer without calling the model','Semantic caching is a Bedrock feature enabled with cachePoint','Prompt caching matches prompts by meaning'],1,'Prompt caching is inside Bedrock and works on an identical prefix. A semantic cache sits in front of the model and matches by embedding similarity.'],
+['G7','A latency-tolerant evaluation service needs synchronous responses but wants a lower price than Standard on-demand. Which choice fits?',['Flex tier','Batch inference','Priority tier','Cross-Region inference profile'],0,'Flex is the cheaper on-demand tier for work that is not time-critical and stays synchronous. Batch is asynchronous through S3, and Priority costs more.'],
+['T1','A company is implementing an Amazon Bedrock application and wants to reduce costs by optimizing token usage. Which technique would be MOST effective for reducing token consumption while maintaining response quality?',['Increasing model temperature to generate more diverse responses','Using context pruning to remove irrelevant information from prompts','Implementing synchronous API calls for all requests','Storing all model responses in Amazon S3 without compression'],1,'Context pruning removes irrelevant or redundant information before the call, so fewer tokens are processed while the relevant context keeps quality. Temperature changes diversity, not token count. Synchronous calls and S3 storage do not touch token usage.'],
+['T2','A developer is implementing token estimation for an Amazon Bedrock application. Which approach is MOST effective for accurately estimating token counts before sending requests to the model?',['Using model-specific tokenizers','Counting characters and dividing by 4','Counting words and multiplying by 1.5','Using a fixed token count for all requests'],0,'Different models use different tokenization algorithms, so the model\'s own tokenizer gives the closest estimate for cost and context window planning. Character and word rules vary between models; a fixed count ignores prompt length.'],
+['T3','A company wants to optimize their Amazon Bedrock costs by implementing response size controls. Which technique should they use?',['Setting appropriate max_tokens parameters','Increasing model temperature','Using synchronous API calls','Implementing HTTP compression'],0,'max_tokens limits how many tokens the response can contain, which prevents unnecessarily verbose (and costly) outputs. Temperature affects randomness, and HTTP compression shrinks transfer, not generated tokens.'],
+['T4','Which approaches are MOST effective for developing token efficiency systems? (Select TWO.) A) Using unlimited context windows · B) Implementing token estimation and tracking · C) Applying context window optimization and prompt compression · D) Using the smallest possible response size',['A + B','B + C','C + D','A + D'],1,'B allows accurate monitoring and optimization of token usage, and C reduces token usage while keeping effectiveness. A increases tokens and cost. D can compromise effectiveness: size control matters, but always the smallest size goes too far.'],
+['T5','What is the MOST effective approach for creating a cost-effective model selection framework?',['Implementing tiered model usage based on query complexity and cost-capability tradeoff evaluation','Always using the most capable model'],0,'Tiered usage balances cost and capability for different query types. Always using the most capable model is cost-inefficient for simple queries.'],
+['T6','Which approach is MOST effective for developing high-performance foundation model (FM) systems?',['Using fixed capacity','Implementing batching strategies, capacity planning, and auto scaling with throughput optimization','Maximizing provisioned throughput at all times'],1,'Batching, capacity planning and auto scaling together give comprehensive performance optimization and resource management. Fixed capacity ignores varying load; maximum provisioned throughput all the time wastes money in low-demand periods.'],
+['T7','What is the MOST effective approach for balancing cost and quality in model selection?',['Choosing the highest quality model','Implementing inference cost balancing against response quality and price-to-performance ratio measurement','Using the cheapest models','Alternating between high- and low-cost models'],1,'Balancing inference cost against quality and measuring price-to-performance optimizes both per query need. Highest quality overspends on simple queries, cheapest hurts quality, and alternating has no strategy.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Exam prep</small><h2>Scenario → answer flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Exam prep</small><h2>Practice quiz</h2></div></div><div class="verdict rv">Q1–Q10 = official chapter questions · B1–B10 = bonus · G1–G7 = gap-fillers · T1–T7 = exam prep plan</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`Built from Chapter 18 of your AWS GenAI Developer notes · personal exam prep · course content © Amazon Web Services, Inc.`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>

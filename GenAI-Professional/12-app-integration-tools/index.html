@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 12 · Application Integration Patterns and Development Tools · Visual Study Guide</title>
+<style>
+:root{--bg:#f4f4fa;--ink:#111118;--card:#fff;--line:#e4e4ee;--a:#4f46e5;--a2:#eef2ff;--mut:#6b7280;--bad:#dc2626;--good:#059669;--c:#0891b2;--y:#d97706;--p:#db2777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--a);width:0;z-index:99}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow:auto;z-index:50}
+nav .br{font-weight:800;font-size:15px;padding:0 10px 12px}nav .br small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+nav a{display:flex;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:13px;line-height:1.25}
+nav a:hover{background:var(--bg);color:var(--ink)}
+nav a.on{background:var(--a2);color:var(--a);font-weight:700}
+nav a i{font-style:normal;flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+nav a.on i{background:var(--a);color:#fff;border-color:var(--a)}
+main{margin-left:230px}
+@media(max-width:900px){nav{display:none}main{margin-left:0}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:auto;padding:40px 5vw}
+.hero h1{font-size:44px;font-weight:800;line-height:1.1;max-width:780px}
+.hero .v{font-size:22px;font-weight:700;color:var(--a);margin:14px 0 24px}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.road a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;transition:.25s}
+.road a:hover{border-color:var(--a);transform:translateY(-3px)}
+.road a b{font-size:22px}
+.road span{color:var(--mut)}
+.sec{max-width:1100px;margin:auto;padding:70px 5vw 10px}
+.lh{display:flex;gap:16px;align-items:center}
+.lh .n{font-size:64px;font-weight:800;color:var(--a);line-height:1}
+.lh h2{font-size:30px;font-weight:800;line-height:1.15}
+.lh small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.verdict{margin:16px 0 10px;font-size:21px;font-weight:700;border-left:5px solid var(--a);padding:4px 0 4px 14px}
+.eli{display:inline-flex;gap:10px;align-items:center;background:#fff7e6;border:1px solid #fde3b0;border-radius:99px;padding:7px 16px 7px 8px;font-size:14px;margin:4px 0 6px}
+.eli b{background:var(--y);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.bt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.bt i{font-style:normal;background:var(--a2);color:var(--a);border-radius:8px;padding:2px 9px;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px 0}
+.fi{flex:1 1 130px;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.fi .ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+.fi b{display:block;font-size:14px}
+.fi small{display:block;color:var(--mut);font-size:12.3px;margin-top:3px;line-height:1.35}
+.fi .k{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--a);border-radius:99px;width:20px;height:20px;line-height:20px;margin-bottom:4px}
+.rv.in .fi{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.ar{flex:0 0 30px;align-self:center;height:2px;background:var(--line);position:relative}
+.ar i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--a);animation:mv 1.4s linear infinite}
+@keyframes mv{to{left:calc(100% - 10px)}}
+/* tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s;background:#fff}
+.tile:hover{border-color:var(--a);transform:translateY(-3px)}
+.tile .ic{font-size:30px;display:inline-block;transition:.3s}
+.tile:hover .ic{transform:scale(1.25) rotate(-8deg)}
+.tile b{display:block;font-size:14.5px;margin-top:4px}
+.tile small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+/* vs */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs .side{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--a)}
+.vs .side.b{border-top-color:var(--c)}
+.vs .side h4{font-size:16px;margin-bottom:8px}
+.vs .side div{font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vs .side div:last-child{border:0}
+.vs .mid{align-self:center;font-weight:800;color:#fff;background:var(--ink);border-radius:99px;padding:6px 10px;font-size:12px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+/* cols */
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.col{border:1px solid var(--line);border-radius:12px;padding:14px}
+.col h4{font-size:15px;margin-bottom:6px}
+.col div{font-size:13px;padding:3px 0 3px 14px;position:relative}
+.col div::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--a)}
+/* fork */
+.fork .fq{text-align:center;font-weight:800;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:100%;margin:0 auto}
+.fork svg{display:block;width:100%;height:60px}
+.fork path{stroke-dasharray:200;stroke-dashoffset:200}
+.rv.in .fork path{animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fork .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fork .br{border-radius:12px;padding:14px;border:2px solid var(--a)}
+.fork .br.r{border-color:var(--c)}
+.fork .br h4{font-size:16px;margin-bottom:6px}
+.fork .br div{font-size:13.3px;padding:3px 0}
+/* big */
+.bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.big{text-align:center;border:1px solid var(--line);border-radius:12px;padding:16px 8px}
+.big .num{font-size:44px;font-weight:800;color:var(--a);line-height:1;font-variant-numeric:tabular-nums}
+.big small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:var(--bg);padding:9px 10px;font-size:12.5px}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+/* pin */
+.pin{display:flex;gap:10px;align-items:flex-start;background:var(--a2);border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14.3px;font-weight:600}
+.pin::before{content:"🎯";font-size:18px}
+/* code */
+pre{background:#111118;color:#e5e7eb;border-radius:12px;padding:14px;font:12.3px/1.55 ui-monospace,Menlo,monospace;overflow:auto}
+.cap{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btns button,.tg{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--a);color:#fff;border-color:var(--a)}
+canvas{width:100%;display:block}
+/* specific viz */
+.beam{animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g{text-align:center}.g svg{width:100%;max-width:220px}
+.gv{font-size:34px;font-weight:800;margin-top:-8px}.gl{color:var(--mut);font-size:12.5px;font-weight:700}
+.nd{transform-box:view-box;transform-origin:100px 100px;transition:transform .5s}
+.garc{transition:stroke-dasharray .5s}
+.sl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.sl input{vertical-align:middle;accent-color:var(--a);width:160px}
+.crect{animation:grow .5s both;transform-box:fill-box;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.tree .ln{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1s forwards}
+.hitC{animation:hitc 5s infinite}.hitP{animation:hitp 5s infinite}
+@keyframes hitc{0%,15%{fill:#fff}25%,90%{fill:#fde68a}100%{fill:#fff}}
+@keyframes hitp{0%,40%{fill:#fff;stroke-width:1.5}50%,90%{fill:#c7d2fe;stroke-width:3}100%{fill:#fff}}
+.upar{animation:upa 5s infinite;opacity:0}
+@keyframes upa{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.svc div{border:2px solid var(--line);border-radius:12px;padding:12px;transition:.35s;opacity:.55}
+.svc div.on{border-color:var(--a);opacity:1;transform:translateY(-4px);box-shadow:0 8px 20px -12px var(--a)}
+.svc b{font-size:15px;display:block}.svc small{color:var(--mut);font-size:12.5px;display:block}
+.svc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.svc .m span{font-size:11.5px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px}
+.rowlab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.cells i{width:16px;height:16px;border-radius:3px;background:var(--a);transition:opacity .6s,transform .6s}
+.cells.off i:not(:first-child){opacity:.08;transform:scale(.6)}
+.rr{position:relative;height:300px}
+.rr .it{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.rr .it span.l{width:60px;font-weight:700;font-size:13px}
+.rr .it span.b{height:22px;border-radius:6px;transition:.6s}
+.rr .it span.s{font-size:12px;color:var(--mut)}
+.rr .it.top span.l{color:var(--good)}
+.orb{position:relative;height:290px}
+.orb .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--a);color:#fff;font-weight:800;border-radius:99px;padding:10px 16px;z-index:2;white-space:nowrap}
+.orb .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.orb .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.orb .ch span{display:inline-block;background:#fff;border:2px solid var(--c);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;animation:spin 24s linear infinite reverse}
+.orb .ch.bad span{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dc .row{opacity:.12;transition:opacity .5s,transform .5s;transform:translateY(8px);margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dc .row.on{opacity:1;transform:none}
+.dc .lab{width:120px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.dc .qq span{border-radius:5px;padding:1px 4px;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.mt .r{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mt .r b{width:30px}.mt .r span{flex:1;font-size:13.5px}
+.tg.y{background:#ecfdf5;border-color:var(--good);color:var(--good)}.tg.n{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.mbar{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.mbar .t{height:24px;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:12px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cw{display:flex;height:54px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f4f4fa 6px,#f4f4fa 12px)}
+.cw div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;width:0;transition:width .7s;overflow:hidden;white-space:nowrap;border-right:2px solid #fff}
+.tray{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;min-height:34px}
+.lad div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;font-weight:700;font-size:14px;transition:.35s}
+.lad div.f{border-color:var(--bad);background:#fef2f2}.lad div.s{border-color:var(--good);background:#ecfdf5}
+.lad div em{font-style:normal;margin-left:auto;font-size:12px}
+.sgt{font-size:30px;font-weight:800;text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 70px}
+/* flashcards & quiz */
+.fcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fc{perspective:900px;height:130px;cursor:pointer}
+.fc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .in{transform:rotateY(180deg)}
+.fc .a,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13.5px;font-weight:600}
+.fc .a{background:#fff;border:1px solid var(--line)}
+.fc .b{background:var(--a);color:#fff;transform:rotateY(180deg);font-weight:800}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q .t{font-weight:700;margin-bottom:6px}.q .t small{color:var(--a);font-weight:800;margin-right:6px}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#ecfdf5;border-color:var(--good)}.q button.no{background:#fef2f2;border-color:var(--bad)}
+.q .x{display:none;font-size:13px;color:#065f46;margin-top:6px}.q.d .x{display:block}
+#score{position:sticky;top:10px;margin-left:auto;width:max-content;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px;z-index:5}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="color:var(--a);font-weight:800;margin-bottom:8px">← All chapters</a><div class="br">📦 Chapter 12<small>Application Integration Patterns &amp; Development Tools</small></div></nav>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Implement Application Integration Patterns and Development Tools</h1>
+    <div class="v">Deploy to fit the traffic, wire AI into CRM, documents, knowledge and data, then let Kiro speed up the code.</div>
+    <div class="road" id="road"></div>
+  </section>
+</main>
+
+<script>
+/* ======================= CONTENT ======================= */
+const L=[
+{id:'l1',g:'Application Integration Patterns',t:'Deployment, Cross-Region & IaC Patterns',v:'Pick the deployment by traffic shape, spread Regions by consistency need, and codify everything as IaC.',e:'On-demand is a taxi: you pay per ride but wait a moment for one to arrive. Provisioned is your own car in the driveway: always ready, but you pay even when it is parked.',b:[
+ {t:'tiles',h:'Module goals',i:[['🏢','Enhance enterprise systems','With AI-assisted AWS services'],['🤝','CRM','AI-powered customer systems'],['📄','Document processing','Extract, classify, route'],['📚','Knowledge management','Search, answers, content'],['🔄','Data processing workflows','Multi-modal to structured'],['🧑‍💻','Development productivity tools','Kiro']]},
+ {t:'viz',h:'On-demand vs provisioned: watch capacity vs traffic',id:'deploy'},
+ {t:'vs',h:'Deployment patterns',a:['⚡ On-demand','Dynamic scaling with request volume','Pay only for actual usage','Flexible: dev, test, irregular traffic','⚠️ Cold start delays when scaling from zero'],b:['🔒 Provisioned throughput','Pre-allocated dedicated capacity','Fixed pricing on provisioned capacity = predictable budget','No cold starts: resources stay warm','Guaranteed response times, not affected by other customers']},
+ {t:'cols',h:'Use it for',i:[['⚡ On-demand','Development + testing environments','Sporadic or unpredictable usage','Cost-sensitive, consistency less important','Proof-of-concept implementations'],['🔒 Provisioned throughput','Production with consistent traffic','Guaranteed response times','Strict SLA requirements','High volume: cost per request drops with scale']]},
+ {t:'flow',h:'Provisioned throughput: implementation',n:1,i:[['📈','Capacity planning','Historical usage + growth projections'],['⚖️','Balance','Over-provisioning = cost · under = performance'],['📊','Monitor utilization','Continuously optimize allocation'],['🔁','Scaling strategy','Automated policies on utilization thresholds']]},
+ {t:'viz',h:'Cross-Region inference: pick a pattern',id:'regions'},
+ {t:'tiles',h:'Why cross-Region inference',i:[['🌍','Lower latency','Serve from the Region closest to users'],['🛟','High availability','Automatic failover keeps service running'],['⚖️','Compliance','Keep processing in specific jurisdictions'],['📦','Load distribution','Spread peak traffic across Regions']]},
+ {t:'table',h:'Implementation patterns',hd:['Pattern','How it works','Best for'],r:[['Active-active','All Regions serve traffic at once, load balanced','High traffic, max performance, eventual consistency OK'],['Active-passive','One primary serves all, standbys ready for failover','Strong consistency, brief failover downtime OK'],['Regional specialization','Regions serve specific geographies or segments exclusively','Clear geographic boundaries, data residency'],['Hybrid','Mix patterns per service (e.g. active-active + specialization)','Complex apps with varying performance + compliance needs']]},
+ {t:'tiles',h:'Key considerations',i:[['🔄','Data synchronization','Model consistency across Regions'],['🧭','Network routing','Intelligent routing to optimal Region'],['💸','Cost management','Performance vs cross-Region data transfer cost'],['📡','Monitoring','Performance + availability in every Region']]},
+ {t:'tiles',h:'Infrastructure as code: why',i:[['♻️','Reusability','Across projects'],['🕓','Version control','Track every change'],['🚑','Rapid recreation','Disaster recovery or testing'],['🤝','Collaboration','Shared standardized templates'],['🎯','Consistency','Dev, staging, production alike'],['🧱','CloudFormation','Full lifecycle: provision to maintain']]},
+ {t:'flow',h:'IaC process for AI deployments',n:1,i:[['📝','Define requirements','Compute · network · storage · security · monitoring → requirements doc'],['🧩','Granularity balance','Reusable modular templates + parameters'],['🏷️','Environment configs','Separate stacks or CloudFormation StackSets'],['🚀','CI/CD integration','Automated, gated deployment']]},
+ {t:'code',h:'Step 2: modular templates',x:`templates/
+├── bedrock-model.yaml
+├── provisioned-throughput.yaml
+└── cross-region-setup.yaml`},
+ {t:'cols',h:'Step 3: one template set, three environments',i:[['🧪 Development','Optimized for cost + flexibility','On-demand resources'],['🎭 Staging','Mirrors production','Accurate testing'],['🏭 Production','Optimized for performance + reliability','Provisioned resources']]},
+ {t:'flow',h:'Step 4: CI/CD pipeline stages',i:[['✅','Validation','Syntax + policy compliance'],['🗺️','Planning','Generate + review change sets'],['🧪','Testing','Non-production environments'],['🚦','Deployment','Approval gates'],['📡','Monitoring','Post-deploy checks + rollback']]},
+ {t:'pin',x:'Production deployments: require manual approval and keep audit logs of every infrastructure change.'},
+ {t:'cols',h:'Multi-account: account organization patterns',i:[['🌱 Environment-based','Dev, staging, prod accounts','Clear promotion paths','Prevents accidental prod model changes'],['🏬 Workload-based','One account per AI app or business unit','Clear cost attribution','Operational ownership'],['🧬 Function-based','Data processing + preparation','Model training + experimentation','Production inference serving']]},
+ {t:'tiles',h:'Account separation: how it works',i:[['🛡️','Security isolation','Own IAM, permissions, audit trails · limits blast radius · least privilege per account'],['🔑','Cross-account IAM','Trust relationships + resource-based policies'],['🌐','Network','VPC peering or AWS Transit Gateway'],['💰','Cost allocation','Billing attributes cost per account automatically'],['🏛️','AWS Organizations','Central governance, policy, consolidated billing']]},
+ {t:'code',h:'Resource-based policy on the training account: let the inference role invoke the model',x:`{"Effect": "Allow",
+ "Principal": {"AWS": "arn:aws:iam::INFERENCE-ACCOUNT:role/ModelAccessRole"},
+ "Action": "bedrock:InvokeModel",
+ "Resource": "arn:aws:bedrock:us-east-1:TRAINING-ACCOUNT:model/*",
+ "Condition": {"StringEquals": {"bedrock:ModelId": "custom-model-v1"}}}`},
+ {t:'flow',h:'Cross-account resource sharing',n:1,i:[['🗺️','Define sharing patterns','Model sharing · data access · infrastructure (VPCs, monitoring, logging) · service integration (APIs + events)'],['🔐','Security controls','Cross-account roles + trust · resource policies · external IDs · AWS STS temporary credentials'],['📋','Monitoring + compliance','CloudTrail in all accounts · consistent tagging · access reviews · AWS Config rules']]},
+ {t:'code',h:'Cross-account trust policy with extra controls',x:`{"Effect": "Allow",
+ "Principal": {"AWS": "arn:aws:iam::TRUSTED-ACCOUNT:role/AIApplicationRole"},
+ "Action": "sts:AssumeRole",
+ "Condition": {
+   "StringEquals": {"sts:ExternalId": "unique-external-id"},
+   "IpAddress": {"aws:SourceIp": "203.0.113.0/24"}}}`},
+ {t:'vs',h:'Governance foundation',a:['🏛️ AWS Organizations','Hierarchical account structure','Group by function, environment, business unit','Service Control Policies (SCPs) = guardrails','Block unauthorized Regions or prohibited services'],b:['🗼 AWS Control Tower','Builds on Organizations','Automated account provisioning','Pre-configured security + compliance guardrails','New accounts inherit baselines, logging, compliance monitoring']},
+ {t:'viz',h:'SCP guardrail: try an action in a Region',id:'scp'},
+ {t:'cols',h:'Centralized governance + monitoring',i:[['📡 Step 1: Monitoring strategy','Centralized logging from all accounts','Cross-account metrics dashboards','Security monitoring correlates events across accounts','Automated compliance reporting'],['🛠️ Step 2: Operational practices','Standardized deployments via IaC + pipelines','Automated remediation from one central system','Change management across accounts','Cross-account disaster recovery']]},
+ {t:'tiles',h:'Performance optimization strategies',i:[['🧭','Request routing','ALB target groups or Route 53 health checks · by location, load, model availability'],['🗄️','Caching','Model outputs + common inputs · ElastiCache or CloudFront · hit rate vs freshness'],['📦','Batch processing','Latency-tolerant work · more throughput, lower cost'],['📈','Resource scaling','Auto-scale on volume + processing time · CloudWatch alarms on queue depth, response time, custom metrics']]},
+ {t:'tiles',h:'Lesson resources',i:[['🟧','On-demand + Nova','Implementing On-Demand Deployment with Customized Amazon Nova Models'],['🟩','Terraform','Streamline Custom Model Creation with Provisioned Throughput by Using Terraform'],['🌍','Cross-Region','Getting Started with Cross-Region Inference in Amazon Bedrock'],['🏢','Multi-account','Bedrock Cross-Region Inference in Multi-Account Environments']]},
+ {t:'pin',x:'Sporadic PoC, pay per use → on-demand. Steady prod + SLA → provisioned. All Regions live + eventual consistency → active-active. Strong consistency + brief failover → active-passive.'}]},
+
+{id:'l2',g:'AI Enterprise System Enhancements',t:'AI Enterprise System Enhancements: Introduction',v:'Add AI to the systems you already run (CRM, documents, knowledge, data), then roll out in 4 phases.',e:'Like hiring a super-smart helper for an old office: same desks and filing cabinets, but now someone sorts the mail, writes the letters and spots problems early.',b:[
+ {t:'tiles',h:'4 benefits',i:[['⚙️','Automation + efficiency','Manual work → self-managing workflows'],['📊','Data-driven decisions','Raw data → actionable insights'],['🎁','Personalized experiences','Every touchpoint tailored'],['💰','Cost savings','Reactive cost control → proactive optimization']]},
+ {t:'flow',h:'Invoice processing with AI automation',i:[['🧾','Extract data','Accurately from invoices'],['✅','Validate','Against purchase orders'],['🧭','Route approvals','Based on content analysis'],['🚨','Escalate exceptions','Right people + context + suggested fixes']]},
+ {t:'bigs',h:'Efficiency gains',i:[['⏱️','hours → minutes','processing time'],['24/7','','routine operations'],['↓','','errors + routing delays'],['🧠','','team focuses on high-value work']]},
+ {t:'tiles',h:'Real-world automation',i:[['💬','Customer service','Generate responses, route to the right specialist'],['⌨️','Data entry','Extract from documents, populate fields'],['🔍','Proactive quality','Spot issues before customers feel them']]},
+ {t:'tiles',h:'Insight generation capabilities',i:[['🧩','Pattern recognition','Hidden trends + correlations'],['🔮','Predictive analytics','Forecast demand, risks, resources'],['🚩','Anomaly detection','Unusual patterns: opportunity or risk'],['⚡','Real-time analysis','Streaming data, rapid response']]},
+ {t:'flow',h:'Example: retail demand planning',n:1,i:[['🧩','Pattern recognition','Product combos sell together in certain weather'],['🔮','Predictive analytics','Demand spikes from weather + sales history'],['🚩','Anomaly detection','Unusual regional buying → alert managers'],['⚡','Real-time analysis','Inventory recommendations adjust all day']]},
+ {t:'tiles',h:'Decision-making transformation',i:[['📑','Evidence-based','Data, not intuition'],['⚖️','Quantifiable risk','Before strategic commitments'],['📈','Performance optimization','Objective metrics'],['🏁','Competitive advantage','React fast to market change']]},
+ {t:'flow',h:'Personalized customer experiences',n:1,i:[['👀','Understand behavior','All channels · beyond purchase history'],['📍','Dynamic + contextual','Location, time, device, recent activity'],['🤝','Seamless + proactive','Right tone, timing, channel · upgrade before limits hit'],['🗺️','Strategic rollout','Map journeys · real-time · respect GDPR + CCPA']]},
+ {t:'vs',h:'Same customer, different context',a:['📱 Mobile at lunch','Different recommendations'],b:['🖥️ Desktop in the evening','Different recommendations']},
+ {t:'cols',h:'Cost savings through resource optimization',i:[['🏗️ Optimize infra + ops','Match resources to real demand','Energy: adjust during off-peak hours','Staff allocation to predicted workload','Supply chain: forecasting cuts inventory cost'],['🛡️ Prevent costs','Predictive maintenance before failures','Demand forecasting avoids waste','Process automation frees staff','Quality: fewer defects, returns, issues'],['💹 Measure impact','Lower operational expenses','Better asset utilization = ROI','Less waste','Higher productivity']]},
+ {t:'viz',h:'Enhancement opportunities: pick a system',id:'bizsys'},
+ {t:'tiles',h:'Spotlight services',i:[['☎️','Amazon Connect','AI-powered CX platform · AI agents handle routine tasks, keep context, escalate to humans for empathy or complex judgment · analytics across AI + human'],['🎞️','Bedrock Data Automation','Docs, images, audio, video · visual grounding + confidence scores · built-in hallucination mitigation · lower cost · integrated with Knowledge Bases for RAG'],['📚','Bedrock Knowledge Bases','Fully managed RAG: ingestion → retrieval → prompt augmentation · session context + source attribution'],['🧾','KB extras','Ask + summarize a single document with no vector DB · built-in natural language to SQL for structured sources, no data move']]},
+ {t:'flow',h:'Implementation strategy: 4 phases',n:1,i:[['🔎','Assessment + prioritization','Evaluate systems → prioritized roadmap'],['🧪','Proof of concept','Small scale, prove value'],['🚀','Production','Reliable, secure rollout'],['🔁','Optimization','Continuous improvement']]},
+ {t:'cols',h:'What happens in each phase',i:[['🔎 Phase 1','Data availability (quality, quantity, access)','Process complexity','Business impact (processing time, error rates)','Technical feasibility','Quick wins · strategic initiatives','Risk assessment · resource estimates'],['🧪 Phase 2','Limited scope: one use case, one system','Measurable outcomes','Rapid agile iteration','Engage stakeholders','Validate: data integration, performance, accuracy, security'],['🚀 Phase 3','Phased rollout to a small user group','Monitoring + alerting','Fallback: revert to previous behavior','User training','Robust APIs · data sync · tuning · scalability'],['🔁 Phase 4','Tune parameters + infrastructure','Retrain with new data','Optimize costs · add features','Regular reviews · user feedback','Track new AWS services · business alignment']]},
+ {t:'viz',h:'Enterprise AI best practices: pick an area',id:'bp'},
+ {t:'pin',x:'Failed messages → dead letter queue. Transient failures → exponential backoff + circuit breaker. Predictable load → reserved / savings plans. Fault-tolerant batch → Spot.'}]},
+
+{id:'l3',g:'AI Enterprise System Enhancements',t:'CRM Enhancements',v:'CRM event → Lambda pulls customer context → Bedrock writes the personal content → CRM updated.',e:'A shop helper who remembers every visit: when you walk in (event), they check your file (context) and greet you with exactly what you like (Bedrock).',b:[
+ {t:'viz',h:'Event-driven CRM enhancement',id:'crm'},
+ {t:'tiles',h:'How Lambda plugs into the CRM',i:[['🔔','Event triggers','Profile updates · ticket creation · campaign interactions'],['🔌','API calls','Read + write CRM data'],['🔄','Data processing workflows','Serverless, real-time'],['🛡️','Same standards','Enterprise architecture + security framework']]},
+ {t:'cols',h:'Customer interaction enhancement (3 tabs)',i:[['🤖 AI chatbots','Customer context awareness (full history)','Preference-based tone + complexity','Dynamic responses, not static templates','Escalation intelligence → humans'],['✉️ Dynamic email','Behavioral targeting','Dynamic product recommendations','Contextual messaging by lifecycle stage','A/B testing variations','Optimize: subject line, length, call-to-action, send time'],['🛍️ Recommendations','Collaborative filtering','Content-based filtering','Hybrid approaches','Real-time adaptation']]},
+ {t:'code',h:'Personalized chatbot Lambda (condensed)',x:`def lambda_handler(event, context):
+    customer_id, message = event['customer_id'], event['message']
+    customer_data = get_customer_profile(customer_id)          # CRM context
+    interaction_history = get_recent_interactions(customer_id)
+    response = generate_personalized_response(                 # Bedrock
+        message=message, customer_context=customer_data, history=interaction_history)
+    log_interaction(customer_id, message, response)
+    return format_chatbot_response(response)`},
+ {t:'bigs',h:'Chatbot business benefits',i:[['24/7','','availability'],['⚡','','reduced response time'],['=','','consistent quality'],['💰','','cost efficiency: no extra staff']]},
+ {t:'vs',h:'Recommendation filtering',a:['👥 Collaborative','Similar customers’ preferences + behaviors'],b:['📦 Content-based','Similar to items bought or viewed']},
+ {t:'tiles',h:'Contextual recommendation scenarios',i:[['🧺','Post-purchase','Complementary products'],['🛒','Abandoned cart recovery','Alternatives or incentives'],['🍂','Seasonal','Time of year + trends'],['➕','Cross-sell','New product categories']]},
+ {t:'table',h:'Every CRM Lambda in the lesson',hd:['Function','Gathers','Produces'],r:[['lambda_handler (chatbot)','Profile + recent interactions','Personalized reply · log_interaction'],['generate_email_content','Behavior + recent activity','Email content · save + trigger_email_delivery'],['generate_recommendations','Purchases, browsing, segment (context default "general")','update_crm_recommendations'],['analyze_customer_communication','communication + channel','sentiment, topics, intent, urgency, recommended_actions'],['generate_customer_profile','Transactions, interactions, demographics','segment, churn_risk, predicted_ltv, preferences, strategies'],['create_interaction_summary','Interaction + type','key_points, action_items, decisions, concerns, next_steps, follow_up_date'],['generate_marketing_copy','Segment traits + messaging preferences','primary_copy + 3 variations'],['create_followup_message','Profile, last 5 interactions, engagement score','Message + optimal scheduled_time'],['generate_customer_proposal','Needs, budget, decision criteria','Executive summary, solution, ROI, implementation plan, next steps']]},
+ {t:'tiles',h:'Automated insights from communications',i:[['😊','Sentiment analysis','Emotional state from email, chat, tickets'],['🎯','Intent recognition','Customer goals + needs'],['🏷️','Topic extraction','Subject + business relevance'],['🚨','Urgency assessment','Tone + content urgency']]},
+ {t:'tiles',h:'Business applications',i:[['🛟','Proactive service','At-risk customers before escalation'],['✅','Quality assurance','Communication quality, training needs'],['📦','Product feedback','Insights from conversations'],['🕵️','Competitive intelligence','Competitor mentions + trends']]},
+ {t:'viz',h:'AI-generated customer profiles: click a customer',id:'profile'},
+ {t:'tiles',h:'Profile components',i:[['👥','Behavioral segmentation','Interaction patterns + preferences'],['🔮','Predictive scoring','Purchase, churn, upgrade likelihood'],['🗺️','Preference mapping','Products, channels, service types'],['🧭','Lifecycle stage','Where they are in the journey']]},
+ {t:'tiles',h:'Automated interaction summaries',i:[['📌','Key point extraction','Most important info'],['✅','Action items','Commitments + next steps'],['⚖️','Decision documentation','What was decided'],['🧷','Context preservation','Background for next time']]},
+ {t:'tiles',h:'Summary benefits',i:[['🔀','Faster context switching','Quick customer history'],['🔗','Improved continuity','Across team members'],['📅','Better follow-up','Commitments tracked · reminders scheduled'],['🏛️','Knowledge retention','Institutional relationship knowledge']]},
+ {t:'cols',h:'Amazon Quick Suite: generative AI-powered BI (no ML expertise)',i:[['📊 5 capabilities','Quick Sight: data visualization','Quick Flows: workflow automation','Quick Automate: process optimization','Quick Index: data discovery','Quick Research: comprehensive analysis'],['🔌 Extends into','Browsers','Slack','Microsoft Office','Natural-language chats with AI agents']]},
+ {t:'flow',h:'Content creation + automation',n:1,i:[['📣','Marketing copy','Audience-specific · product positioning · brand consistency · A/B variations'],['📨','Follow-up messages','Interaction-based · timing · value-added · progressive engagement'],['📑','AI-crafted proposals','Needs-based · ROI · competitive positioning · implementation plan']]},
+ {t:'tiles',h:'CRM-specific implementation considerations',i:[['🔏','Privacy controls','Anonymize for AI training · consent management · audit trails · PII per GDPR + CCPA'],['🔗','Tight integration','API compatibility · data model alignment · event trigger reliability · backward compatible'],['⚡','Optimized performance','Real-time · Lambda memory + timeout for peaks · cache customer data · connection pooling'],['✅','Automatic validation','Reps flag wrong AI replies → feedback loop · review proposals + retention offers']]},
+ {t:'pin',x:'CRM event + customer history + Bedrock + minimal infrastructure → event-triggered Lambda. Static templates are what the AI replaces.'}]},
+
+{id:'l4',g:'AI Enterprise System Enhancements',t:'Document Processing Enhancements',v:'Step Functions orchestrates: Textract extracts, Comprehend finds entities, Bedrock summarizes, Choice states route, humans review exceptions.',e:'A mailroom conveyor belt: a scanner reads each letter, a sorter sends it to the right desk, and anything strange goes to a supervisor with a sticky note of advice.',b:[
+ {t:'flow',h:'Step Functions document pipeline',i:[['⛏️','Extraction',''],['🔬','Analysis',''],['✨','Enhancement',''],['🧭','Routing',''],['⚙️','Built in','State management · error handling · parallel tasks']]},
+ {t:'tiles',h:'Extraction capabilities',i:[['📋','Form field recognition','Forms, tables, structured layouts'],['🔗','Text relationship analysis','Links between data points'],['🗂️','Multi-format','PDFs, images, scanned documents'],['📐','Layout preservation','Keeps structure + formatting context']]},
+ {t:'code',h:'Extraction state machine (condensed)',x:`"ExtractDocumentData": {"Type": "Task",
+  "Resource": "arn:aws:states:::aws-sdk:textract:analyzeDocument",
+  "Parameters": {"Document": {"S3Object": {"Bucket.$": "$.bucket", "Name.$": "$.key"}},
+                 "FeatureTypes": ["TABLES", "FORMS"]},
+  "Next": "ProcessExtractionResults"},
+"ProcessExtractionResults": {"Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+  "Parameters": {"FunctionName": "ProcessTextractResults", "Payload.$": "$"}, "End": true}
+# ".$" = dynamic value from the input payload · you build the Lambda separately`},
+ {t:'tiles',h:'Data processing strategies',i:[['🎚️','Confidence scoring','Flag low-confidence results for review'],['✅','Data validation','Business rules: formats + ranges'],['🩹','Error correction','Fix common extraction errors'],['📈','Quality assurance','Track accuracy over time']]},
+ {t:'flow',h:'Entity recognition workflow',n:1,i:[['🏷️','AnalyzeDocumentEntities','comprehend:detectEntities · LanguageCode "en"'],['λ','ProcessEntities','ProcessEntityResults · entities + documentId'],['✅','ValidateExtractedData','ValidateBusinessData']]},
+ {t:'cols',h:'Entity recognition',i:[['🔎 Features','Named entity recognition: people, orgs, locations','Custom entity extraction (domain-specific)','Relationship mapping','Contextual understanding'],['💼 Business applications','Contracts: terms, dates, parties, financials','Invoices: vendor, amounts, dates, line items','Compliance documentation','Customer correspondence: requests + action items']]},
+ {t:'tiles',h:'Classification capabilities',i:[['📖','Content-based','Analyze content for type'],['📐','Layout recognition','Structure + formatting'],['🏷️','Multi-class','More than one category'],['🎚️','Confidence scoring','Quality assurance']]},
+ {t:'code',h:'Classify, then route with a Choice state (condensed)',x:`"ClassifyDocument": {"Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+  "Parameters": {"FunctionName": "ClassifyDocumentType", ...}, "Next": "RouteBasedOnType"},
+"RouteBasedOnType": {"Type": "Choice", "Choices": [
+   {"Variable": "$.documentType", "StringEquals": "invoice",  "Next": "ProcessInvoice"},
+   {"Variable": "$.documentType", "StringEquals": "contract", "Next": "ProcessContract"},
+   {"Variable": "$.documentType", "StringEquals": "report",   "Next": "ProcessReport"}],
+  "Default": "ProcessGenericDocument"}`},
+ {t:'tiles',h:'Routing benefits',i:[['🎯','Specialized processing','Right extraction + validation rules per type'],['⏫','Priority','Contracts immediately, routine reports on standard timelines → SLAs'],['⚖️','Compliance routing','Financial → accounting approval · legal contracts → legal review']]},
+ {t:'vs',h:'Summarization techniques',a:['✂️ Extractive','Selects + combines key sentences','Preserves exact wording + context'],b:['✍️ Abstractive','Generates new text','Captures essence in different language']},
+ {t:'flow',h:'Two-stage summarization workflow',i:[['🪨','GenerateSummary','bedrock:invokeModel · Claude 3 Sonnet · max_tokens 1000 · "3 paragraphs"'],['🔀','Parallel state','CreateMultipleSummaries'],['👔','ExecutiveSummary λ','Leadership overview'],['🛠️','TechnicalSummary λ','Implementation details']]},
+ {t:'tiles',h:'Summary applications',i:[['👔','Executive briefings','Strategy + business impact'],['🛠️','Technical documentation','Implementation + requirements'],['⚖️','Compliance','Key requirements + deadlines'],['💬','Customer communications','Complex docs made accessible']]},
+ {t:'flow',h:'Translation workflow',n:1,i:[['🔍','DetectLanguage','comprehend:detectDominantLanguage'],['🌐','TranslateDocument','translate:translateText · source = $.Languages[0].LanguageCode'],['✅','ValidateTranslation','λ ValidateTranslationQuality: original vs translated']]},
+ {t:'cols',h:'Translation',i:[['🌐 Capabilities','Dozens of language pairs','Context preservation: technical terms','Format retention: structure + layout','QA: confidence scoring + checks'],['🗂️ Use cases','Regulatory documents (local laws)','Customer documentation','Contracts: legal terminology','Internal docs for global teams']]},
+ {t:'flow',h:'Content reformatting workflow',n:1,i:[['👥','AnalyzeAudience','λ DetermineAudienceRequirements · targetAudience + documentType'],['🪨','ReformatContent','Bedrock Claude · max_tokens 2000 · audienceProfile.description'],['✅','ValidateReformattedContent','λ ValidateContentQuality']]},
+ {t:'cols',h:'Reformatting',i:[['🎨 Capabilities','Audience adaptation: complexity + terminology','Format conversion','Style customization: tone','Content organization: flow'],['🎯 Applications','Technical reports → executive summaries','Internal procedures → customer guides','Training materials by skill level','Regulatory submission formatting']]},
+ {t:'viz',h:'Step 1: smart routing. Set the document, watch the Choice state',id:'route'},
+ {t:'tiles',h:'Content-based routing capabilities',i:[['📏','Rule-based routing','Content, value thresholds, urgency'],['🤖','ML routing models','Historical patterns predict destination'],['⏫','Priority assignment','Rank by content + business impact'],['⚖️','Load balancing','Spread work, avoid bottlenecks']]},
+ {t:'flow',h:'Step 2: automated approval workflow',i:[['λ','DetermineApprovalPath','Analyze document'],['🔀','Choice: approvalType','parallel · sequential · default SingleApproval'],['💵','FinanceApproval ∥ LegalApproval','Parallel state branches'],['🧾','ConsolidateApprovals','Merge results']]},
+ {t:'tiles',h:'Approval features',i:[['🪜','Multi-level','Hierarchy by content + value'],['🔀','Parallel approvals','Cross-department at the same time'],['🧮','Conditional logic','Type, value, risk'],['⏰','Escalation','Exceeded time limits → management']]},
+ {t:'viz',h:'Step 3: exception handling with AI recommendations',id:'excp'},
+ {t:'tiles',h:'Exception handling capabilities',i:[['🚩','Anomaly detection','Deviations + rule violations'],['🤖','AI recommendations','Suggested resolutions'],['🧷','Context preservation','Full history to human reviewers'],['🔁','Learning integration','Outcomes improve future decisions']]},
+ {t:'cols',h:'Bedrock Data Automation (BDA) for IDP',i:[['🧱 What it removes','Orchestrating classification','Extraction','Normalization','Validation'],['📤 Output types','Standard output: default per data type (summaries, transcripts)','Custom output: blueprints (documents, audio, images only)','Projects: organize configs, referenced in InvokeDataAutomationAsync']]},
+ {t:'tiles',h:'Document-specific considerations',i:[['🗂️','File format handling','Formats + encoding types'],['⏱️','Processing timeouts','Set by document size + complexity'],['🙋','Human-in-the-loop','Clear escalation paths for manual review'],['🧾','Audit trail','Log every decision + transformation']]},
+ {t:'pin',x:'Tables + forms from scanned S3 invoices with state and error management → Step Functions calling textract:analyzeDocument (TABLES, FORMS), then a Lambda. Not one monolithic Lambda.'}]},
+
+{id:'l5',g:'AI Enterprise System Enhancements',t:'Knowledge Management Enhancements',v:'Q Business = ready-made enterprise assistant. Bedrock Knowledge Bases = build your own specialized RAG app.',e:'Q Business is the school librarian who knows every shelf and only shows you books you are allowed to read. Knowledge Bases is a kit for building your own special library robot.',b:[
+ {t:'fork',h:'The big decision',q:'Q Business or Bedrock Knowledge Bases?',l:['🧑‍💼 Amazon Q Business','Standardized enterprise-wide knowledge access','Connectors: SharePoint, Confluence, file systems, databases','Permission-aware answers + source attribution','Slack, Microsoft Teams, intranet, mobile','Least development effort'],r:['🪨 Bedrock Knowledge Bases','Specialized, custom applications','Out-of-the-box RAG: no pipeline heavy lifting','Faster time to market','Cost-effective: no continual retraining on private data','Direct quotes or generated natural responses']},
+ {t:'tiles',h:'Natural language querying',i:[['💬','Conversational queries','Complex, multi-part questions'],['🧭','Context understanding','Role, department, projects'],['↩️','Follow-up questions','Same conversation context'],['🔧','Query refinement','More specific results']]},
+ {t:'flow',h:'Implementation steps',n:1,i:[['🔌','Configure data sources','SharePoint, Confluence, file systems, DBs · auth + permissions · sync schedules'],['📖','Customize understanding','Glossaries · domain entities · custom synonyms + abbreviations'],['💬','Deploy chat interface','Slack or Microsoft Teams · intranet portal · mobile']]},
+ {t:'bigs',h:'Query processing benefits',i:[['sec','','find info in seconds, not minutes or hours'],['∑','','answers combine multiple sources'],['🔗','','source attribution'],['🎚️','','confidence indicators']]},
+ {t:'viz',h:'Context-aware, access-controlled answers: switch the user',id:'answer'},
+ {t:'flow',h:'Answer generation process',n:1,i:[['🔍','Query analysis','Concepts, entities, intent, scope'],['🗂️','Source identification','Search all · apply access controls · rank by relevance, recency, authority'],['🧩','Content synthesis','Merge · resolve conflicts by authority'],['🔗','Source attribution','Clickable links · which part from where · confidence']]},
+ {t:'tiles',h:'Context-aware processing',i:[['🧩','Multi-document synthesis','One complete answer'],['🔗','Relationship understanding','Connections between docs'],['🕰️','Temporal awareness','Creation dates + version history'],['🏅','Relevance ranking','User context + specificity']]},
+ {t:'code',h:'Q Business app + connectors (condensed)',x:`{"applicationId": "knowledge-management-app",
+ "roleArn": "arn:aws:iam::account:role/QBusinessServiceRole",
+ "identityCenterInstanceArn": "arn:aws:sso:::instance/ssoins-example",
+ "attachmentsConfiguration": {"attachmentsControlMode": "ENABLED"}}
+# SHAREPOINT: SHAREPOINT_ONLINE · secretArn (Secrets Manager) · crawlAttachments · useChangeLog
+# CONFLUENCE: version CLOUD · crawlPersonalSpaces False · crawlArchivedSpaces False
+#             includeSpaces ["TECH", "PROC", "POLICY"]`},
+ {t:'tiles',h:'Personalization features',i:[['👔','Role-based','Job functions'],['🏢','Department-specific','Organizational unit first'],['🎓','Experience level','Technical depth adjusts'],['🔒','Access-controlled results','Only what they may see']]},
+ {t:'flow',h:'Personalization implementation',n:1,i:[['🪪','User profile integration','Active Directory / IdP · org structure · titles, departments'],['🗝️','Permission mapping','Groups → doc access · row + column-level DB security · project or clearance'],['🎛️','Response customization','Depth, current projects, role-specific next steps'],['🔁','Learning + adaptation','Helpful answers, follow-ups, patterns']]},
+ {t:'tiles',h:'Personalization benefits',i:[['🎯','Improved relevance','Fits their needs'],['🧠','Reduced cognitive load','Right scope + detail'],['🛡️','Enhanced security','Access enforced automatically'],['📈','Increased adoption','More use + sharing']]},
+ {t:'cols',h:'Content enhancement + generation',i:[['📝 Summarize long docs','Multi-level: executive, technical, abstracts','Key insight extraction','Section-based + update summaries','Analyze → prioritize → generate → QA'],['❓ Generate FAQs','Question identification (support tickets, help desk)','Answer extraction','Question categorization','Analyze → questions → answers → organize'],['📰 Build KB articles','Information aggregation','Gap identification','Structure optimization','Cross-referencing · "Complete Guide to {topic}"']]},
+ {t:'viz',h:'Score gates in the course code: drag a score',id:'faq'},
+ {t:'flow',h:'Knowledge discovery + analytics',n:1,i:[['🕳️','Identify gaps','Q Business query logs · process mapping · content audits · gap reports'],['🕸️','Surface connections','Semantic analysis · entity mapping · topic clustering · cross-references'],['📈','Analyze trends','Usage · content evolution · emerging topics · lifecycle']]},
+ {t:'tiles',h:'Gap signals in Q Business query logs',i:[['📉','Low-confidence results','Tracked queries'],['🔥','High volume, little content','Topics to write'],['↩️','Follow-up questions','Incomplete first answers'],['🧠','Expert knowledge capture','Knowledge only in people’s heads']]},
+ {t:'tiles',h:'Network + analytics outputs',i:[['🕸️','Knowledge graphs','Central hub nodes · isolated info'],['🔗','Recommendations','"Related articles" · complementary procedures'],['🔮','Predictive analytics','Content that will go stale · new docs needed'],['🧭','Strategic recommendations','Invest in high-impact areas']]},
+ {t:'tiles',h:'KM implementation considerations',i:[['🔒','Data source security','Access controls on sensitive repos'],['🏅','Search relevance','Algorithms + ranking factors'],['👤','User personalization','Balance with org-wide sharing'],['🌱','Content freshness','Keep content current + accurate']]},
+ {t:'pin',x:'Natural-language Q&A across SharePoint + Confluence, permissions + citations, in Slack/Teams, least effort → Q Business. Custom app with managed RAG → Bedrock Knowledge Bases.'}]},
+
+{id:'l6',g:'AI Enterprise System Enhancements',t:'Automated Data Processing Enhancements',v:'One BDA API turns documents, images, video and audio into structured output. Blueprints add custom fields. Projects organize and stage it.',e:'BDA is a magic sorting box: drop in any file and it hands back a neat filled-in form. A blueprint is the blank form you want it to fill in.',b:[
+ {t:'vs',h:'Why BDA',a:['🧶 Traditional approach','Orchestrate many specialized AI models','Custom extraction pipelines','Manage classification, normalization, validation','Bottlenecks + operational overhead'],b:['🎞️ Bedrock Data Automation','Unified, API-driven experience','Auto-routes content to the right models','Structured output ready for downstream apps','More speed + accuracy']},
+ {t:'tiles',h:'Core use cases',i:[['📄','Document processing','IDP at scale → business-specific structured data'],['🎬','Media analysis','Scene summaries · unsafe content · text in video · ad/brand classification'],['🤖','GenAI assistants','Richer RAG with modality-specific data'],['🛡️','Built-in safeguards','Visual grounding + confidence scores']]},
+ {t:'viz',h:'Pick a data type: what does BDA give you?',id:'bda'},
+ {t:'table',h:'Standard output by data type',hd:['Data type','Standard output','Custom blueprints?'],r:[['🎧 Audio','Transcriptions + summaries','Yes'],['🎬 Video','Scene summaries, full video summary, detected text, content moderation','No'],['📄 Documents','Document summaries + key information extraction','Yes'],['🖼️ Images','Image summaries, text detection, content moderation, logo detection, IAB categories','Yes']]},
+ {t:'pin',x:'BDA always returns standard output, even when it also produces custom output.'},
+ {t:'tiles',h:'Blueprint structure',i:[['🏷️','Class','Type of document or content'],['📝','Description','Purpose of the blueprint'],['🧾','Properties','Fields to extract'],['🔤','type','string, number, ...'],['🧠','inferenceType','How to extract (explicit)'],['💡','instruction','What the field means']]},
+ {t:'code',h:'Step 2 (optional): create a blueprint',x:`aws bedrock-data-automation create-blueprint \\
+  --blueprint-name "passport-blueprint" --type "IMAGE" \\
+  --blueprint-stage "DEVELOPMENT" \\
+  --schema '{"class": "Passport",
+    "description": "Blueprint for processing passport images",
+    "properties": {
+      "passport_number": {"type": "string", "inferenceType": "explicit",
+                          "instruction": "The passport identification number"},
+      "full_name":       {...}, "expiration_date": {...}}}'`},
+ {t:'tiles',h:'Blueprint management',i:[['🧪','DEVELOPMENT → LIVE','Test, then promote to production'],['🕓','Versions','Preserve state before changes'],['✏️','update-blueprint','Must provide the complete schema'],['🏷️','Tags','Organize + manage'],['📚','Catalog','Make your own or pick predefined']]},
+ {t:'viz',h:'Projects: stages + up to 40 auto-matched blueprints',id:'stages'},
+ {t:'tiles',h:'Project capabilities',i:[['🗂️','Multi-file type','One project, many content types'],['🚦','Stage management','DEVELOPMENT + LIVE'],['🎯','Selective extraction','Only outputs you need → time + cost'],['📚','Multiple blueprints','Up to 40 document blueprints, auto-matched'],['✂️','Bulk processing','Document splitting + auto classification + routing']]},
+ {t:'cols',h:'Example projects',i:[['🎬 Standard output project (summaries only)','Video: enable Full Video Summary','Disable Full Audio Transcript, Scene Summaries, Content Moderation','Repeat for audio','Save, note the project ARN','Pass files with that ARN → only summaries'],['🧾 Custom output project','Audio standard output: Full audio summary','Documents standard output: similar','Add a blueprint (new or BDA global catalog)','Documents → standard summaries + custom fields','Audio → full summaries']]},
+ {t:'flow',h:'BDA API workflow',n:1,i:[['🏗️','CreateDataAutomation&shy;Project','Config per file type · no params = defaults · unique ARN'],['🧾','create-blueprint','Optional, for custom output'],['🚀','Invoke','InvokeDataAutomationAsync (S3, job ID) · InvokeDataAutomation (sync, images only)'],['📥','Retrieve results','Job ID → status → standard + custom output']]},
+ {t:'code',h:'Step 1: image project config (condensed)',x:`{"standardOutputConfiguration": {"image": {"state": "ENABLED",
+   "extraction": {
+     "category": {"state": "ENABLED", "types": ["CONTENT_MODERATION", "TEXT_DETECTION"]},
+     "boundingBox": {"state": "ENABLED"}},
+   "generativeField": {"state": "ENABLED", "types": ["IMAGE_SUMMARY", "IAB"]}}}}`},
+ {t:'code',h:'Step 3: InvokeDataAutomationAsync · Step 4: output',x:`{"blueprints": [{"blueprintArn": "...", "stage": "...", "version": "..."}],
+ "dataAutomationConfiguration": {"dataAutomationProjectArn": "...", "stage": "..."},
+ "inputConfiguration":  {"s3Uri": "..."},
+ "outputConfiguration": {"s3Uri": "..."}}          # returns a job ID
+
+{"semanticModality": "IMAGE",
+ "outputSegments": [{"customOutputStatus": "MATCH",
+   "standardOutput": {"image": {"summary": "...", "iab_categories": [],
+     "content_moderation": [], "logos": [], "text_words": []}}}]}`},
+ {t:'tiles',h:'Good to know',i:[['🎬','Video segmentation','Treat a 5-minute or longer section as a full video · timestamps in assetProcessingConfiguration'],['⚡','Sync = images only','InvokeDataAutomation via S3 reference or payload'],['⏳','Async = all types','InvokeDataAutomationAsync on S3 files']]},
+ {t:'tiles',h:'Data processing considerations',i:[['✅','Data quality validation','Checks + validation rules'],['📈','Processing scalability','Auto-scaling for variable load'],['🧬','Data lineage tracking','Record transformations + decisions'],['⚖️','Compliance','Regulatory + organizational standards']]},
+ {t:'pin',x:'One API for docs, images, video, audio + custom fields, least overhead → BDA blueprints in a project. Test safely + auto-match → DEVELOPMENT/LIVE stages, up to 40 blueprints.'}]},
+
+{id:'l7',g:'AI-Assisted Development Tools',t:'AI-Assisted Development with Kiro',v:'Kiro = everything in Amazon Q Developer, plus spec-driven development, steering files and agent hooks.',e:'Kiro is Q Developer after coding camp: same skills, plus it writes a plan (spec) first and follows your house rules (steering files).',b:[
+ {t:'viz',h:'Amazon Q Developer → Kiro',id:'kiro'},
+ {t:'tiles',h:'About Kiro (rebrand of Amazon Q Developer)',i:[['👤','Personal account users','Optional upgrade from Q CLI + IDE extension · new features only in Kiro going forward'],['🛠️','Administrators','Kiro console (rebrand of Q Developer console) manages Pro subscriptions'],['🔄','Automatic upgrade','All Amazon Q components update to Kiro equivalents']]},
+ {t:'tiles',h:'Lesson goals',i:[['⚙️','Configure Kiro','Code generation + assistance'],['🏗️','Generate + integrate','New code and existing codebases'],['🧹','Refactor + optimize','Systematic workflows'],['🧪','Testing + migration','AI-assisted strategies'],['📐','Spec-driven development','For complex projects']]},
+ {t:'flow',h:'Code generation from scratch',n:1,i:[['🖥️','Environment setup','AWS CLI, IDE extensions, project structure'],['📏','Project configuration','Coding standards, architecture, dependencies'],['🧩','Component specification','API endpoints, data models, business logic'],['⚡','Code generation','Scaffolding + core functionality']]},
+ {t:'code',h:'Request a full application',x:`def generate_user_management_api():
+    """Generate complete user management API with CRUD operations and JWT
+    authentication, input validation and error handling, and PostgreSQL
+    integration with unit tests."""
+    # Kiro generates complete application structure`},
+ {t:'tiles',h:'Key benefits',i:[['🚀','Rapid prototyping','Ideas → working apps'],['🎯','Consistent quality','Established patterns + best practices'],['📦','Comprehensive coverage','Tests, docs, deployment configs']]},
+ {t:'flow',h:'Existing codebase integration',n:1,i:[['🔗','Repository connection','GitHub + access permissions'],['🔍','Pattern analysis','Existing code patterns + standards'],['📐','Template configuration','Rules from architectural decisions'],['➕','Incremental enhancement','New features that match']]},
+ {t:'tiles',h:'Integration considerations',i:[['🧱','Pattern consistency','Same architecture + style'],['📚','Dependency management','Compatible libraries + frameworks'],['🧪','Testing alignment','Same strategies + coverage standards']]},
+ {t:'viz',h:'Performance optimization + refactoring loop',id:'loop'},
+ {t:'code',h:'Systematic optimization (condensed)',x:`baseline = analyze_performance_metrics(codebase)
+optimizations = generate_optimization_plan(baseline=baseline,
+    priority_criteria=["business_impact", "implementation_effort"])
+for o in optimizations:
+    apply_optimization(o); validate_improvements(o)`},
+ {t:'tiles',h:'Optimization benefits',i:[['📊','Systematic improvement','Data-driven'],['🛡️','Risk mitigation','Incremental changes + testing'],['🔁','Continuous enhancement','Ongoing monitoring + analysis']]},
+ {t:'pin',x:'Using the Q Developer IDE extension and need spec-driven development, steering files, agent hooks → Kiro. Not Amazon Q Business (that is enterprise knowledge).'}]},
+
+{id:'l8',g:'Conclusion',t:'Module Summary',v:'Match the need to the service: Lambda, Step Functions, Q Business, Connect, Knowledge Bases, Quick Suite, BDA, Kiro.',e:'A toolbox recap: every tool has one job it does best, and the exam asks you to grab the right one.',b:[
+ {t:'viz',h:'Which service? Click a scenario',id:'match'},
+ {t:'table',h:'Module resources',hd:['Resource','What it covers'],r:[['Amazon Textract Developer Guide','Automated document data extraction + IDP workflows'],['AWS CloudFormation User Guide','IaC deployment patterns + automated AI provisioning'],['Amazon EventBridge User Guide','Event-driven architectures + real-time AI integration'],['Amazon Connect','Personalized customer experiences at scale, AI-powered'],['Amazon Bedrock Data Automation','Insights from unstructured multimodal content'],['Amazon Bedrock Knowledge Bases','Relevant, accurate responses from private data'],['Amazon Quick Suite','Agentic teammates for research, BI, automation'],['Kiro','Structure for AI coding with spec-driven development']]},
+ {t:'pin',x:'Ready-made assistant → Q Business · custom RAG → Knowledge Bases · multimodal extraction → BDA · orchestration → Step Functions · event glue → Lambda · coding → Kiro.'}]},
+
+{id:'gx1',g:'➕ Beyond the course · extra sources',t:'Exam gap-fillers: CI/CD with evaluation quality gates and shipping the front end',v:'Treat prompts and RAG settings like code: every change runs evals as a quality gate, then ships by canary or blue/green with automatic rollback.',e:'A bakery taste-tests every new recipe before it goes on the shelf, then sells it in one shop first. If customers complain, the old recipe goes straight back.',b:[
+ {t:'viz',h:'A GenAI pipeline with an eval gate: drag the score, trip the alarm',id:'gate'},
+ {t:'table',h:'What each pipeline stage checks',hd:['Stage','Service','GenAI twist'],r:[['Source','CodeCommit / GitHub + CodePipeline','Prompt templates, guardrail config and model ID live in the repo or in Prompt Management / AppConfig'],['Build + test','CodeBuild','Unit tests + security scans'],['Eval quality gate','CodeBuild step running a Bedrock evaluation or LLM-as-a-judge on a golden dataset','Fail the pipeline below the threshold (accuracy, faithfulness, toxicity)'],['Deploy','CodeDeploy / Lambda aliases / SageMaker endpoints','Canary or blue/green, not all at once'],['Watch + roll back','CloudWatch alarms','Automatic rollback when errors or quality metrics regress']]},
+ {t:'vs',h:'Two different "pipelines" on the exam',a:['🧪 CodePipeline + eval gate','Ships the GenAI application','Prompts, code, RAG config','"Run evals automatically before deploy"'],b:['🧬 SageMaker Pipelines + Model Registry','Ships a fine-tuned MODEL','Approval status: Approved / Rejected / Pending','"Approval gate before a fine-tuned model reaches prod" (Chapter 9)']},
+ {t:'viz',h:'Which front-end or dev tool? Click a requirement',id:'ship'},
+ {t:'tiles',h:'Amazon Q Developer facts the course skips',i:[['📚','Answers from AWS docs','Plus CLI command suggestions'],['🔐','Security scans','Code generation + completion too'],['🧩','IDE extensions','VS Code, Visual Studio, JetBrains'],['📁','Project rules','Markdown rule files in .amazonq/rules (AWS docs; the Sundog guide writes ./amazon/rules)'],['✨','Now Kiro','Kiro adds specs, steering files, hooks']]},
+ {t:'pin',x:'Run evals automatically before every deploy → eval step as a quality gate in CodePipeline. Safe release with easy rollback → canary or blue/green + CloudWatch alarms. Fastest front end for a Bedrock chat app → Amplify. Container web app without managing servers → App Runner. Real-user latency → CloudWatch RUM. Compare prompt or model experiments → managed MLflow.'}]},
+{id:'ep1',g:'📘 Exam Prep Plan · Task 2.5',t:'Exam prep: application integration patterns and development tools',v:'GenAI-shaped APIs (WebSocket, token windows, tiered retries), accessible front ends (Amplify, OpenAPI, Flows), human handoffs, Q Developer, agent squads and real troubleshooting tools.',e:'Building a theme park ride: a smooth track (the API), clear signs for every visitor (accessible UI), a staff member who takes over when the ride is unsure (human handoff), and cameras plus a logbook when something breaks (X-Ray, Logs Insights).',b:[
+ {t:'table',h:'Task 2.5 checklist (official task statement)',hd:['Skill','Examples in the task statement','Where on this page'],r:[
+  ['FM API interfaces','API Gateway streaming responses · token limit management · retry strategies for model timeouts','New below · streaming protocols in Chapter 11'],
+  ['✓ Accessible AI interfaces','Amplify declarative UI components · OpenAPI for API-first · Bedrock Prompt Flows no-code builders','Amplify in "Exam gap-fillers: CI/CD with evaluation quality gates..." · OpenAPI + Flows below'],
+  ['✓ Business system enhancements','Lambda CRM enhancements · Step Functions document processing · Q Business data sources · Bedrock Data Automation','"CRM Enhancements" · "Document Processing Enhancements" · "Knowledge Management Enhancements" · "Automated Data Processing Enhancements"'],
+  ['✓ Developer productivity','Amazon Q Developer code generation + refactoring · API assistance · AI component testing · performance optimization','"AI-Assisted Development with Kiro" · plan items below'],
+  ['Advanced GenAI applications','Strands Agents + Agent Squad · Step Functions agent patterns · Bedrock prompt chaining','New below · agent basics in Chapter 8'],
+  ['Troubleshooting','CloudWatch Logs Insights on prompts + responses · X-Ray on FM API calls · Q Developer error pattern recognition','New below']]},
+ {t:'bigs',h:'FM API interface numbers (plan)',i:[['10-30 min','WebSocket idle','for long GenAI tasks · ping/pong every 30-60 s'],['4K-32K','token limits','where token windowing kicks in'],['3-5','failures in 30 s','then circuit break'],['30-60 s','integration timeout','standard · more than 120 s for complex generations'],['50-200 ms','render interval','progressive rendering of streamed output']]},
+ {t:'table',h:'Tiered retries by error type (Task 2.5 recipe)',hd:['Error','Strategy','Why'],r:[['429 throttling','Immediate retry with 100-300 ms jitter','Capacity frees up fast, jitter avoids a thundering herd'],['5xx service errors','Exponential backoff starting at 500 ms','Give the service time to recover'],['Repeated failures','Circuit break after 3-5 failures within a 30 s window','Stop hammering, use a fallback'],['Model timeout','Handled differently from throttling: right-size timeouts per level, show progress','Long generation is not an overload']]},
+ {t:'viz',h:'Token windowing: pick a context limit, grow the conversation',id:'window'},
+ {t:'table',h:'More GenAI-specific interface pieces',hd:['Piece','How'],r:[
+  ['Endpoint type','REST, HTTP or WebSocket API chosen by interaction pattern'],
+  ['Request chunking','Split large prompts into segments · keep context between chunks with recursive summarization'],
+  ['Token limit management','Dynamic prompt compression · context windowing · truncation that keeps critical information'],
+  ['Streaming response templates','Content-Type text/event-stream for server-sent events · application/json for chunked JSON · test with several client libraries'],
+  ['Timeouts at every level','Client · API Gateway · Lambda · model invocation · client-side progress indicators near the limit'],
+  ['Content filtering middleware','Validate prompts AND responses against content policies · log violations · fallback when content is rejected'],
+  ['Validation + transformation','Inputs meet model requirements · clear feedback when validation fails']]},
+ {t:'tiles',h:'Source notes (conflicts kept side by side)',i:[['⏱️','Integration timeout','Plan: 30-60 s standard, more than 120 s complex. Concise notes + AWS docs: REST API default 29 s (raisable for Regional and private REST APIs), HTTP API max 30 s. Longer → stream or async.'],['🔌','WebSocket idle','Plan: 10-30 min (insurer video: 20 min). AWS docs: API Gateway WebSocket idle timeout 10 min, max connection 2 h, so send keep-alive pings and reconnect.'],['🔤','"SSE"','The plan expands SSE as server-side encryption next to text/event-stream. In this context SSE means server-sent events.'],['🏷️','Names','Bedrock Prompt Flows is now Amazon Bedrock Flows. Amazon Q Developer features continue in Kiro (lesson above).']]},
+ {t:'table',h:'Accessible AI interfaces (plan list)',hd:['Build','Detail'],r:[
+  ['Amplify UI components','Progressive enhancement for varying clients · skeleton screens during generation · error states · built-in accessibility'],
+  ['OpenAPI specifications','Parameter descriptions, example values, response schemas documenting token usage, generation metadata, errors · API-first + partner integration'],
+  ['Bedrock Prompt Flows','Nodes with business-logic validation between steps · error paths with meaningful feedback for non-technical users'],
+  ['Multimodal input components','Text, images, document uploads · validation, preprocessing, format conversion before the model'],
+  ['Progressive rendering','Display output as it is generated · update every 50-200 ms'],
+  ['Client-side caching','Invalidate on input similarity of 85-95% plus time-based expiry'],
+  ['Accessibility','ARIA attributes · keyboard navigation · screen reader support · loading states + progress indicators'],
+  ['Trust feedback','Confidence indicators · source citations · explanations of AI-generated content']]},
+ {t:'viz',h:'Human-AI handoff: drag the confidence threshold (plan: 80-90% for critical decisions)',id:'handoff'},
+ {t:'table',h:'Business system enhancements: what the plan adds',hd:['Enhancement','Plan detail'],r:[
+  ['Lambda + CRM','Sentiment analysis of interactions · triggers on interaction events · write derived insights back to customer records'],
+  ['Step Functions documents','Parallel states for different document sections · aggregation step · quality thresholds before downstream updates'],
+  ['Amazon Q Business data sources','Refresh daily for frequently changing content, weekly for stable docs · custom parsers for proprietary formats · metadata extraction'],
+  ['Bedrock Data Automation','Validation checkpoints check data quality before the next step · notify when human review is needed'],
+  ['Bidirectional sync','Conflict resolution · audit log of AI-driven changes'],
+  ['Measure the impact','Custom KPI metrics · baseline comparison · statistical significance testing'],
+  ['Hybrid human-AI workflow','Handoff at 80-90% confidence for critical decisions · label AI-generated vs human-verified content']]},
+ {t:'tiles',h:'Developer productivity with Amazon Q Developer (plan list)',i:[['🧭','Context inclusion','Project conventions, architecture patterns, dependency versions'],['🧹','Refactoring pipelines','Find tech debt · prioritize by complexity + usage · effort + risk estimates'],['🔌','API assistance','Suggest batching, connection pooling, better SDK patterns'],['🧪','AI-assisted tests','Coverage targets by criticality · GenAI edge cases like prompt injection'],['📈','Performance profiling','Memory, concurrency, caching recommendations'],['👀','Code review automation','Pull requests vs best practices, security, GenAI performance'],['📚','Developer knowledge base','Project patterns, decisions, lessons learned'],['🧩','Custom prompt templates','With context-aware suggestions for multi-agent work (Q2.44)']]},
+ {t:'cols',h:'Advanced GenAI applications (plan list)',i:[['🧵 AWS Strands Agents','Tools with parameter validation, error handling, rate limiting','Memory + reasoning','Example: policy lookup, coverage check, fraud detection agents'],['👥 AWS Agent Squad','Specialized agent roles + communication protocols','Supervision of multi-agent workflows','Example roles: policy expert, damage assessor, fraud investigator, customer advocate'],['🧭 Step Functions for agents','State transitions on agent outputs','Validation between handoffs','Recovery when an agent fails'],['🔗 Prompt chaining + RAG','Keep context: compression, summarization, key info extraction','Dynamic retrieval by query complexity + re-ranking','Feedback loops + A/B tests on prompts'],['⚡ Hybrid orchestration','Declarative Step Functions + reactive EventBridge','Event-driven agents that react to change']]},
+ {t:'viz',h:'Troubleshooting: pick the symptom, get the tool',id:'tshoot'},
+ {t:'table',h:'Task 2.5 practice decisions',hd:['If the question says','Pick','Not'],r:[
+  ['Intermittent timeouts, unknown where','AWS X-Ray','CloudWatch alarms (no tracing) · CloudTrail (audit) · Inspector (security)'],
+  ['Complex multi-step reasoning app','AWS Strands Agents','Amazon Lex · plain Lambda + Bedrock · SageMaker'],
+  ['High latency calling FMs','Request batching + response caching','More Lambda memory · smaller model · more Regions'],
+  ['Personalized CRM follow-up emails','Lambda on CRM events + Bedrock','EC2 polling script · custom SageMaker model · Pinpoint templates'],
+  ['API for streaming + token limits','WebSocket APIs + Lambda token management','REST + DynamoDB tracking · HTTP APIs (no long-lived connections) · client-side tokens'],
+  ['Accessible + maintainable UI (TWO)','Amplify UI components + Bedrock Prompt Flows','Custom React · CLI only · third-party wrappers'],
+  ['Most effective AI-enhanced CRM','Step Functions + Lambda + Amazon Q Business','Lambda + DynamoDB only · SageMaker endpoints · Glue alone'],
+  ['Troubleshoot many microservices (TWO)','X-Ray custom subsegments + Q Developer error pattern recognition','Third-party APM for everything · app logs only']]},
+ {t:'flow',h:'Insurance claims scenario (Review Together video, 50,000 claims per month)',n:1,i:[['🔌','API layer','WebSocket 20 min timeouts · 8,000-token windowing · breaker after 4 failures'],['🖥️','Interfaces','Amplify + OpenAPI for partners + Prompt Flows for non-technical users'],['🏢','Business','Lambda CRM sentiment · Step Functions parallel docs · Q Business daily refresh + metadata'],['👩‍💻','Dev','Q Developer with insurance context · refactoring + GenAI test coverage'],['👥','Agents','Strands specialists + Agent Squad roles · validation between handoffs'],['🔎','Monitor','Logs Insights · X-Ray annotations · custom error rules']]},
+ {t:'flow',h:'🛠️ Hands-on: AI customer support system (bonus assignment)',n:1,i:[['🔌','Phase 1 · API','Bedrock access · API Gateway WebSocket · Lambda for token management + retry logic'],['🖥️','Phase 2 · Front end','Amplify React components · ticket form + response view · OpenAPI spec · Prompt Flows for agents'],['🏢','Phase 3 · Business logic','Step Functions ticket workflow · CRM Lambda (mock CRM) · Q Business knowledge · BDA for feedback'],['🤖','Phase 4 · Advanced + test','Strands intent classification · Agent Squad · CloudWatch + X-Ray · sample tickets']]},
+ {t:'tiles',h:'🛠️ Assessment + bonus challenges',i:[['✅','Show','Error-handled APIs · accessible UI · business logic · dev tools · agents · monitoring'],['🌍','Bonus challenges','Multi-language support · sentiment component · agent recommendations · Amazon Lex chatbot'],['📦','Deliverables','GitHub repo · architecture diagram · API docs · testing strategy + results']]},
+ {t:'pin',x:'Streaming + token limits → WebSocket API + Lambda token management. Non-coders build AI workflows → Bedrock (Prompt) Flows. Accessible UI fast → Amplify UI. Partners integrate → OpenAPI spec. AI-enhanced CRM → Step Functions + Lambda + Q Business. Where is the delay → X-Ray. Prompt-response patterns → Logs Insights. GenAI error patterns → Q Developer rules. Critical decisions → human handoff at 80-90% confidence.'}]},
+
+{id:'ep2',g:'📘 Exam Prep Plan · SimuLearn (Domain 2)',t:'SimuLearn lab: Document Processing with Amazon Bedrock',v:'An event-driven document pipeline: upload to S3, S3 event to SQS, Lambda asks Bedrock to extract fields, a record lands in DynamoDB.',e:'A mail slot (S3) drops letters into a tray (SQS). A clerk (Lambda) takes one, asks a smart reader (Bedrock) what it says, and files the answer in a cabinet (DynamoDB). If a letter keeps jamming, it goes to a problem box (DLQ).',b:[
+ {t:'flow',h:'Lab objectives (AWS SimuLearn, aligns with Domain 2)',n:1,i:[['🪣','S3 → SQS','Configure Amazon S3 events to invoke SQS message queuing'],['λ','Process with Bedrock','Lambda processes events by using Amazon Bedrock models'],['🗂️','Design the table','DynamoDB structure for extracted document data'],['✍️','Write records','Lambda writes records to DynamoDB'],['🧪','Test end to end','Process a sample document through S3']]},
+ {t:'viz',h:'Run the pipeline: upload a document, then make Bedrock fail',id:'doclab'},
+ {t:'vs',h:'Why put SQS between S3 and Lambda?',a:['🪣 S3 → Lambda directly','Asynchronous invoke per object','Fine for light, steady uploads','Less control over rate and redrive'],b:['📨 S3 → SQS → Lambda (the lab)','Buffers bursts of uploads','Batch size + concurrency control the Bedrock call rate','Failed messages retry, then go to a DLQ']},
+ {t:'table',h:'Design decisions in the lab (illustrative values)',hd:['Piece','Decide','Note'],r:[
+  ['S3 event notification','Event type s3:ObjectCreated:* · optional prefix/suffix filter (for example .pdf)','The SQS access policy must allow Amazon S3 to send messages'],
+  ['SQS queue','Visibility timeout · redrive policy (maxReceiveCount) to a DLQ','AWS docs: set visibility timeout to at least 6 times the Lambda function timeout'],
+  ['Processing Lambda','SQS event source mapping · batch size · read the object, prompt Bedrock for JSON fields','Parse and validate the model output before writing'],
+  ['IAM role','s3:GetObject · sqs:ReceiveMessage, DeleteMessage, GetQueueAttributes · bedrock:InvokeModel · dynamodb:PutItem','Least privilege, scoped to the lab resources'],
+  ['DynamoDB table','Partition key documentId (for example the S3 key) · attributes: documentType, extracted fields, status, processedAt','On-demand capacity suits spiky lab traffic']]},
+ {t:'code',h:'Processing Lambda, condensed (illustrative)',x:`def handler(event, context):
+    for record in event["Records"]:                 # SQS batch
+        s3evt = json.loads(record["body"])["Records"][0]["s3"]
+        text = read_object(s3evt["bucket"]["name"], s3evt["object"]["key"])
+        fields = ask_bedrock(text)   # Converse: "Return JSON: type, date, total, parties"
+        table.put_item(Item={"documentId": s3evt["object"]["key"],
+                             "status": "PROCESSED", **fields})`},
+ {t:'tiles',h:'Test the workflow',i:[['📤','Upload','Put a sample document into the bucket'],['📜','Logs','CloudWatch Logs for the Lambda: event received, Bedrock response'],['📨','Queue','Messages in flight drop to 0 · DLQ stays empty'],['🗂️','Table','A new item with the extracted fields']]},
+ {t:'pin',x:'Uploads must be processed reliably even in bursts → S3 event → SQS → Lambda (batch) → Bedrock → DynamoDB, with a DLQ. Visibility timeout longer than processing. Validate model JSON before writing. Same skeleton as the Task 2.4 async pipeline (Chapter 11).'}]}
+];
+
+/* ======================= HELPERS ======================= */
+const $=(s,r=document)=>r.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const VIZ={};const C={a:'#4f46e5',c:'#0891b2',y:'#d97706',p:'#db2777',g:'#059669',r:'#dc2626',m:'#6b7280',l:'#e4e4ee',k:'#111118'};
+
+function render(){
+ const main=$('#main'),nav=$('#nav'),road=$('#road');
+ L.forEach((s,si)=>{
+  const a=H('a','',`<i>${si+1}</i>${s.t}`);a.href='#'+s.id;nav.appendChild(a);
+  const r=H('a','',`<b>${si+1}</b>${s.t}`);r.href='#'+s.id;road.appendChild(r);
+  const sec=H('section','sec');sec.id=s.id;
+  sec.appendChild(H('div','lh rv',`<div class="n">${si+1}</div><div><small>${s.g}</small><h2>${s.t}</h2></div>`));
+  sec.appendChild(H('div','verdict rv',s.v));
+  sec.appendChild(H('div','eli rv',`<b>🧒 ELI10</b>${s.e}`));
+  s.b.forEach(b=>sec.appendChild(block(b)));
+  main.appendChild(sec)});
+ [['cheat','⚡','Flashcards'],['quiz','?','Practice Quiz']].forEach(([id,n,t])=>{const a=H('a','',`<i>${n}</i>${t}`);a.href='#'+id;nav.appendChild(a);const r=H('a','',`<b>${n}</b>${t}`);r.href='#'+id;road.appendChild(r)});
+}
+function block(b){
+ if(b.t==='pin')return H('div','pin rv',b.x);
+ const w=H('div','blk rv');w.appendChild(H('div','bt',`<i>◆</i>${b.h}`));
+ const body={flow,tiles,vs,cols,fork,bigs,table,code,viz}[b.t](b);w.appendChild(body);return w}
+function flow(b){const w=H('div','flow');b.i.forEach((it,k)=>{if(k){const ar=H('div','ar','<i></i>');ar.firstChild.style.animationDelay=(k*.25)+'s';w.appendChild(ar)}const f=H('div','fi',`${b.n?`<span class="k">${k+1}</span>`:''}<div class="ic">${it[0]}</div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}`);f.style.animationDelay=(k*.12)+'s';w.appendChild(f)});return w}
+function tiles(b){const w=H('div','tiles');b.i.forEach(it=>w.appendChild(H('div','tile',`<span class="ic">${it[0]}</span><b>${it[1]}</b><small>${it[2]}</small>`)));return w}
+function vs(b){return H('div','vs',`<div class="side"><h4>${b.a[0]}</h4>${b.a.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="mid">VS</div><div class="side b"><h4>${b.b[0]}</h4>${b.b.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`)}
+function cols(b){return H('div','cols',b.i.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join(''))}
+function fork(b){return H('div','fork',`<div class="fq">${b.q}</div><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M200 0 C200 30 100 30 100 60" fill="none" stroke="${C.a}" stroke-width="3"/><path d="M200 0 C200 30 300 30 300 60" fill="none" stroke="${C.c}" stroke-width="3"/></svg><div class="two"><div class="br"><h4>${b.l[0]}</h4>${b.l.slice(1).map(x=>`<div>${x}</div>`).join('')}</div><div class="br r"><h4>${b.r[0]}</h4>${b.r.slice(1).map(x=>`<div>${x}</div>`).join('')}</div></div>`)}
+function bigs(b){return H('div','bigs',b.i.map(x=>`<div class="big"><div class="num" data-v="${x[0]}">${x[0]}</div><small>${x[1]?'<b>'+x[1]+'</b> ':''}${x[2]}</small></div>`).join(''))}
+function table(b){return H('div','',`<table><tr>${b.hd.map(x=>`<th>${x}</th>`).join('')}</tr>${b.r.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('')}</table>`)}
+function code(b){return H('pre','',esc(b.x))}
+function viz(b){const w=H('div','');w.dataset.viz=b.id;if(b.hh)w.dataset.h=b.hh;return w}
+
+/* canvas helper */
+function cv(el,h,draw){const c=H('canvas');c.style.height=h+'px';el.appendChild(c);const x=c.getContext('2d');let W,Hh,vis=false;const st={};
+ const rs=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);const t0=performance.now();
+ (function lp(t){if(vis&&W)draw(x,W,Hh,Math.max(0,t-t0)/1000,st);requestAnimationFrame(lp)})(t0)}
+
+/* ======================= VISUALS ======================= */
+/* tabbed buttons helper for this chapter */
+const tabsOf=(el,keys,show)=>{const bs=H('div','btns');const box=H('div','');el.append(bs,box);const go=k=>{[...bs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));box.innerHTML='';show(k,box)};keys.forEach(([k,lab])=>{const b=H('button','',lab);b.dataset.k=k;b.onclick=()=>go(k);bs.appendChild(b)});go(keys[0][0]);return go};
+const colsHTML=cs=>`<div class="cols">${cs.map(c=>`<div class="col"><h4>${c[0]}</h4>${c.slice(1).map(x=>`<div>${x}</div>`).join('')}</div>`).join('')}</div>`;
+
+VIZ.deploy=el=>{let m=0;const CP=['⚡ On-demand: capacity follows traffic and you pay per use. <b style="color:#dc2626">Red = cold start / scaling lag</b> when traffic jumps up from near zero.','🔒 Provisioned: fixed, always-warm capacity and fixed price. <b style="color:#6b7280">Grey = capacity you pay for while idle</b> · red = under-provisioned (performance suffers).'];
+ const bs=H('div','btns');el.appendChild(bs);const tr=u=>Math.max(0,Math.min(1,.18+.34*Math.sin(u*.9)+.22*Math.sin(u*2.3+1)+.2*Math.sin(u*.37+2)));
+ cv(el,240,(x,W,Hh,t)=>{x.clearRect(0,0,W,Hh);const p=34,gh=Hh-p*2,N=220,y=v=>p+gh*(1-v),X=i=>p+(W-p-12)*i/N,U=i=>i*.045+t*.7;
+  const capv=u=>m?.62:tr(u-.32);
+  for(let i=0;i<N;i++){const a=tr(U(i)),c=capv(U(i));if(a>c+.01){x.fillStyle='rgba(220,38,38,.35)';x.fillRect(X(i),y(a),X(i+1)-X(i)+.5,y(c)-y(a))}else if(m&&c>a){x.fillStyle='rgba(107,114,128,.18)';x.fillRect(X(i),y(c),X(i+1)-X(i)+.5,y(a)-y(c))}}
+  x.strokeStyle=C.l;x.lineWidth=1;x.beginPath();x.moveTo(p,y(0));x.lineTo(W-12,y(0));x.stroke();
+  x.lineWidth=3;x.strokeStyle=C.a;x.beginPath();for(let i=0;i<=N;i++){const v=tr(U(i));i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v))}x.stroke();
+  x.setLineDash([7,5]);x.strokeStyle=C.g;x.lineWidth=2.5;x.beginPath();for(let i=0;i<=N;i++){const v=capv(U(i));i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v))}x.stroke();x.setLineDash([]);
+  x.font='800 12px system-ui';x.textAlign='left';x.fillStyle=C.a;x.fillText('━ request traffic',p,16);x.fillStyle=C.g;x.fillText('╍ capacity',p+130,16);x.fillStyle=C.m;x.fillText('time →',W-60,Hh-10)});
+ const cap=H('div','cap',CP[0]);el.appendChild(cap);
+ ['⚡ On-demand','🔒 Provisioned throughput'].forEach((t,i)=>{const b=H('button',i?'':'on',t);b.onclick=()=>{m=i;[...bs.children].forEach((z,k)=>z.classList.toggle('on',k===i));cap.innerHTML=CP[i]};bs.appendChild(b)})};
+
+VIZ.regions=el=>{const M={aa:['Active-active','All Regions serve traffic at once with load balancing · max performance · eventual consistency across Regions'],ap:['Active-passive','One primary handles everything, standbys stay ready · strong consistency · brief downtime during failover'],rs:['Regional specialization','Each Region serves its own geography or segment exclusively · data residency'],hy:['Hybrid','Mix: here US + EU run active-active, APAC is regionally specialized']};let mode='aa';
+ const U=[[110,70,'🌎 Americas users'],[110,155,'🌍 Europe users'],[110,240,'🌏 APAC users']],R=[[690,70,'Region US'],[690,155,'Region EU'],[690,240,'Region APAC']];
+ el.innerHTML=`<div class="btns"></div><svg viewBox="0 0 900 290" style="width:100%"><g font-weight="700" font-size="13" text-anchor="middle">${U.map(([x,y,l])=>`<rect x="${x-95}" y="${y-18}" width="190" height="36" rx="18" fill="#eef2ff"/><text x="${x}" y="${y+5}">${l}</text>`).join('')}${R.map(([x,y,l],i)=>`<rect class="rg" x="${x-80}" y="${y-28}" width="200" height="56" rx="12" fill="#fff" stroke="${C.g}" stroke-width="3"/><text x="${x+20}" y="${y-4}">${l}</text><text class="rs" x="${x+20}" y="${y+16}" font-size="11.5"></text>`).join('')}</g><g id="pp"></g></svg><div class="cap" id="rc"></div>`;
+ const bs=el.querySelector('.btns'),rg=[...el.querySelectorAll('.rg')],rs=[...el.querySelectorAll('.rs')],pp=$('#pp',el),rc=$('#rc',el);
+ Object.entries(M).forEach(([k,[l]])=>{const b=H('button','',l);b.onclick=()=>{mode=k;[...bs.children].forEach(z=>z.classList.toggle('on',z===b));rc.textContent=M[k][1]};bs.appendChild(b)});bs.firstChild.click();
+ let ps=[],last=0,t0=performance.now();
+ const state=e=>{if(mode==='ap'){const c=e%9;if(c<5)return{st:['PRIMARY','STANDBY','STANDBY'],dest:()=>0};if(c<6.3)return{st:['DOWN','STANDBY','STANDBY'],dest:()=>-1};return{st:['DOWN','PRIMARY (failover)','STANDBY'],dest:()=>1}}
+  if(mode==='rs')return{st:['Americas only','Europe only','APAC only'],dest:u=>u};
+  if(mode==='hy')return{st:['ACTIVE-ACTIVE','ACTIVE-ACTIVE','APAC only'],dest:u=>u===2?2:(Math.random()<.5?0:1)};
+  return{st:['ACTIVE','ACTIVE','ACTIVE'],dest:u=>Math.random()<.7?u:Math.floor(Math.random()*3)}};
+ (function lp(t){const e=Math.max(0,t-t0)/1000,S=state(e);rs.forEach((r,i)=>{r.textContent=S.st[i];const c=/DOWN/.test(S.st[i])?C.r:/STANDBY/.test(S.st[i])?C.m:C.g;r.setAttribute('fill',c);rg[i].setAttribute('stroke',c)});
+  if(t-last>260){last=t;const u=Math.floor(Math.random()*3),d=S.dest(u);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',6);c.setAttribute('fill',d<0?C.r:[C.a,C.c,C.p][u]);pp.appendChild(c);ps.push({c,u,d,s:0})}
+  ps=ps.filter(o=>{o.s+=.012;const[x0,y0]=U[o.u];const[x1,y1]=o.d<0?[400,U[o.u][1]]:[R[o.d][0]-80,R[o.d][1]];const k=Math.min(1,o.s);o.c.setAttribute('cx',x0+95+(x1-x0-95)*k);o.c.setAttribute('cy',y0+(y1-y0)*k);if(o.d<0)o.c.setAttribute('opacity',1-k);if(o.s>=1){o.c.remove();return false}return true});
+  requestAnimationFrame(lp)})(t0)};
+
+VIZ.scp=el=>{const RG=['us-east-1','us-west-2','eu-west-1','ap-southeast-1'],AC=['bedrock:InvokeModel','sagemaker:CreateEndpoint','s3:GetObject'];let r=0,a=0;
+ el.innerHTML=`<div class="rowlab">Action</div><div class="btns" id="sa"></div><div class="rowlab">aws:RequestedRegion</div><div class="btns" id="sr"></div><div class="sgt" id="so"></div><div class="cap">The SCP denies bedrock:* and sagemaker:* when aws:RequestedRegion is NOT us-east-1 or us-west-2. Attach to OUs or accounts in AWS Organizations.</div>`;
+ const so=$('#so',el);const u=()=>{[...$('#sa',el).children].forEach((b,i)=>b.classList.toggle('on',i===a));[...$('#sr',el).children].forEach((b,i)=>b.classList.toggle('on',i===r));const ai=a<2,ok=r<2;so.innerHTML=ai&&!ok?`<span style="color:${C.r}">⛔ DENY</span> <small style="font-size:14px;color:${C.m}">AI service outside approved Regions</small>`:`<span style="color:${C.g}">✅ not blocked by this SCP</span> <small style="font-size:14px;color:${C.m}">${ai?'approved Region':'not an AI action in this policy'}</small>`};
+ AC.forEach((t,i)=>{const b=H('button','',t);b.onclick=()=>{a=i;u()};$('#sa',el).appendChild(b)});RG.forEach((t,i)=>{const b=H('button','',t);b.onclick=()=>{r=i;u()};$('#sr',el).appendChild(b)});r=2;u()};
+
+VIZ.bizsys=el=>{const S={crm:[['✨ AI enhancements','Lead scoring + qualification','Customer sentiment analysis (at-risk accounts)','Sales forecasting','Automated follow-up'],['🧰 AWS services','AWS Lambda: CRM events → workflows','Amazon Bedrock: emails, proposals','Amazon Comprehend: sentiment','Amazon Personalize: next-best-action'],['📈 Benefits','Sales productivity','Customer retention','Lead conversion','Customer insights']],
+ doc:[['✨ AI enhancements','Intelligent classification','Data extraction (invoices, contracts, forms)','Content summarization','Compliance checking'],['🧰 AWS services','AWS Step Functions: orchestration + retries','Amazon Textract: text + structured data','Amazon Comprehend: sentiment, entities, key phrases','Amazon Bedrock: summaries + insights','➕ Bedrock Data Automation'],['📈 Benefits','Hours → minutes','No manual entry errors','Better compliance','Enhanced searchability']],
+ km:[['✨ AI enhancements','Intelligent semantic search','Content recommendations (role, task, history)','Automated content creation from tickets','Knowledge gap identification'],['🧰 AWS services','Amazon Q Business: search + Q&A','Amazon Kendra: enterprise search with NLU','Amazon Bedrock: articles + chat','AWS Lambda: KB updates','➕ Bedrock Knowledge Bases'],['📈 Benefits','Faster retrieval','Improved self-service','Consistent quality','Continuous learning']],
+ data:[['✨ AI enhancements','Automated data quality assessment','Intelligent data transformation','Real-time analytics','Anomaly detection'],['🧰 AWS services','Bedrock Data Automation: intelligent decisions','AWS Step Functions: pipelines + conditional logic','Amazon Kinesis: streaming in real time','AWS Lambda: event + schedule triggers'],['📈 Benefits','Improved data quality','Faster insights','Scalable processing','Proactive issue detection']]};
+ tabsOf(el,[['crm','🤝 CRM'],['doc','📄 Document processing'],['km','📚 Knowledge management'],['data','🔄 Data processing']],(k,b)=>{b.innerHTML=colsHTML(S[k])})};
+
+VIZ.bp=el=>{const S={arch:[['🔀 Event-driven','Loose coupling','Async: message queues + event streams','Service separation (AI vs business logic)','Stateless where possible'],['🔌 Integration','RESTful APIs + clear errors','Data flow optimization','Dependency injection + service discovery','Backward compatibility + graceful degradation'],['📈 Scalability','Auto-scaling policies','Resource allocation from real usage','Load distribution','Monitor technical + business metrics']],
+ sec:[['🔐 Data protection','Encryption in transit + at rest','Least privilege, role-based access','Data classification','GDPR, CCPA compliance'],['🤖 AI-specific','Model security (adversarial attacks)','Input validation + sanitization','Output filtering','Audit logging of AI decisions'],['🪪 Identity','MFA for admin + sensitive ops','Dedicated service accounts','Token generation, rotation, revocation','Cross-service authentication']],
+ err:[['🛠️ Error handling','Retries: exponential backoff + circuit breaker','Fallback: graceful degradation','Dead letter queues for failed messages','Timeouts: responsiveness vs reliability'],['🛟 Resilience','Health checks','Graceful shutdown (data integrity)','Recovery procedures','Backup + disaster recovery'],['🚨 Monitoring','Real-time monitoring','Intelligent alerting (few false positives)','Performance baselines + anomaly detection','Capacity planning']],
+ cost:[['⚡ Performance','Multi-level caching','Database: queries, indexing, connection pooling','CDNs + edge computing','Resource pooling + reuse'],['💰 Cost','Right-sizing','Reserved instances + savings plans (predictable)','Spot instances (fault-tolerant batch)','Lifecycle policies for storage + archival'],['🔁 Continuous','Regular performance testing','Cost analysis','Capacity forecasting','Track new AWS services']]};
+ tabsOf(el,[['arch','🏗️ Architecture + integration'],['sec','🔐 Security + compliance'],['err','🛟 Errors + resilience'],['cost','💰 Performance + cost']],(k,b)=>{b.innerHTML=colsHTML(S[k])})};
+
+VIZ.crm=el=>{const E=[['🎫 Support ticket created','personalized chatbot reply'],['👤 Customer profile updated','fresh recommendations in CRM'],['📣 Campaign interaction','tailored follow-up email scheduled']];
+ const B=[[80,'🗂️ CRM','event fires',C.k],[260,'λ Lambda','event trigger',C.y],[440,'📇 Context','profile + history',C.c],[620,'🪨 Bedrock','generate content',C.p],[800,'🗂️ CRM','updated',C.g]];
+ el.innerHTML=`<svg viewBox="0 0 900 200" style="width:100%"><path id="cp" d="M80 100 H800" stroke="${C.l}" stroke-width="4" fill="none"/>${B.map(([x,l,s,c])=>`<g><rect x="${x-72}" y="66" width="144" height="68" rx="12" fill="#fff" stroke="${c}" stroke-width="2.5"/><text x="${x}" y="96" text-anchor="middle" font-weight="800" font-size="15">${l}</text><text x="${x}" y="116" text-anchor="middle" font-size="11.5" fill="${C.m}">${s}</text></g>`).join('')}<text id="ce" x="80" y="40" text-anchor="middle" font-weight="800" font-size="13" fill="${C.a}"></text><text id="co" x="800" y="170" text-anchor="middle" font-weight="800" font-size="13" fill="${C.g}"></text><circle id="ct" r="10" cy="100" fill="${C.a}" stroke="#fff" stroke-width="3"/></svg><div class="cap">Serverless + event-driven: nothing polls the CRM, Lambda runs only when an event fires.</div>`;
+ const ct=$('#ct',el),ce=$('#ce',el),co=$('#co',el);const t0=performance.now();
+ (function lp(t){const e=Math.max(0,t-t0)/1000,k=Math.floor(e/4)%3,p=Math.min(1,(e%4)/3.2);ct.setAttribute('cx',80+720*p);ce.textContent=E[k][0];co.textContent=p>=1?'✓ '+E[k][1]:'';ct.setAttribute('fill',[C.a,C.c,C.p][k]);requestAnimationFrame(lp)})(t0)};
+
+VIZ.profile=el=>{const P=[[.15,.85],[.25,.7],[.2,.35],[.35,.55],[.7,.8],[.8,.6],[.65,.3],[.9,.2],[.45,.9],[.1,.15],[.55,.15],[.75,.45]];const X=v=>60+v*560,Y=v=>250-v*210;
+ el.innerHTML=`<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center"><svg viewBox="0 0 660 290" style="width:100%"><rect x="60" y="40" width="280" height="105" fill="#ecfdf5"/><rect x="340" y="40" width="280" height="210" fill="#fef2f2"/><rect x="60" y="145" width="280" height="105" fill="#f4f4fa"/>
+<text x="200" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="${C.g}">high value · low churn</text><text x="480" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="${C.r}">at risk</text><text x="200" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="${C.m}">by segment</text>
+<line x1="60" y1="250" x2="625" y2="250" stroke="${C.k}" stroke-width="2"/><line x1="60" y1="250" x2="60" y2="35" stroke="${C.k}" stroke-width="2"/><text x="340" y="278" text-anchor="middle" font-size="12" font-weight="700">churn_risk →</text><text x="30" y="145" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 30 145)">predicted_ltv →</text>
+${P.map(([c,v],i)=>`<circle class="pd" data-i="${i}" cx="${X(c)}" cy="${Y(v)}" r="10" fill="${C.a}" stroke="#fff" stroke-width="3" style="cursor:pointer;transition:r .3s"/>`).join('')}</svg><div id="pc"></div></div><div class="cap">Illustrative customers. Strategy rules come from the lesson's profile utilization strategies.</div>`;
+ const pc=$('#pc',el),ds=[...el.querySelectorAll('.pd')];let auto=true,k=0;
+ const show=i=>{const[c,v]=P[i];ds.forEach((d,j)=>{d.setAttribute('r',j===i?15:9);d.setAttribute('fill',j===i?C.y:C.a)});const[s,col]=c>.5?['🛟 Proactive retention program: address their specific concerns before they leave',C.r]:v>.5?['🎯 Prioritize sales effort: high value + low churn = greatest impact',C.g]:['📣 Targeted campaign for their behavioral segment',C.a];
+  pc.innerHTML=`<div class="rowlab">customer_profile</div><pre>{"churn_risk": ${c.toFixed(2)},\n "predicted_ltv": ${v.toFixed(2)},\n "segment": "...",\n "preferences": [...]}</pre><div style="margin-top:10px;font-weight:800;color:${col}">${s}</div><div class="cap" style="text-align:left">+ every customer: service through their preferred channel + style</div>`};
+ el.addEventListener('click',e=>{const d=e.target.closest('.pd');if(d){auto=false;show(+d.dataset.i)}});show(0);setInterval(()=>{if(auto)show(k=(k+1)%P.length)},2200)};
+
+VIZ.route=el=>{let ty='invoice',amt=15000,urg='normal';
+ el.innerHTML=`<div class="rowlab">documentType</div><div class="btns" id="rt"></div><div class="rowlab">urgencyLevel</div><div class="btns" id="ru"></div><div class="sl" style="justify-content:flex-start"><label>amount <input type="range" min="0" max="20000" step="500" value="15000"> <b id="ra"></b></label></div><div class="rowlab" style="margin-top:12px">Choice state: DetermineRoutingDestination (rules checked top to bottom)</div><div class="lad" id="rl"></div>`;
+ const rl=$('#rl',el),ra=$('#ra',el),inp=el.querySelector('input');
+ const u=()=>{[...$('#rt',el).children].forEach(b=>b.classList.toggle('on',b.dataset.v===ty));[...$('#ru',el).children].forEach(b=>b.classList.toggle('on',b.dataset.v===urg));ra.textContent=amt.toLocaleString();
+  const c1=ty==='invoice'&&amt>10000,c2=urg==='high',w=c1?0:c2?1:2;const R=[['💵 RouteToFinanceManager','documentType == "invoice" AND amount > 10000',c1],['🚨 RouteToUrgentQueue','urgencyLevel == "high"',c2],['📥 RouteToStandardQueue','Default',true]];
+  rl.innerHTML=R.map(([n,c,ok],i)=>`<div class="${i===w?'s':''}">${n}<small style="font-weight:500;color:${C.m};margin-left:8px">${c}</small><em>${i===w?'✓ chosen':i<w?'✗ no match':ok?'(not reached)':'✗'}</em></div>`).join('')};
+ ['invoice','contract','report'].forEach(v=>{const b=H('button','',v);b.dataset.v=v;b.onclick=()=>{ty=v;u()};$('#rt',el).appendChild(b)});['normal','high'].forEach(v=>{const b=H('button','',v);b.dataset.v=v;b.onclick=()=>{urg=v;u()};$('#ru',el).appendChild(b)});inp.oninput=()=>{amt=+inp.value;u()};u()};
+
+VIZ.excp=el=>{el.innerHTML=`<svg viewBox="0 0 900 250" style="width:100%"><g font-size="12.5" font-weight="700" text-anchor="middle">
+<rect x="10" y="95" width="150" height="56" rx="10" fill="#fff7ed" stroke="${C.y}" stroke-width="2"/><text x="85" y="118">λ DetectExceptions</text><text x="85" y="136" font-size="10.5" font-weight="500" fill="${C.m}">anomalies?</text>
+<polygon points="230,123 290,83 350,123 290,163" fill="#fff" stroke="${C.a}" stroke-width="2"/><text x="290" y="120">Check</text><text x="290" y="135" font-size="10.5">hasExceptions</text>
+<rect x="410" y="25" width="225" height="56" rx="10" fill="#fdf2f8" stroke="${C.p}" stroke-width="2"/><text x="522" y="48">🪨 GenerateRecommendations</text><text x="522" y="66" font-size="10.5" font-weight="500" fill="${C.m}">bedrock:invokeModel · Claude</text>
+<rect x="680" y="25" width="210" height="56" rx="10" fill="#eef2ff" stroke="${C.a}" stroke-width="2"/><text x="785" y="48">🙋 RouteToHumanReview</text><text x="785" y="66" font-size="10.5" font-weight="500" fill="${C.m}">λ CreateHumanReviewTask</text>
+<rect x="420" y="170" width="200" height="50" rx="10" fill="#ecfdf5" stroke="${C.g}" stroke-width="2"/><text x="520" y="200">✅ ContinueNormalProcessing</text>
+<text x="380" y="60" fill="${C.p}" font-size="11">true</text><text x="372" y="215" fill="${C.g}" font-size="11">Default</text>
+<text x="785" y="110" font-size="10.5" font-weight="500" fill="${C.m}">documentId · exceptionType</text><text x="785" y="126" font-size="10.5" font-weight="500" fill="${C.m}">aiRecommendations · priority</text></g>
+<g fill="none" stroke="${C.l}" stroke-width="3"><path d="M160 123 H230"/><path d="M350 123 C385 123 385 53 410 53"/><path d="M635 53 H680"/><path d="M350 123 C385 123 385 195 420 195"/></g>
+<path id="e0" d="M160 123 H230 L350 123 C385 123 385 53 410 53 H680 H890" fill="none"/><path id="e1" d="M160 123 H230 L350 123 C385 123 385 195 420 195 H620" fill="none"/>
+<circle id="et" r="9" fill="${C.y}" stroke="#fff" stroke-width="3"/></svg><div class="cap" id="ec"></div>`;
+ const et=$('#et',el),ec=$('#ec',el),P=[$('#e0',el),$('#e1',el)],N=['⚠️ exception found → Bedrock suggests a fix → human reviewer gets full context + AI advice','✓ no exception → normal processing continues'];const t0=performance.now();
+ (function lp(t){const e=Math.max(0,t-t0)/1000,k=Math.floor(e/3.4)%2,p=Math.min(1,(e%3.4)/3),pt=P[k].getPointAtLength(p*P[k].getTotalLength());et.setAttribute('cx',pt.x);et.setAttribute('cy',pt.y);et.setAttribute('fill',k?C.g:C.p);ec.textContent=N[k];requestAnimationFrame(lp)})(t0)};
+
+VIZ.answer=el=>{const S=[['SharePoint Knowledge Base','all'],['Confluence TECH space','eng'],['Confluence PROC space','all'],['Confluence POLICY space','hr'],['Finance database (row-level security)','fin']];const RO={eng:'🛠️ Engineer',hr:'🧑‍💼 HR partner',fin:'💵 Finance analyst'};
+ tabsOf(el,Object.entries(RO),(r,b)=>{const ok=S.map(([n,a])=>a==='all'||a===r);let cite=0;
+  b.innerHTML=`<div class="dc"><div class="row on"><span class="lab">1 · Query</span><span class="chip">"How do I get approval for a new project budget?"</span><span class="chip" style="border-color:${C.a}">role = ${RO[r]}</span></div>
+<div class="row"><span class="lab">2 · Sources</span>${S.map(([n],i)=>`<span class="chip" style="${ok[i]?`border-color:${C.g}`:`opacity:.45;text-decoration:line-through`}">${ok[i]?'✅':'🔒'} ${n}</span>`).join('')}</div>
+<div class="row"><span class="lab">3 · Rank</span><span class="chip">relevance</span><span class="chip">recency</span><span class="chip">authority</span></div>
+<div class="row"><span class="lab">4 · Answer</span><span class="chip" style="background:#ecfdf5;border-color:${C.g}">🧩 one synthesized answer, depth tuned to the role</span>${S.map(([n],i)=>ok[i]?`<span class="chip">[${++cite}] ${n.split(' (')[0]}</span>`:'').join('')}</div></div><div class="cap">Illustrative sources. Users only get answers from sources they are authorized to access, with citations.</div>`;
+  const rows=[...b.querySelectorAll('.row')];rows.forEach((x,i)=>setTimeout(()=>x.classList.add('on'),300+i*450))})};
+
+VIZ.faq=el=>{const G=[['generate_faqs_from_document','complexity_score',.7,'section gets FAQ questions','skip section'],['generate_faqs_from_document','quality_score',.8,'FAQ kept + indexed','FAQ discarded'],['create_knowledge_article','relevance_score',.6,'document used as a source','document ignored']];
+ el.innerHTML=G.map(([f,n,th],i)=>`<div class="mt"><div class="r"><span><b style="width:auto">${n} &gt; ${th}</b><br><small style="color:${C.m}">${f}()</small></span><input type="range" min="0" max="100" value="${[75,72,40][i]}" style="accent-color:${C.a};width:180px"><b class="fv" style="width:44px"></b><button class="tg"></button></div></div>`).join('')+`<div class="bigs" style="margin-top:12px"><div class="big"><div class="num">20</div><small>default max_faqs</small></div><div class="big"><div class="num">3</div><small>marketing copy variations (CRM lesson)</small></div><div class="big"><div class="num">5</div><small>recent interactions in a follow-up (CRM lesson)</small></div></div>`;
+ el.querySelectorAll('.r').forEach((r,i)=>{const s=r.querySelector('input'),v=r.querySelector('.fv'),b=r.querySelector('.tg');const u=()=>{const x=s.value/100,ok=x>G[i][2];v.textContent=x.toFixed(2);b.className='tg '+(ok?'y':'n');b.textContent=ok?'✓ '+G[i][3]:'✗ '+G[i][4]};s.oninput=u;u()})};
+
+VIZ.bda=el=>{const D={doc:['📄 Documents',['Document summaries','Key information extraction'],true,false,'Blueprints extract custom fields · up to 40 per project · document splitting for bundles'],img:['🖼️ Images',['Image summaries','Text detection','Content moderation','Logo detection','IAB categories'],true,true,'Only type with synchronous InvokeDataAutomation (S3 reference or payload)'],vid:['🎬 Video',['Scene summaries','Full video summary','Detected text','Content moderation'],false,false,'Treat a 5-minute or longer section as a full video via assetProcessingConfiguration timestamps'],aud:['🎧 Audio',['Transcriptions','Summaries'],true,false,'Example: enable only "Full audio summary" to skip full transcripts']};
+ tabsOf(el,Object.entries(D).map(([k,v])=>[k,v[0]]),(k,b)=>{const[n,so,cu,sy,note]=D[k];const yes=(x,t)=>`<span class="tg ${x?'y':'n'}" style="cursor:default">${x?'✓':'✗'} ${t}</span>`;
+  b.innerHTML=`<div class="rowlab">Standard output (always returned)</div><div class="tray">${so.map(s=>`<span class="chip" style="border-color:${C.a}">${s}</span>`).join('')}</div><div class="rowlab" style="margin-top:14px">Custom output + invocation</div><div class="tray">${yes(cu,'Custom blueprints')}${yes(true,'InvokeDataAutomationAsync')}${yes(sy,'InvokeDataAutomation (sync)')}</div><div class="cap" style="text-align:left;margin-top:12px">💡 ${note}</div>`;
+  b.querySelectorAll('.chip').forEach((c,i)=>{c.style.opacity=0;c.style.transition='opacity .4s';setTimeout(()=>c.style.opacity=1,80+i*120)})})};
+
+VIZ.stages=el=>{let stg='DEVELOPMENT';el.innerHTML=`<div class="btns" id="sg"></div><div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:16px;align-items:center"><div><div class="rowlab">Incoming (S3)</div><div id="sin" style="font-size:15px;font-weight:800;min-height:60px"></div></div><div style="border:2px solid var(--a);border-radius:12px;padding:12px"><div class="rowlab">📁 BDA project · <span id="sl"></span></div><div class="cells" id="bc" style="max-width:none"></div><div class="cap" style="text-align:left">passport-blueprint + more · up to 40 document blueprints · auto-matched</div></div><div><div class="rowlab">Output</div><div id="sout" style="font-size:13px;font-weight:700"></div></div></div>`;
+ const bc=$('#bc',el);for(let i=0;i<40;i++){const c=H('i');c.style.cssText='width:22px;height:22px;opacity:.25;border-radius:4px';bc.appendChild(c)}const cells=[...bc.children];
+ const sl=$('#sl',el),sin=$('#sin',el),sout=$('#sout',el);
+ const set=s=>{stg=s;[...$('#sg',el).children].forEach(b=>b.classList.toggle('on',b.dataset.v===s));sl.innerHTML=s==='LIVE'?`<b style="color:${C.g}">LIVE stage · production</b>`:`<b style="color:${C.y}">DEVELOPMENT stage · test changes safely</b>`};
+ [['DEVELOPMENT','🧪 DEVELOPMENT'],['LIVE','🚀 Promote to LIVE']].forEach(([v,l])=>{const b=H('button','',l);b.dataset.v=v;b.onclick=()=>set(v);$('#sg',el).appendChild(b)});set('DEVELOPMENT');
+ let n=0;setInterval(()=>{n++;const bundle=n%3===0;const hits=bundle?[3,17,29].map(x=>(x+n)%40):[(n*7)%40];cells.forEach((c,i)=>{c.style.opacity=hits.includes(i)?1:.25;c.style.background=hits.includes(i)?C.y:C.a;c.style.transform=hits.includes(i)?'scale(1.25)':'none'});
+  sin.innerHTML=bundle?'📚 1 file, 3 documents<br><small style="color:'+C.m+'">document splitting → classify each</small>':'📄 document #'+n;sout.innerHTML=`✅ standard output<br>✅ custom fields ×${hits.length}<br><small style="color:${C.m}">customOutputStatus: MATCH</small>`},1600)};
+
+VIZ.kiro=el=>{const base=[['🧠','Intelligent code generation'],['🧹','Automated refactoring'],['🧰','Comprehensive dev capabilities']];const plus=[['📐','Spec-driven development'],['🧭','Steering files'],['🪝','Agent hooks']];let k=0;
+ el.innerHTML=`<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="sgt" id="kn" style="margin:0;min-width:300px;text-align:left"></div><button class="tg" id="kb">⟳ toggle</button></div><div class="tiles" id="kt" style="margin-top:12px"></div><div class="cap" id="kc"></div>`;
+ const kn=$('#kn',el),kt=$('#kt',el),kc=$('#kc',el);
+ const u=()=>{kn.innerHTML=k?`<span style="color:${C.a}">✨ Kiro</span>`:`<span style="color:${C.m}">Amazon Q Developer</span>`;kt.innerHTML=[...base,...plus].map(([i,t],j)=>`<div class="tile" style="transition:.5s;${j>2?(k?`border-color:${C.a};background:#eef2ff`:'opacity:.12;transform:scale(.9)'):''}"><span class="ic">${i}</span><b>${t}</b><small>${j>2?'Kiro only (agentic IDE)':'Q Developer + Kiro'}</small></div>`).join('');
+  kc.textContent=k?'CLI + IDE extension → Kiro · Q Developer console → Kiro console (Pro subscriptions) · components auto-update':'Q CLI + IDE extension · Q Developer console'};
+ $('#kb',el).onclick=()=>{k^=1;u()};u();setInterval(()=>{k^=1;u()},3200)};
+
+VIZ.loop=el=>{const N=[['📊','Performance analysis','bottlenecks, code smells'],['🗺️','Refactoring planning','business_impact · implementation_effort'],['🔧','Incremental optimization','apply + validate each change'],['📡','Continuous monitoring','track gains, find new ones']],cx=450,cy=150,r=110;
+ const pos=i=>{const a=-Math.PI/2+i*Math.PI/2;return[cx+Math.cos(a)*r*2.6,cy+Math.sin(a)*r]};
+ el.innerHTML=`<svg viewBox="0 0 900 300" style="width:100%"><ellipse cx="${cx}" cy="${cy}" rx="${r*2.6}" ry="${r}" fill="none" stroke="${C.l}" stroke-width="4"/>
+<path id="lpp" d="M${cx} ${cy-r} A${r*2.6} ${r} 0 1 1 ${cx-.1} ${cy-r}" fill="none"/>
+<circle r="10" fill="${C.a}"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#lpp"/></animateMotion></circle>
+${N.map(([ic,t,s],i)=>{const[x,y]=pos(i);return`<g><rect x="${x-95}" y="${y-30}" width="190" height="60" rx="12" fill="#fff" stroke="${C.a}" stroke-width="2"/><text x="${x}" y="${y-6}" text-anchor="middle" font-weight="800" font-size="14">${ic} ${i+1}. ${t}</text><text x="${x}" y="${y+14}" text-anchor="middle" font-size="11" fill="${C.m}">${s}</text></g>`}).join('')}
+<text x="${cx}" y="${cy+5}" text-anchor="middle" font-weight="800" font-size="16" fill="${C.a}">Kiro optimization loop</text></svg>`};
+
+VIZ.match=el=>{const S={lam:['λ AWS Lambda','Serverless, event-driven glue','CRM events · KB updates · data triggers'],sfn:['🧭 AWS Step Functions','Orchestrate multi-step workflows','States, retries, Choice, Parallel'],qb:['🧑‍💼 Amazon Q Business','Ready-made enterprise assistant','Connectors · permissions · citations'],con:['☎️ Amazon Connect','AI-powered customer experience','AI agents + human escalation'],kb:['📚 Bedrock Knowledge Bases','Managed RAG for custom apps','Ingestion → retrieval → augmentation'],qs:['📊 Amazon Quick Suite','Generative AI-powered BI','Sight · Flows · Automate · Index · Research'],bda:['🎞️ Bedrock Data Automation','Multimodal → structured','Blueprints · projects · one API'],kiro:['✨ Kiro','AI-assisted development','Specs · steering files · agent hooks']};
+ const Q=[['Support ticket → personalized reply from history','lam'],['Invoice pipeline with state, retries, branching','sfn'],['Q&A across SharePoint + Confluence inside Teams','qb'],['Contact center: AI agents hand off to humans','con'],['Custom app grounded in company data, no pipelines','kb'],['Dashboards + natural-language insights, no ML skills','qs'],['Docs, images, video, audio → structured fields','bda'],['Spec-driven development + agent hooks','kiro']];
+ const bs=H('div','btns');const box=H('div','svc');el.append(bs,box);const cards=Object.entries(S).map(([k,[n,d,m]])=>{const c=H('div','',`<b>${n}</b><small>${d}</small><div class="m">${m.split(' · ').map(x=>`<span>${x}</span>`).join('')}</div>`);c.dataset.k=k;box.appendChild(c);return c});
+ Q.forEach(([t,k])=>{const b=H('button','',t);b.onclick=()=>{[...bs.children].forEach(z=>z.classList.toggle('on',z===b));cards.forEach(c=>c.classList.toggle('on',c.dataset.k===k))};bs.appendChild(b)});bs.firstChild.click()};
+
+/* ---- gap-filler visuals ---- */
+VIZ.gate=el=>{const S=[['📝','Commit','prompt / code / RAG config'],['🔨','Build + tests','CodeBuild'],['🔐','Security scan','dependencies + code'],['🧪','Eval gate','golden dataset vs threshold'],['🐤','Canary','small % of traffic'],['🚀','Full rollout','100 %']];
+ const box=H('div',''),sl=H('div','sl','<label>Eval score on the golden set <input type="range" min="50" max="100" value="91"></label><span id="gsv" style="min-width:110px"></span><label><input type="checkbox" id="gal" style="width:auto"> CloudWatch alarm fires during canary</label>'),cap=H('div','cap');el.append(box,sl,cap);
+ box.style.cssText='display:grid;grid-template-columns:repeat(6,1fr);gap:6px';const cells=S.map(([i,t,s])=>{const d=H('div','',`<div style="font-size:26px">${i}</div><b style="font-size:13px">${t}</b><small style="display:block;color:${C.m};font-size:11.5px">${s}</small>`);d.style.cssText=`border:2px solid ${C.l};border-radius:12px;padding:10px 4px;text-align:center;transition:.3s;background:#fff`;box.appendChild(d);return d});
+ const inp=sl.querySelector('input[type=range]'),al=sl.querySelector('#gal'),TH=85;let k=0,tm;
+ const run=()=>{clearInterval(tm);k=0;const sc=+inp.value,pass=sc>=TH,alarm=al.checked;$('#gsv',el).innerHTML=`<span style="color:${pass?C.g:C.r}">${sc} vs ${TH} ${pass?'pass':'fail'}</span>`;
+  cells.forEach(c=>{c.style.borderColor=C.l;c.style.background='#fff';c.style.opacity=1});cap.textContent='Running…';
+  tm=setInterval(()=>{if(k>=S.length){clearInterval(tm);setTimeout(run,2200);return}const c=cells[k];
+   if(k===3&&!pass){c.style.borderColor=C.r;c.style.background='#fef2f2';cells.slice(4).forEach(x=>x.style.opacity=.35);cap.innerHTML=`<b style="color:${C.r}">⛔ Gate failed: the change never reaches users.</b> Fix the prompt or retrieval and push again.`;k=S.length;return}
+   if(k===4&&alarm){c.style.borderColor=C.r;c.style.background='#fef2f2';cells[5].style.opacity=.35;cap.innerHTML=`<b style="color:${C.r}">🔔 Alarm during canary → automatic rollback</b> to the previous version. Only the canary slice saw the bad release.`;k=S.length;return}
+   c.style.borderColor=C.g;c.style.background='#ecfdf5';if(k===5)cap.innerHTML=`<b style="color:${C.g}">✓ Shipped.</b> Every stage passed.`;k++},700)};
+ inp.oninput=run;al.onchange=run;cap.textContent='Threshold 85 is illustrative: pick your own metric and bar.';run()};
+
+VIZ.ship=el=>{const R=[['Fastest way to ship a web or mobile chat UI with sign-in + hosting','🅰️ AWS Amplify','Full-stack tooling: auth, storage, APIs, CI/CD, hosting · GenAI kits for Bedrock-backed chat UIs'],
+ ['Run a containerized web app or API from source or an image, no servers','🏃 AWS App Runner','Fully managed: builds, deploys, scales and load-balances the web service for you'],
+ ['GraphQL front end with real-time model output','🧬 AWS AppSync','Lambda or direct Bedrock resolver · subscriptions stream responses'],
+ ['Cache static assets and deterministic answers at the edge','🌍 Amazon CloudFront','CDN edge caching + AWS WAF / Shield in front'],
+ ['Measure the latency real users actually feel','📱 CloudWatch RUM','Real-user page loads, errors, sessions · works with X-Ray'],
+ ['Track and compare prompt or model experiments','📒 Managed MLflow on SageMaker AI','Experiment tracking, tracing, evaluation, model management'],
+ ['Spec-driven agentic IDE for building the app','✨ Kiro','Specs, steering files, agent hooks (lesson 7 above)']];
+ const bs=H('div','btns'),out=H('div','');el.append(bs,out);bs.style.flexDirection='column';let cur=0,auto=true;
+ const go=k=>{cur=k;[...bs.children].forEach((b,j)=>b.classList.toggle('on',j===k));const [,a,w]=R[k];out.innerHTML=`<div class="fork"><div class="fq">${esc(R[k][0])}</div><svg viewBox="0 0 400 40" preserveAspectRatio="none" style="height:40px"><path d="M200 0 V40" stroke="${C.a}" stroke-width="3"/></svg><div class="br" style="text-align:center;max-width:560px;margin:auto"><h4 style="font-size:20px">${a}</h4><div>${w}</div></div></div>`};
+ R.forEach((r,k)=>{const b=H('button','',r[0]);b.style.textAlign='left';b.onclick=()=>{auto=false;go(k)};bs.appendChild(b)});
+ const wrap=H('div','');wrap.style.cssText='display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:center';el.appendChild(wrap);wrap.append(bs,out);go(0);setInterval(()=>{if(auto)go((cur+1)%R.length)},3500)};
+/* ======================= EXAM PREP PLAN VISUALS ======================= */
+VIZ.window=el=>{const TU=[620,410,900,350,1200,480,760,530,1500,640,380,700],PIN=900,RES=1000,SUM=400;let bud=8000,n=8;
+ const bs=H('div','btns'),sl=H('div','sl','<label>Conversation turns <input type="range" min="2" max="12" value="8"></label><span></span>'),box=H('div',''),cap=H('div','cap');el.append(bs,sl,box,cap);const inp=sl.querySelector('input');inp.oninput=()=>{n=+inp.value;draw()};
+ const draw=()=>{[...bs.children].forEach(b=>b.classList.toggle('on',+b.dataset.v===bud));sl.querySelector('span').textContent=n+' turns';const turns=TU.slice(0,n),tot=turns.reduce((a,b)=>a+b,0);
+  let avail=bud-PIN-RES,keep=[],drop=false;if(tot>avail){avail-=SUM;drop=true}let used=0;for(let i=turns.length-1;i>=0;i--){if(used+turns[i]<=avail){used+=turns[i];keep.unshift(i)}else{drop=true;break}}
+  const seg=(v,c,l)=>v>0?`<div style="width:${v/bud*100}%;background:${c}" title="${l}">${v/bud>.07?l:''}</div>`:'';
+  box.innerHTML=`<div class="rowlab">Context window: ${bud.toLocaleString()} tokens</div><div class="cw">${seg(PIN,C.a,'📌 pinned '+PIN)}${drop?seg(SUM,C.y,'📝 summary '+SUM):''}${seg(used,C.c,'💬 recent '+used)}${seg(RES,C.g,'↩ answer '+RES)}</div><div class="rowlab" style="margin-top:12px">Turns</div><div class="tray">${turns.map((t,i)=>keep.includes(i)?`<span class="chip" style="border-color:${C.c}">turn ${i+1} · ${t}</span>`:`<span class="chip" style="color:${C.m};text-decoration:line-through">turn ${i+1} · ${t}</span>`).join('')}</div>`;
+  cap.innerHTML=drop?`Over the limit: ${turns.length-keep.length} older turn(s) slide out and are folded into a ${SUM}-token recursive summary. System prompt + critical facts (claim ID, policy) stay pinned.`:`Everything fits: ${tot.toLocaleString()} conversation tokens + pinned + answer reserve ≤ ${bud.toLocaleString()}.`};
+ [4000,8000,16000,32000].forEach(v=>{const b=H('button','',(v/1000)+'K');b.dataset.v=v;b.onclick=()=>{bud=v;draw()};bs.appendChild(b)});draw();el.appendChild(H('div','cap','Turn sizes, summary size and answer reserve are illustrative. The plan: sliding windows keep critical context when approaching 4K-32K token limits (insurer scenario: 8,000).'))};
+
+VIZ.handoff=el=>{const IT=[['Claim A · water damage, policy match',97],['Claim B · auto glass',93],['Claim C · roof, photo unclear',88],['Claim D · theft with police report',85],['Claim E · flood, borderline coverage',82],['Claim F · commercial, mixed signals',76],['Claim G · possible fraud pattern',61]];
+ const sl=H('div','sl','<label>Confidence threshold <input type="range" min="70" max="95" value="85"></label><span></span>'),box=H('div','');el.append(sl,box);const inp=sl.querySelector('input');
+ const draw=()=>{const th=+inp.value;sl.querySelector('span').textContent=th+'%'+(th>=80&&th<=90?' · inside the plan range':' · outside 80-90%');let a=0;
+  box.innerHTML=`<div class="lad">${IT.map(([n,c])=>{const auto=c>=th;if(auto)a++;return `<div class="${auto?'s':'f'}"><span style="width:48px">${c}%</span><span style="flex:1">${n}</span><em>${auto?'🤖 AI-generated · auto-applied':'🧑 human review → ✅ human-verified'}</em></div>`}).join('')}</div><div class="cap"><b>${a} of ${IT.length}</b> decisions automated, ${IT.length-a} handed to a reviewer with full context. Labels tell users which content is AI-generated and which a human checked. Confidence values are illustrative.</div>`};
+ inp.oninput=draw;draw()};
+
+VIZ.tshoot=el=>{const S=[['⏳ Intermittent timeouts, unknown hop','AWS X-Ray','Trace the request across API Gateway, Lambda, retrieval and the model. Custom subsegments per stage, annotations with prompt complexity, token counts, model parameters.',''],
+  ['🔍 Find slow or odd prompt-response pairs','CloudWatch Logs Insights','Query logged prompt-response pairs with filters for high latency, errors and unexpected token usage.','fields @timestamp, modelId, latencyMs, inputTokens, outputTokens\n| filter latencyMs > 5000 or ispresent(errorCode)\n| sort latencyMs desc\n| limit 20'],
+  ['🧱 Same GenAI errors keep coming back','Amazon Q Developer error pattern rules','Rules for context length errors, content policy violations and hallucination patterns, with remediation suggestions.',''],
+  ['📉 Quality dropped after a prompt change','Centralized prompt registry','Versioned prompts with performance metrics (for example Bedrock Prompt Management) show which version caused the drop.',''],
+  ['🚨 Catch degradation before users do','Synthetic monitoring','Send representative prompts on a schedule, track trends, alert on degradation.',''],
+  ['🤔 Why did the model say that?','Attention + token influence debugging tools','Visualize which tokens influenced the output, then adjust the prompt.',''],
+  ['🧩 Root cause across the whole RAG chain','Full-context logging pipeline','Log preprocessing, retrieval results and post-processing with the prompt and response for end-to-end analysis.','']];
+ const bs=H('div','btns'),box=H('div','');el.append(bs,box);
+ const go=k=>{[...bs.children].forEach((b,j)=>b.classList.toggle('on',j===k));const [s,t,d,c]=S[k];box.innerHTML=`<div class="tiles"><div class="tile" style="border:2px solid ${C.a}"><span class="ic">🛠️</span><b>${t}</b><small>${d}</small></div></div>${c?`<pre style="margin-top:10px">${esc(c)}</pre><div class="cap">Illustrative query: field names depend on how your app logs each invocation.</div>`:''}`};
+ S.forEach((s,k)=>{const b=H('button','',s[0]);b.onclick=()=>go(k);bs.appendChild(b)});go(0)};
+
+VIZ.doclab=el=>{const P={s3:[90,90],sqs:[270,90],lp:[460,90],bd:[460,215],lw:[650,90],db:[830,90],dlq:[270,215]};
+ const bs=H('div','btns'),box=H('div',''),tb=H('div',''),cap=H('div','cap');el.append(bs,box,cap,tb);let busy=false,fail=false,rows=[],seq=0;
+ const node=(k,l,s,c)=>{const [x,y]=P[k];return `<rect id="n_${k}" x="${x-78}" y="${y-30}" width="156" height="60" rx="12" fill="#fff" stroke="${c}" stroke-width="2.5"/><text x="${x}" y="${y-4}" text-anchor="middle" font-weight="800" font-size="13">${l}</text><text x="${x}" y="${y+14}" text-anchor="middle" font-size="10.5" fill="${C.m}">${s}</text>`};
+ box.innerHTML=`<svg viewBox="0 0 920 270" style="width:100%"><path d="M168 90 H192 M348 90 H382 M538 90 H572 M728 90 H752" stroke="${C.l}" stroke-width="3"/><path d="M460 120 V185" stroke="${C.l}" stroke-width="3" stroke-dasharray="5 4"/><path d="M270 120 V185" stroke="${C.l}" stroke-width="3" stroke-dasharray="5 4"/>${node('s3','🪣 S3 bucket','ObjectCreated event',C.y)}${node('sqs','📨 SQS queue','buffer · retries',C.c)}${node('lp','λ Process','reads doc, calls Bedrock',C.a)}${node('bd','🧠 Amazon Bedrock','extract fields as JSON',C.p)}${node('lw','λ Write record','validate + PutItem',C.a)}${node('db','🗂️ DynamoDB','extracted data',C.g)}${node('dlq','🧯 DLQ','after maxReceiveCount',C.r)}<text id="rc" x="270" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="${C.r}"></text><circle id="tok" r="9" cx="90" cy="90" fill="${C.a}" stroke="#fff" stroke-width="3" opacity="0"/></svg>`;
+ const tok=box.querySelector('#tok'),rc=box.querySelector('#rc');
+ const mv=(a,b,ms)=>new Promise(r=>{const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,t-t0)/ms);tok.setAttribute('cx',a[0]+(b[0]-a[0])*k);tok.setAttribute('cy',a[1]+(b[1]-a[1])*k);if(k<1&&el.isConnected)requestAnimationFrame(f);else r()})(t0)});
+ const tbl=()=>{tb.innerHTML=rows.length?`<table style="margin-top:10px"><tr><th>documentId (PK)</th><th>documentType</th><th>extracted</th><th>status</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>`:''};
+ const run=async d=>{if(busy)return;busy=true;tok.setAttribute('opacity',1);tok.setAttribute('fill',C.a);rc.textContent='';cap.innerHTML=`📤 ${d[0]} uploaded → S3 sends an event message to SQS`;
+  await mv(P.s3,P.sqs,700);cap.innerHTML='📨 Lambda polls the queue and receives the message (it becomes invisible for the visibility timeout)';await mv(P.sqs,P.lp,700);
+  if(fail){for(let i=1;i<=3;i++){rc.textContent='receiveCount '+i+' / 3';cap.innerHTML=`🧠 Bedrock call fails (attempt ${i}) → message not deleted, it reappears after the visibility timeout`;await mv(P.lp,P.bd,450);tok.setAttribute('fill',C.r);await mv(P.bd,P.lp,450);await mv(P.lp,P.sqs,600);tok.setAttribute('fill',C.a);if(i<3)await mv(P.sqs,P.lp,600)}
+   cap.innerHTML='🧯 maxReceiveCount reached → the message moves to the DLQ for inspection and redrive. Nothing is lost.';tok.setAttribute('fill',C.r);await mv(P.sqs,P.dlq,700);rows.unshift([d[0],'⚠ not written','',`<span style="color:${C.r};font-weight:700">in DLQ</span>`]);}
+  else{cap.innerHTML='🧠 Lambda sends the text to Bedrock: "Return JSON with type, date, total, parties"';await mv(P.lp,P.bd,500);tok.setAttribute('fill',C.p);await mv(P.bd,P.lp,500);cap.innerHTML='✍️ Validate the JSON, then PutItem';await mv(P.lp,P.lw,600);tok.setAttribute('fill',C.g);await mv(P.lw,P.db,600);rows.unshift([d[0],d[1],d[2],`<span style="color:${C.g};font-weight:700">PROCESSED</span>`]);cap.innerHTML='✅ Item written · message deleted from the queue'}
+  rows=rows.slice(0,4);tbl();tok.setAttribute('opacity',0);busy=false};
+ const D=[['invoice-0412.pdf','invoice','date, total, vendor'],['contract-nda.pdf','contract','parties, effective date, term'],['receipt-77.png','receipt','merchant, total']];
+ D.forEach(d=>{const b=H('button','','📄 Upload '+d[0]);b.onclick=()=>run(d);bs.appendChild(b)});
+ const fb=H('button','tg','💥 Bedrock fails: off');fb.onclick=()=>{fail=!fail;fb.textContent='💥 Bedrock fails: '+(fail?'on':'off');fb.className='tg '+(fail?'n':'')};bs.appendChild(fb);
+ run(D[0]);el.appendChild(H('div','cap','File names, fields and maxReceiveCount 3 are illustrative. The lab objectives define the services and the flow.'))};
+/* ======================= FLASHCARDS + QUIZ ======================= */
+const FC=[['Sporadic PoC traffic, pay only for use','On-demand deployment'],['Steady production traffic + strict SLA','Provisioned throughput'],['Must eliminate cold starts','Provisioned throughput (always warm)'],['All Regions serve at once, eventual consistency OK','Active-active'],['Strong consistency, brief failover downtime OK','Active-passive'],['Data residency per geography','Regional specialization'],['Different patterns for different services','Hybrid approach'],['Dev environment in IaC','On-demand, optimized for cost + flexibility'],['Manage many environments safely','Separate stacks or CloudFormation StackSets'],['Review infra changes before applying','Change sets (planning stage)'],['Gate for production infra deploys','Manual approval + audit logs'],['Clear cost attribution per AI app','Workload-based account separation'],['Inference account must call a training-account model','Resource-based policy allowing bedrock:InvokeModel'],['Extra safety for automated role assumption','External ID (sts:ExternalId)'],['Short-lived cross-account credentials','AWS STS temporary credentials'],['Block Bedrock outside approved Regions org-wide','SCP Deny on aws:RequestedRegion'],['New accounts get guardrails automatically','AWS Control Tower'],['Audit cross-account access','AWS CloudTrail in all accounts'],['Automated compliance violation alerts','AWS Config rules'],['Route requests to healthy endpoints','ALB target groups or Route 53 health checks'],['Scale on queue depth or response time','CloudWatch alarms + auto-scaling'],['Sentiment of CRM feedback','Amazon Comprehend'],['Next-best-action recommendations','Amazon Personalize'],['AI agents that escalate to humans','Amazon Connect'],['Failed messages need safe handling','Dead letter queues'],['Fault-tolerant batch at low cost','Spot instances'],['Tables + forms from scanned S3 docs','Textract analyzeDocument (TABLES, FORMS) in Step Functions'],['Find people, orgs, dates in text','comprehend:detectEntities'],['Route by document type','Choice state on $.documentType'],['Executive + technical summaries at once','Parallel state'],['First step of translation workflow','comprehend:detectDominantLanguage'],['Invoice over 10,000','RouteToFinanceManager'],['Finance AND legal approve simultaneously','Parallel approvals branch'],['Exception needs AI advice + a person','Bedrock recommendations → CreateHumanReviewTask'],['Enterprise Q&A in Slack/Teams with citations','Amazon Q Business'],['Specialized custom RAG app','Bedrock Knowledge Bases'],['Find knowledge gaps','Q Business query logs: low-confidence + unsuccessful searches'],['One API for docs, images, video, audio','Bedrock Data Automation'],['Define custom fields to extract','Blueprint: class, description, properties'],['Test BDA config before production','DEVELOPMENT stage, then LIVE'],['Max document blueprints per project','40'],['Synchronous BDA processing','InvokeDataAutomation (images only)'],['BI with AI, no ML expertise','Amazon Quick Suite'],['Q Developer + specs, steering files, hooks','Kiro'],['➕ Run prompt and RAG evals automatically before deploy','Eval step as a quality gate in CodePipeline'],['➕ Release a new prompt or model safely with instant rollback','Canary or blue/green + CloudWatch alarms'],['➕ Approval gate for a fine-tuned model (not the app)','SageMaker Pipelines + Model Registry'],['➕ Fastest front end for a Bedrock chat app','AWS Amplify'],['➕ Run a containerized web app from source, no servers','AWS App Runner'],['➕ Measure latency real users feel','CloudWatch RUM'],['➕ Track and compare prompt or model experiments','Managed MLflow on SageMaker AI'],['➕ Where Amazon Q Developer project rules live','.amazonq/rules in the project'],['📘 WebSocket settings for long GenAI tasks (plan)','Idle 10-30 min · ping/pong every 30-60 s'],['📘 Keep critical context near the token limit','Token windowing: sliding window over 4K-32K tokens'],['📘 Tiered retry for 429','Immediate retry with 100-300 ms jitter'],['📘 Tiered retry for 5xx','Exponential backoff starting at 500 ms'],['📘 When to circuit break (Task 2.5)','3-5 failures within 30 s'],['📘 Prompt too large for the model','Request chunking + recursive summarization'],['📘 Content-Type for server-sent events','text/event-stream (chunked JSON: application/json)'],['📘 Check prompts AND responses against policy','Content filtering middleware + logging + fallback'],['📘 Skeleton screens + error states, accessible','Amplify UI components'],['📘 Document GenAI endpoints for API-first + partners','OpenAPI specification'],['📘 Non-technical users build AI workflows','Amazon Bedrock (Prompt) Flows'],['📘 Progressive rendering update interval','Every 50-200 ms'],['📘 Client cache invalidation for AI answers','85-95% input similarity + time-based expiry'],['📘 Q Business refresh schedule','Daily for changing content, weekly for stable docs'],['📘 BDA step needs a person','Validation checkpoint + notification for human review'],['📘 AI writes back to the business app','Bidirectional sync + conflict resolution + audit log'],['📘 Prove the AI helped','KPI baseline + statistical significance testing'],['📘 Human handoff threshold for critical decisions','80-90% confidence'],['📘 Q Developer code that fits the codebase','Context: conventions, patterns, dependency versions'],['📘 GenAI-specific test cases','Q Developer test generation incl. prompt injection'],['📘 Multi-agent work with Q Developer','Context-aware suggestions + custom prompt templates'],['📘 Agent tools that cannot exhaust resources','Strands Agents tools with validation + rate limiting'],['📘 Specialized agents with supervision','AWS Agent Squad'],['📘 Agent handoffs must stay consistent','Step Functions validation steps between handoffs'],['📘 Declarative + reactive agent orchestration','Step Functions + EventBridge'],['📘 Analyze prompt-response pairs','CloudWatch Logs Insights'],['📘 Correlate slowness with input traits','X-Ray annotations: prompt complexity, token counts'],['📘 Which prompt version broke it?','Centralized prompt registry with versions + metrics'],['📘 Detect degradation before users','Synthetic monitoring with representative prompts'],['📘 Fix high FM latency','Request batching + response caching'],['📘 SimuLearn: reliable processing of S3 uploads','S3 event → SQS → Lambda → Bedrock → DynamoDB'],['📘 SimuLearn: message keeps failing','Redrive to a DLQ after maxReceiveCount']];
+const Q=[
+['Q1','A global SaaS company serves AI requests on several continents. It needs the highest performance, with all Regions serving traffic at the same time under load balancing, and it can tolerate eventual consistency. Which cross-Region inference pattern?',['Active-active','Regional specialization','Single-Region with Amazon CloudFront caching','Active-passive'],0,'Active-active serves traffic from all Regions at once, which suits high-traffic apps that accept eventual consistency. Active-passive is for strong consistency with a brief failover.'],
+['Q2','A financial app needs strong consistency. One primary Region handles all traffic, standbys stay ready for failover, and brief downtime during failover is acceptable. Which pattern?',['Regional specialization','Active-passive','Hybrid approach with every Region active','Active-active'],1,'Active-passive keeps one primary Region with warm standbys and suits strong-consistency needs. Active-active only offers eventual consistency.'],
+['Q3','A team runs a proof of concept with sporadic, unpredictable traffic and wants to pay only for actual usage. Occasional cold starts are fine. MOST cost-effective pattern?',['Active-active multi-Region deployment','On-demand deployment','A dedicated always-on GPU cluster','Provisioned throughput'],1,'On-demand fits dev, PoCs and irregular traffic: pay per use, possible cold starts. Provisioned throughput charges for reserved capacity whether used or not.'],
+['Q4','A CRM must automatically produce personalized AI responses whenever a support ticket is created or a profile is updated, using interaction history and Amazon Bedrock, with minimal infrastructure management. Which solution?',['Static response templates stored in Amazon S3','A nightly batch job on Amazon EMR','Amazon EC2 instances polling the CRM database every minute','Event-triggered AWS Lambda functions that retrieve CRM customer context and call Amazon Bedrock'],3,'Serverless Lambda functions triggered by CRM events fetch context + history, then call Bedrock. Static templates are what the AI enhancement replaces.'],
+['Q5','A pipeline must extract tables and form fields from scanned invoices in Amazon S3, transform them into structured data, and manage state and errors across stages. Which design follows the course?',['Amazon Athena queries on the raw PDFs','One Lambda function with a 15-minute timeout that does everything','A Step Functions state machine that calls Textract AnalyzeDocument with TABLES and FORMS through an SDK integration, then a Lambda transformation step','Amazon Kinesis Data Streams sending documents to Amazon Comprehend'],2,'Step Functions calls Textract analyzeDocument (TABLES, FORMS), then a Lambda structures the output. A single monolithic Lambda gives up state and error management.'],
+['Q6','Employees ask natural-language questions across SharePoint, Confluence and file shares. Answers need source attribution, must respect permissions, and must be available in Slack or Teams. Ready-made, LEAST development effort?',['Amazon Kendra with a self-built chatbot on EC2','Amazon Q Business with data source connectors','Amazon Bedrock Knowledge Bases with a custom-built front end','Amazon OpenSearch Service with custom ingestion scripts'],1,'Q Business provides connectors, permission-aware answers with citations, and Slack/Teams integrations. Knowledge Bases are positioned for specialized custom apps.'],
+['Q7','A product team needs a specialized custom app that augments LLM responses with company data through RAG, without building ingestion and retrieval pipelines. Which service does the course recommend?',['Amazon Q Business','Kiro steering files','Amazon Bedrock Data Automation blueprints','Amazon Bedrock Knowledge Bases'],3,'Bedrock Knowledge Bases give managed RAG without the pipeline heavy lifting, ideal for tailored apps. Q Business is the standardized enterprise-wide assistant.'],
+['Q8','A media company processes documents, images, video and audio. It wants a single API that turns all of these into structured output without orchestrating multiple models, plus custom field extraction for its own document types. LEAST operational overhead?',['Fine-tune a foundation model for each content type','Amazon Comprehend custom classifiers','Chain Textract, Rekognition and Transcribe with Step Functions','Amazon Bedrock Data Automation with custom blueprints in a project'],3,'BDA offers one unified API for multimodal content, and blueprints define custom fields. Chaining services is exactly the overhead BDA removes.'],
+['Q9','A team using BDA wants to test configuration changes before production, and needs incoming documents matched automatically to the right blueprint. Which capability?',['Separate AWS accounts for each blueprint','Amazon Bedrock Guardrails contextual grounding','Projects with DEVELOPMENT and LIVE stages and multiple attached document blueprints','Standard output only, with no project'],2,'BDA projects have DEVELOPMENT and LIVE stages and hold up to 40 document blueprints that BDA matches automatically. Standard output without a project cannot do custom extraction or staging.'],
+['Q10','A developer uses the Amazon Q Developer IDE extension and wants spec-driven development, steering files and agent hooks. Which tool?',['Kiro','AWS CodeWhisperer reference tracker','Amazon Q Business','AWS Cloud9'],0,'Kiro is the evolution of Amazon Q Developer: all of its features plus spec-driven development, steering files and agent hooks. Q Business is enterprise knowledge, not development.'],
+['B1','How many document blueprints can one BDA project hold?',['10','25','40','100'],2,'Up to 40 document blueprints per project, auto-matched to incoming documents.'],
+['B2','Which BDA API processes synchronously, and for which content?',['InvokeDataAutomationAsync, all types','InvokeDataAutomation, images only','CreateDataAutomationProject, documents','InvokeDataAutomation, video only'],1,'Synchronous InvokeDataAutomation is for images only. InvokeDataAutomationAsync handles all types and returns a job ID.'],
+['B3','Custom output with blueprints is NOT available for which data type?',['Documents','Audio','Images','Video'],3,'Custom output is for documents, audio and images only. Video gets standard output.'],
+['B4','In the smart routing workflow, an invoice for 15,000 with normal urgency goes to…',['RouteToStandardQueue','RouteToUrgentQueue','RouteToFinanceManager','ProcessGenericDocument'],2,'documentType "invoice" AND amount NumericGreaterThan 10000 → RouteToFinanceManager.'],
+['B5','Which service builds on AWS Organizations to provision new accounts with pre-configured guardrails?',['AWS Config','AWS Control Tower','AWS CloudTrail','AWS STS'],1,'Control Tower automates account provisioning; new accounts inherit security baselines, logging and compliance monitoring.'],
+['B6','Which condition key does the course SCP use to restrict AI services to approved Regions?',['aws:SourceIp','bedrock:ModelId','aws:RequestedRegion','sts:ExternalId'],2,'Deny bedrock:* and sagemaker:* when aws:RequestedRegion is not us-east-1 or us-west-2.'],
+['B7','In the IaC lesson, the development environment should be optimized for…',['Performance with provisioned resources','Cost and flexibility with on-demand resources','Mirroring production exactly','Cross-Region failover'],1,'Dev = cost + flexibility (on-demand). Staging mirrors prod. Prod = performance + reliability (provisioned).'],
+['B8','In generate_faqs_from_document, an FAQ is kept only if its quality_score is above…',['0.6','0.7','0.8','0.9'],2,'Sections with complexity > 0.7 get questions; answers are kept when quality_score > 0.8.'],
+['B9','Which Amazon Quick Suite capability handles workflow automation?',['Quick Sight','Quick Flows','Quick Index','Quick Research'],1,'Quick Sight = visualization, Quick Flows = workflow automation, Quick Automate = process optimization, Quick Index = data discovery, Quick Research = analysis.'],
+['B10','What is the first state of the course translation workflow?',['translate:translateText','comprehend:detectDominantLanguage','bedrock:invokeModel','textract:analyzeDocument'],1,'DetectLanguage (Comprehend) → TranslateDocument (Translate) → ValidateTranslation (Lambda).'],['G1','A team changes prompt templates weekly and wants to block any change that lowers answer quality before it reaches users. What should they add?',['A CloudTrail trail on the prompt bucket','An evaluation step (Bedrock evaluation or LLM-as-a-judge on a golden dataset) as a quality gate in CodePipeline','A larger model','Manual review of CloudWatch dashboards each Friday'],1,'Running evals automatically as a pipeline gate fails the build when quality drops below the threshold.'],
+['G2','A new RAG configuration must be released to a small slice of traffic first and rolled back automatically if error rates rise. Which approach?',['All-at-once deployment','Canary deployment with CloudWatch alarms and automatic rollback','Bedrock batch inference','Delete the old version first'],1,'Canary (or blue/green) shifts a small share of traffic first, and alarms trigger an automatic rollback.'],
+['G3','A startup needs the fastest way to ship a web chat UI with user sign-in and hosting in front of a Bedrock backend. Which service?',['AWS Amplify','Amazon EC2 with Nginx','AWS Batch','Amazon EMR'],0,'Amplify provides auth, APIs, CI/CD and hosting, with GenAI kits for Bedrock-backed chat UIs.'],
+['G4','Users complain the assistant feels slow, but model latency metrics look fine. What measures what users actually experience?',['CloudTrail Insights','CloudWatch RUM','AWS Config','Amazon Macie'],1,'CloudWatch RUM records real-user page loads, errors and sessions, so it shows end-to-end latency as users see it.'],
+['G5','Which pairing is correct?',['SageMaker Pipelines ships the application front end','CodePipeline with an eval gate ships the GenAI app; SageMaker Pipelines + Model Registry gate fine-tuned models','Model Registry stores prompt templates','CodeDeploy evaluates model quality'],1,'App changes go through CodePipeline with an eval gate. Fine-tuned model versions go through SageMaker Pipelines and Model Registry approval status.'],
+['T1','A GenAI application has several services that process user requests before calling foundation models. Users report intermittent timeouts and you cannot tell where the delays occur. Which AWS service helps identify the source? [Q2.37]',['Amazon CloudWatch Alarms','AWS X-Ray','AWS CloudTrail','Amazon Inspector'],1,'X-Ray traces requests end to end and maps time spent in each component. Alarms alert without tracing, CloudTrail audits API calls, Inspector assesses security.'],
+['T2','Your team needs an advanced GenAI application that performs complex tasks requiring multiple steps and reasoning. Which option is most appropriate? [Q2.38]',['Amazon Lex','AWS Lambda with Amazon Bedrock','AWS Strands Agents','Amazon SageMaker'],2,'Strands Agents builds agents that understand intent, break down tasks, use tools and keep context. Lex is conversational interfaces, Lambda + Bedrock has no agent capabilities, SageMaker is not agent infrastructure.'],
+['T3','A GenAI application has high latency when calling foundation models. Which approach is most effective for optimizing performance? [Q2.39]',['Increase Lambda memory','Implement request batching and response caching','Switch to a smaller foundation model','Deploy in multiple AWS Regions'],1,'Batching cuts the number of calls and caching skips repeat calls for common inputs without losing quality. Memory does not change model latency, a smaller model trades quality, more Regions add cost.'],
+['T4','A company wants its CRM to generate personalized follow-up emails from customer interaction notes. Which approach is most effective? [Q2.40]',['A Lambda function that processes CRM events, retrieves customer data and uses Amazon Bedrock to generate emails','An EC2 script that periodically checks the CRM database','A SageMaker endpoint hosting a custom email model','Amazon Pinpoint templated emails by segment'],0,'Lambda is triggered by CRM events (EventBridge or webhooks), pulls data and uses an FM for truly personalized text, scaling automatically. EC2 adds infrastructure, a custom model is unnecessary, templates are not dynamic.'],
+['T5','A developer is creating an API interface for a foundation model that must handle streaming responses and manage token limits effectively. Which approach is MOST appropriate? [Q2.41]',['REST APIs with custom token tracking in DynamoDB','WebSocket APIs with AWS Lambda for token management','HTTP APIs with Step Functions for token handling','AWS AppSync with client-side token management'],1,'WebSocket APIs with Lambda give efficient streaming, flexible token management and scaling. REST lacks native streaming, HTTP APIs do not support long-lived connections, client-side token management is less secure.'],
+['T6','A team needs accessible AI interfaces for an FM application. Which TWO give the BEST balance of accessibility and maintainability? (1) Custom React components with manual AWS integrations (2) AWS Amplify UI components with built-in accessibility (3) Command-line interfaces for all interactions (4) Amazon Bedrock Prompt Flows for no-code workflow building (5) Third-party frameworks with custom API wrappers [Q2.42]',['1 + 3','2 + 4','2 + 5','4 + 5'],1,'Amplify UI gives tested, accessible components with AWS integration, and Prompt Flows lets business users build AI workflows without code. Custom components, CLI-only and third-party wrappers add overhead or limit adoption.'],
+['T7','When enhancing a CRM system with AI capabilities, which service combination is MOST effective? [Q2.43]',['AWS Lambda and Amazon DynamoDB for all CRM processing','AWS Step Functions with AWS Lambda and Amazon Q Business integration','Amazon SageMaker AI endpoints for CRM predictions','AWS Glue for all data transformations'],1,'Step Functions orchestrates, Lambda processes flexibly and Q Business adds knowledge capabilities. Lambda + DynamoDB lacks orchestration, SageMaker AI is excessive, Glue alone lacks AI insights and workflow management.'],
+['T8','A team builds a complex AI application with Amazon Q Developer and needs to handle multi-agent systems and sophisticated prompt engineering. Which approach is MOST effective? [Q2.44]',['Use Q Developer only for code generation without custom prompts','Use Q Developer context-aware suggestions with custom prompt templates','Rely entirely on pre-built agent templates','Manually code all agent interactions without Q Developer'],1,'Context-aware suggestions plus custom prompt templates tailor the help to multi-agent systems. Plain code generation misses capabilities, pre-built templates are not enough, manual coding is slow and error-prone.'],
+['T9','For troubleshooting a large FM application with many microservices and complex data flows, which TWO monitoring approaches give the MOST comprehensive, actionable insights? (1) Distributed tracing with AWS X-Ray and custom subsegments (2) CloudWatch Logs Insights with custom metric extractions (3) A third-party APM tool for all monitoring (4) Amazon Q Developer for AI-specific error pattern recognition (5) Application-level logging only, with custom parsers [Q2.45]',['1 + 2','1 + 4','2 + 4','3 + 5'],1,'X-Ray subsegments trace AI interactions and latency across microservices, and Q Developer error recognition spots FM-specific patterns. Logs Insights alone can miss inter-service dependencies, third-party APM integrates less well, app logs lack correlation.']];
+function extras(){const m=$('#main');
+ const c=H('section','sec');c.id='cheat';c.innerHTML=`<div class="lh rv"><div class="n">⚡</div><div><small>Exam prep</small><h2>Scenario → answer flashcards</h2></div></div><div class="verdict rv">Tap a card to flip it.</div>`;const g=H('div','fcs rv');FC.forEach(([a,b])=>{const d=H('div','fc',`<div class="in"><div class="a">${a}</div><div class="b">${b}</div></div>`);d.onclick=()=>d.classList.toggle('f');g.appendChild(d)});c.appendChild(g);m.appendChild(c);
+ const q=H('section','sec');q.id='quiz';q.innerHTML=`<div class="lh rv"><div class="n">?</div><div><small>Exam prep</small><h2>Practice quiz</h2></div></div><div class="verdict rv">Q1–Q10 = official chapter questions · B1–B10 = bonus · G1–G5 = gap-fillers · T1–T9 = exam prep plan</div><div id="score">0 / 0</div>`;let ok=0,n=0;const sc=q.querySelector('#score');
+ Q.forEach(([id,t,o,a,x])=>{const d=H('div','q rv',`<div class="t"><small>${id}</small>${t}</div>${o.map((s,i)=>`<button data-i="${i}">${'ABCD'[i]}. ${s}</button>`).join('')}<div class="x">✅ <b>${'ABCD'[a]}</b>: ${x}</div>`);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('d'))return;d.classList.add('d');n++;if(+b.dataset.i===a){ok++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('button')[a].classList.add('ok')}sc.textContent=`${ok} / ${n} · ${Q.length-n} left`});q.appendChild(d)});m.appendChild(q);m.appendChild(H('footer','',`Built from Chapter 12 of your AWS GenAI Developer notes · personal exam prep · course content © Amazon Web Services, Inc.`))}
+
+/* ======================= BOOT ======================= */
+render();extras();
+document.querySelectorAll('[data-viz]').forEach(el=>VIZ[el.dataset.viz](el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>
